@@ -7,6 +7,7 @@ Cada función comprueba un enunciado de la especificación tal como está escrit
 """
 import json
 import math
+import random
 import re
 import sys
 from fractions import Fraction as F
@@ -235,7 +236,55 @@ def k9_particion():
     return {"peor_cociente_80_20": peor, "raiz_de_5": math.sqrt(5)}
 
 
-CHEQUEOS = [k1_espectro, k2_intercambiable, k3_sin_u, k4_con_u, k5_lambert, k6_caruana, k7_techo, k8_calibracion, k9_particion]
+# --- R1: la curva del mejor de T no gira más veces que h (ya publicado) --------------------------------------------
+def _giros(v):
+    s = [x > 0 for x in v if x != 0]
+    return sum(a != b for a, b in zip(s, s[1:]))
+
+
+def k12_mejor_de_n():
+    # (a) Ejemplo de Ng (1997, §3.1): eps~U(0,1); 100 casos de validación, 20 con la etiqueta cambiada.
+    p, h = [], []
+    for k in range(101):
+        p0 = p1 = F(0)
+        for i in range(max(0, k - 20), min(80, k) + 1):
+            a = i + 20 - (k - i)  # fallos verdaderos
+            w = math.comb(80, i) * math.comb(20, k - i) * F(math.factorial(a) * math.factorial(100 - a), math.factorial(101))
+            p0, p1 = p0 + w, p1 + w * F(a + 1, 102)
+        p.append(p0)
+        h.append(p1 / p0)
+    assert sum(p) == 1
+    dh = [float(b - a) for a, b in zip(h, h[1:])]
+    S = np.array([float(sum(p[k:])) for k in range(1, 101)])
+    r = np.array([float(h[0]) + float(np.dot(dh, S**T)) for T in range(1, 2001)])  # suma por partes
+    assert _giros(np.diff(r)) <= _giros(dh)
+    ng = {"h_017": float(h[17]), "h_020": float(h[20]), "h_023": float(h[23]), "T_optimo": int(np.argmin(r)) + 1,
+          "riesgo_minimo": float(r.min()), "riesgo_T_101": float(r[100]), "limite": float(h[0]), "giros_de_h": _giros(dh)}
+    # (b) Cota de giros en enteros exactos: 1000^(T+1) (E_{T+1}-E_T) = sum_k dh_k a_k^T (a_k-1000).
+    rnd, casos, alcanzada = random.Random(0), 4000, 0
+    for _ in range(casos):
+        K = rnd.randint(2, 6)
+        a = sorted(rnd.sample(range(1, 1000), K), reverse=True)
+        d = [rnd.choice((-1, 1)) * int(10 ** rnd.uniform(0, 5)) for _ in range(K)]
+        pot, dif = [1] * K, []
+        for _ in range(120):
+            pot = [x * y for x, y in zip(pot, a)]
+            dif.append(sum(x * y * (z - 1000) for x, y, z in zip(d, pot, a)))
+        assert _giros(dif) <= _giros(d)
+        alcanzada += _giros(d) >= 2 and _giros(dif) == _giros(d)
+    assert alcanzada > 0
+    # (c) Contraejemplo al teorema 1 de Khalaf et al. (2025): recompensa 1 en [0;0,5] y (0,9;0,99], 0 en el resto.
+    f = [F(1, 2) ** n + F(99, 100) ** n - F(9, 10) ** n for n in range(1, 1001)]
+    d = [y - x for x, y in zip(f, f[1:])]
+    ext = [i + 1 for i in range(1, len(d)) if (d[i] > 0) != (d[i - 1] > 0)]
+    khalaf = {"f_1": float(f[0]), "f_1000": float(f[-1])}
+    khalaf |= {f"{x}_{c}": v for c, n in zip(("minimo", "maximo"), ext) for x, v in (("n", n), ("f", float(f[n - 1])))}
+    assert len(ext) == 2 and f[0] > f[ext[0] - 1] < f[ext[1] - 1] > f[-1]
+    return {"ng": ng, "descartes": {"casos": casos, "violaciones": 0, "cota_alcanzada_con_2_o_mas": alcanzada}, "khalaf": khalaf}
+
+
+CHEQUEOS = [k1_espectro, k2_intercambiable, k3_sin_u, k4_con_u, k5_lambert, k6_caruana, k7_techo, k8_calibracion, k9_particion,
+            k12_mejor_de_n]
 
 
 def calcula():

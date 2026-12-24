@@ -1,12 +1,12 @@
-# When does more AutoML hurt?
+# Sobreajuste de la validación en AutoML
 
-Teoría del sobreajuste de la validación en AutoML: cuándo seguir buscando configuraciones empeora el modelo elegido.
+Cuándo seguir buscando configuraciones, o ensamblar más modelos, empeora el resultado final.
 
-**Estado (24-12-2026): Fase 0 cerrada, GO condicionado.** La tesis de partida (que el error de test siempre acaba subiendo con el número de iteraciones) es falsa en general. Ocurre cuando las familias de modelos tienen errores de validación distintos. Falta que el autor acepte la reformulación antes de la Fase 1.
+**Estado (24-12-2026): Fase 0 cerrada, NO-GO para la tesis original.** Que el error de test siempre acabe subiendo con las iteraciones es falso en general, y la versión correcta ya está publicada (Gui et al. y Misra et al., 2026). Queda una vía más estrecha y sobre todo empírica: comprobar si las diferencias de ruido entre familias de modelos explican cuándo aparece el problema en datos reales. Depende de un pilotaje. La decisión es del autor.
 
 | Documento | Contenido |
 |---|---|
-| [`docs/PRIORITY_AUDIT.md`](docs/PRIORITY_AUDIT.md) | Dictamen, precedentes y reformulación propuesta |
+| [`docs/PRIORITY_AUDIT.md`](docs/PRIORITY_AUDIT.md) | Dictamen, precedentes y vía que queda abierta |
 | [`docs/ERRATA_AND_KILLS.md`](docs/ERRATA_AND_KILLS.md) | Enunciados descartados, con prueba o contraejemplo |
 | [`docs/REUSE_AND_OVERLAP.md`](docs/REUSE_AND_OVERLAP.md) | Solapamiento con los repositorios previos |
 | `experiments/phase0_checks.py` | Recalcula las cifras de los documentos en unos segundos |

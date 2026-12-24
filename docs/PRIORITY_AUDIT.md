@@ -4,11 +4,14 @@ Fecha: 24-12-2026. Especificación auditada: `AUTOML_OVERFIT_PROMPT.pdf`, SHA-25
 
 ## Dictamen
 
-**Cerrada: GO condicionado a reformular la tesis.** La especificación no puede pasar a la Fase 1 tal como está escrita.
+**NO-GO para la tesis de la especificación, y también para el centro que propuse en la primera versión de este documento (commit `8dca318`).** Queda abierta una vía más estrecha, descrita en §4, condicionada a un pilotaje barato.
 
 - **Ya publicado o elemental:** 1A.1, 1A.2 (en `BO_IDEA_CLAUDE`), 2B.2, 3A y 3B para candidatas fijas.
 - **Falso como regla general:** 1B, la «ley» de $M^*$ y el techo con $Q$. Contraejemplos en `ERRATA_AND_KILLS.md`.
-- **Hueco que sí parece libre:** cuándo, exactamente, buscar más empeora el modelo elegido. La respuesta apunta a la **heterogeneidad entre familias**, no al número de evaluaciones. La propuesta está en §4.
+- **Mi reformulación de 1B también está publicada.** Cuándo empeora el elegido al buscar más, y cuántas veces puede girar la curva, lo resuelven Gui et al. (octubre de 2026) y Misra et al. (22-12-2026) para el «mejor de $N$» en modelos de lenguaje. Es la misma matemática. La causa la explicó Ng en 1997.
+- **Lo que no he encontrado publicado:** si la diferencia de ruido entre familias explica el *overtuning* en datos reales, y un límite para la búsqueda adaptativa (R3). La comparación entre ensamblado y ganador único (R4) tiene precedentes cercanos.
+
+**Por qué no salió en la primera búsqueda.** Busqué con el vocabulario de selección de modelos. Gui et al. y Misra et al. hablan de *best-of-N* y *reward hacking*, y no citan ni AutoML ni a Ng.
 
 Etiquetas: `[CONOCIDO]` publicado; `[DEM]` demostrado en este repositorio; `[CONJ]` sin demostrar.
 
@@ -35,7 +38,12 @@ La columna «Leído» dice qué se abrió de verdad. «Metadatos» significa que
 
 | Referencia | Qué contiene | Leído |
 |---|---|---|
-| **Ng**, ICML 1997 | Buscar más puede empeorar el resultado; usa la ley a posteriori del error verdadero dado el de validación. Propone LOOCVCV para elegir cuántas candidatas mirar. **Puede contener K3** | **No.** Solo a través de *Overtuning* |
+| **Gui et al.**, 10-2026, [2610.34375](https://arxiv.org/abs/2610.34375) | `[CONOCIDO]` **Teo. 3.2: la curva del mejor de $N$ no gira más veces que $h$.** Es R1, con la prueba por la regla de Descartes. §3.3: con ruido log-cóncavo independiente nunca baja (K3). Prop. 3.4: con ruido gaussiano de varianza distinta puede acabar por debajo del azar (K4) | §§1–3 |
+| **Misra, Ananthakrishnan y Jagadeesan**, 22-12-2026, [2612.37479](https://arxiv.org/abs/2612.37479) | `[CONOCIDO]` Cota superior más fina, cota **inferior** y una corrección (agrupar puntuaciones) que elimina los giros sin perder en ningún $N$ | §§1–3; el resto, fragmentos |
+| Alladin et al., 30-11-2026, [Zenodo](https://zenodo.org/records/24693898) | La misma cota de giros para puntuaciones discretas | Resumen |
+| Abdaljalil et al., 12-2026, [2612.10757](https://arxiv.org/abs/2612.10757) | `[CONOCIDO]` Fórmula exacta con puntuaciones discretas; monotonía si $h$ es monótona | §§1–5.1 |
+| Khalaf et al., NeurIPS 2025, [2506.19248](https://arxiv.org/abs/2506.19248) | Aplican el teorema de Karlin al mejor de $n$. **Su teorema 1 es falso tal como está enunciado** (K13) | §2 y ap. B |
+| **Ng**, ICML 1997, [web del autor](https://andrewng.org/publications/preventing-overfitting-of-cross-validation-data) | `[CONOCIDO]` El mismo $h$. §3.2: la causa son las **varianzas distintas** del error de validación. §4: $n_{opt}$. Teo. 1: elegir un percentil adecuado nunca es peor que elegir el mejor de $n$. LOOCVCV lo estima. Deja como **problema abierto** caracterizar cuándo ocurre | Completo |
 | **Kwa, Thomas y Garriga-Alonso**, 2024, [2407.14503](https://arxiv.org/abs/2407.14503) | `[CONOCIDO]` Teo. 6: con error independiente de cola ligera, $E[V\mid X+V>t]\to\infty$. Con cola pesada, no. Experimento con el mejor de $N$ | §3.4 |
 | Majka y El-Mhamdi, 2025, [2505.23445](https://arxiv.org/abs/2505.23445) | Lo mismo con dependencia | Resumen |
 | Gao, Schulman y Hilton, ICML 2023, [2210.10760](https://arxiv.org/abs/2210.10760) | Leyes empíricas en U al optimizar una recompensa aproximada | Metadatos |
@@ -55,6 +63,9 @@ La columna «Leído» dice qué se abrió de verdad. «Metadatos» significa que
 | Referencia | Qué contiene | Leído |
 |---|---|---|
 | **Dai, Rigollet y Zhang**, *Ann. Statist.* 2012, [1203.2507](https://arxiv.org/abs/1203.2507) | `[CONOCIDO]` Elegir un solo modelo es subóptimo ($\sqrt{\log M/n}$). Un algoritmo voraz penalizado alcanza el óptimo $\log M/n$ **desde el segundo paso** (teo. 4.2) | §§1, 2 y teo. 4.2 |
+| **Cui y Yang**, 11-2026, [2611.40981](https://arxiv.org/abs/2611.40981) | `[CONOCIDO]` Cuándo promediar mejora a seleccionar con modelos de mínimos cuadrados no anidados: tres regímenes. Cotas para una búsqueda secuencial que **reutiliza la misma validación** al buscar y al pesar. **Lo más cercano a R4** | Resumen e introducción |
+| Peng y Yang, *J. Econometrics*, [doi](https://doi.org/10.1016/j.jeconom.2020.12.003); Xu y Zhang, 2025, [doi](https://doi.org/10.1017/s0266466624000355); Cui y Yang, 11-2026, [2611.29189](https://arxiv.org/abs/2611.29189) | `[CONOCIDO]` La misma comparación para modelos lineales anidados | Solo a través de los dos de Cui y Yang |
+| Yuan y Yang, *JASA* 2005, [doi](https://doi.org/10.1198/016214505000000088); Smith y Wallis, 2009, [doi](https://doi.org/10.1111/j.1468-0084.2008.00541.x); Claeskens et al., 2016, [doi](https://doi.org/10.1016/j.ijforecast.2015.12.005) | Cuándo combinar; coste de estimar los pesos | Resumen (los dos primeros); metadatos |
 | Juditsky y Nemirovski, 2000, [doi](https://doi.org/10.1214/aos/1015951994) | `[CONOCIDO]` Agregación convexa | A través del anterior |
 | Caruana et al., ICML 2004, [doi](https://doi.org/10.1145/1015330.1015432), e ICDM 2006, [doi](https://doi.org/10.1109/icdm.2006.76) | El algoritmo | Metadatos; lo describe Purucker y Beel |
 | **Purucker y Beel**, 2023, [2307.00286](https://arxiv.org/abs/2307.00286) | Cuándo sobreajustan los pesos según la métrica; dispersión y pesos discretos | §4 y fragmentos |
@@ -84,39 +95,40 @@ La columna «Leído» dice qué se abrió de verdad. «Metadatos» significa que
 |---|---|---|
 | 1A.1, saturación con $\alpha>1$ | **Fuera** | Falso como implicación (K1). Con $\gamma_2<\infty$ es Fernique–Talagrand |
 | 1A.2, factor adaptativo | **Fuera como resultado nuevo** | Vale 1 en el bloque equicorrelacionado (K2). El caso general es de `BO_IDEA_CLAUDE` |
-| 1B, curva en U y $T^*$ | **Reformular: es el centro del artículo** | Falso en general (K3), cierto con familias distintas (K4) |
+| 1B, curva en U y $T^*$ | **Fuera como resultado nuevo** | Falso en general (K3). La versión correcta es de Gui et al. y Misra et al. (K12) |
 | 2A, Caruana | **Reformular** | No es Frank–Wolfe ni hay un $M^*$ universal (K6). La parte minimax es de Dai, Rigollet y Zhang |
 | 2B.1, techo | **Observación** | Elemental con correlaciones, falso con $Q$ (K7) |
 | 2B.2, calibración | **Observación** | Ranjan y Gneiting; el enunciado general es falso (K8) |
 | 3A, partición | **Observación** | Cálculo elemental. Lo aprovechable: el 80/20 pierde como mucho $\sqrt5$ (K9) |
 | 3B, $K$ particiones | **Solo la parte adaptativa** | El resto está en Nagler et al. (K10) |
-| 4, `GUARD-AUTOML` | **Reformular** | No puede localizar $T^*$ solo con los residuos (K11) |
-| 5, Lean y Arb | **Viable** | Formalizar lo reformulado, no lo falso |
+| 4, `GUARD-AUTOML` | **Secundario** | No puede localizar $T^*$ solo con los residuos (K11). Compite con LOOCVCV (Ng), la agrupación de Misra et al. y el límite de presupuesto de Gui et al. |
+| 5, Lean y Arb | **Viable** | Solo tiene sentido sobre R3 o R4 |
 
-## 3. Por qué cambia el centro
+## 3. Qué se puede trasladar y qué no
 
-La especificación pregunta cuántas iteraciones hacen falta para sobreajustar. K3 y K4 indican que esa no es la variable decisiva:
+Con el conjunto de validación $S$ fijo, la búsqueda **aleatoria** extrae candidatas i.i.d. Es justo la hipótesis de los teoremas del mejor de $N$, que se aplican sin cambios. Decirlo es útil, pero es una observación, no un teorema.
 
-- **Si todas las candidatas tienen el mismo tipo de error**, buscar más nunca empeora el modelo elegido, por grande que sea $T$.
-- **Si unas familias tienen más ruido que otras**, o están menos correlacionadas entre sí, la búsqueda acaba prefiriendo las ruidosas, y entonces sí empeora.
+La hipótesis deja de cumplirse en dos casos habituales en AutoML, y ahí está el hueco:
 
-Esto explicaría a la vez dos observaciones publicadas sin teoría: que la mayoría de las búsquedas no sufran *overtuning* y que TabArena elija de más las redes neuronales. `[CONJ]`
+- **La búsqueda se adapta** a los resultados anteriores: BO o *successive halving*.
+- **No se elige un ganador**, sino que se promedian varios modelos: Caruana. Aquí el hueco es menor, por Cui y Yang.
 
-## 4. Reformulación propuesta para la Fase 1
+Y no he encontrado respuesta a una pregunta empírica: si que unas familias tengan más ruido que otras explica por qué la mayoría de las búsquedas no sufren *overtuning* y por qué TabArena elige de más las redes neuronales. `[CONJ]`
 
-| | Enunciado | Estado | Precedente que hay que citar |
+## 4. Vía estrecha propuesta
+
+| | Enunciado | Estado | Papel |
 |---|---|---|---|
-| **R1** | Con candidatas i.i.d. y $h(x)=\mathbb E[L\mid\hat L=x]$, la curva $T\mapsto\mathbb E L(\hat\theta_T)$ tiene como mucho tantos cambios de monotonía como $h$. Corolarios: sin *overtuning* si $h$ es monótona; $T^*$ único con dos familias gaussianas de varianza distinta | `[DEM]` si $h$ es monótona (K3). El resto `[CONJ]`: el núcleo $T(1-u)^{T-1}$ es totalmente positivo y bastaría el teorema de Karlin | Ng; Kwa et al.; Karlin |
-| **R2** | Ley explícita de la sobrerrepresentación de la familia ruidosa, para el ganador único y para Caruana | `[CONJ]` | Emelianov et al.; TabArena A.6 |
-| **R3** | Extender el límite de Nagler et al. a búsqueda adaptativa y a $T$ creciente. De ahí, la saturación en $K$ para BO | `[CONJ]` | Nagler et al.; Bayle et al. |
-| **R4** | Frontera exacta entre Caruana y ganador único, según la distancia entre modelos ($n\tau^2$), para $T$ modelos | `[DEM]` con $T=2$ (K6). El resto `[CONJ]` | Dai, Rigollet y Zhang |
-| **R5** | `GUARD-AUTOML` como **corrección por familia** de la validación, con la garantía de no empeorar cuando no hay heterogeneidad. La parada es un caso particular | `[CONJ]` | Makarova et al.; Farzaneh y Simeone |
+| **E1** | En datos reales, la diferencia de ruido o correlación entre familias predice en qué conjuntos aparece *overtuning* | `[CONJ]` | **Centro.** Es una pregunta empírica que usa la teoría publicada como herramienta |
+| **R3** | Límite de Nagler et al. con búsqueda adaptativa y $T$ creciente; de ahí, la saturación en $K$ para BO | `[CONJ]` | El único resultado teórico sin precedente encontrado, y el más difícil |
+| **R4** | Cuándo gana Caruana al ganador único, según la distancia entre modelos ($n\tau^2$), para $T$ predictores ya entrenados | `[DEM]` con $T=2$ (K6). El resto `[CONJ]` | Apoyo. Hay que separarlo de Cui y Yang |
+| **R2** | Ley de la sobrerrepresentación de la familia ruidosa dentro del ensamblado de Caruana | `[CONJ]` | Apoyo. Con un solo ganador es casi inmediata (Emelianov et al.) |
+| **R5** | Corrección por familia de la validación | `[CONJ]` | Solo si mejora a los métodos de la fila 4 de §2 |
+| ~~R1~~ | Número de giros de la curva | `[CONOCIDO]` | Herramienta que se cita |
 
-**Título provisional alternativo:** *When Does More AutoML Hurt? Heterogeneous Validation Noise, Overtuning, and Greedy Ensembles*.
+**Prueba de fuego, antes de cualquier teoría.** Con las predicciones guardadas de TabRepo se puede medir en qué conjuntos aparece *overtuning* y si lo predice la diferencia entre familias. El criterio de éxito se fija por escrito antes de mirar los datos. **Si E1 falla, recomiendo abandonar el proyecto.**
 
-**Prueba de fuego para la Fase 1.** Con datos reales hay que comprobar que (i) las familias difieren en ruido o correlación y (ii) esa diferencia predice en qué conjuntos aparece *overtuning*. Si (ii) falla, la tesis se queda en teoría sin fenómeno, y el dictamen debe ser No-Go.
-
-**Riesgos.** R1 es corto; el peso del artículo tiene que venir de R2–R4. Ng (1997) podría contener parte de R1. *Annals of Statistics* parece poco realista; *JMLR* encaja mejor.
+**Riesgos.** El campo se mueve muy deprisa: Gui et al. es del 25-10-2026 y Misra et al., del 22-12-2026. El título *When Does More AutoML Hurt?* ya no conviene, porque Alladin et al. usan *When Does More Sampling Hurt?*. Con E1 solo, el destino razonable es un congreso de AutoML o *TMLR*. *JMLR* exigiría además un teorema sólido en R3, y *Annals of Statistics* queda descartado.
 
 ## 5. Datos y entorno
 
@@ -126,11 +138,11 @@ Esto explicaría a la vez dos observaciones publicadas sin teoría: que la mayor
 
 ## 6. Alcance de la búsqueda y pendientes
 
-Fuentes: API de arXiv, OpenAlex (por título y resumen) y web general. No haber encontrado un precedente no demuestra que no exista. No busqué R1–R4 en zbMATH ni en MathSciNet.
+Fuentes: API de arXiv, OpenAlex (títulos, resúmenes y citas) y web general. No haber encontrado un precedente no demuestra que no exista, y esta auditoría ya falló una vez por eso. No busqué R2–R4 en zbMATH ni en MathSciNet.
 
 Pendiente antes de afirmar prioridad por escrito:
 
-1. **Leer Ng (1997) completo.** Es lo que más puede afectar a R1. `andrewng.org` y `ai.stanford.edu` están bloqueados en este entorno.
+1. Leer completos Cui y Yang (los dos) y Peng y Yang antes de escribir nada sobre R4.
 2. Buscar en estadística y economía la curva $T\mapsto\mathbb E L(\hat\theta_T)$ con error heterocedástico (*selection index*, *ranking and selection*, *implicit variance*).
 3. Karlin (1968), para el enunciado exacto de la disminución de variación.
 4. Guyon (1997) y Lévesque (2018), citados por otros y no localizados.

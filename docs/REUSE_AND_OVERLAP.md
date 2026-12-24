@@ -53,6 +53,6 @@ El protocolo de la Fase 4 debe declarar estos solapamientos y separar los conjun
 
 ## 5. Qué sería propio de este repositorio
 
-R1–R5 de `PRIORITY_AUDIT.md`, §4. Ninguno aparece en los cinco repositorios.
+E1 y R2–R5 de `PRIORITY_AUDIT.md`, §4. Ninguno aparece en los cinco repositorios. R1 tampoco, pero ya está publicado por otros autores (K12).
 
 **Límite.** Solo se han revisado los cinco que cita la especificación. El autor tiene otros sobre optimización bayesiana, algunos de esta misma semana, que no se han abierto.

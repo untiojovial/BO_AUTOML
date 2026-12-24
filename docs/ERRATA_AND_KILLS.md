@@ -1,6 +1,6 @@
 # Errores y descartes
 
-Abierto en la Fase 0 (24-12-2026). Recoge lo que la especificación daba por cierto y no lo es, con su prueba o contraejemplo.
+Abierto en la Fase 0 (24-12-2026). Recoge lo que la especificación daba por cierto y no lo es, con su prueba o contraejemplo. K12 y K13 salieron al revisar la literatura.
 
 Etiquetas: `[DEM]` demostrado aquí; `[NUM]` cuadratura en coma flotante; `[CONJ]` sin demostrar; `[CONOCIDO]` publicado. Las cifras salen de `experiments/phase0_checks.py`, y `--verificar` comprueba que coinciden con este texto.
 
@@ -19,6 +19,8 @@ Notación: $n$ es el tamaño de validación, $L$ la pérdida poblacional, $\hat 
 | K9 | 3A: forma cerrada de la partición; pérdida del 80/20 en los extremos | Cerrada solo si $\gamma=1/2$; la pérdida está acotada |
 | K10 | 3B: teorema de saturación en $K$ | **Ya publicado** para candidatas fijas |
 | K11 | 4: detectar $T^*$ mirando solo los residuos | Imposible sin un supuesto sobre las familias `[CONJ]` |
+| K12 | *(No es de la especificación.)* R1, mi reformulación de 1B | **Ya publicada** |
+| K13 | *(No es de la especificación.)* Khalaf et al., NeurIPS 2025, teorema 1 | **Falso** tal como está enunciado |
 
 ## K1. El espectro no decide si el sobreajuste satura
 
@@ -52,7 +54,7 @@ Con $\Sigma=(1-\rho)I+\rho\mathbf 1\mathbf 1^\top$ y $L$ constante, $\sqrt n$ po
 
 **Ejemplo `[NUM]`.** Pérdidas $L=\sqrt U$ con $U$ uniforme, de modo que el mejor de $T$ decae como $T^{-1/2}$, y $n=100$. La cota tiene su mínimo en $T=$ 128<!--k3_sin_u/T_que_minimiza_la_cota-->. El riesgo exacto ahí es 0,131<!--k3_sin_u/riesgo_en_ese_T--> y sigue bajando hasta 0,050<!--k3_sin_u/riesgo_en_T_max--> con $T=2^{20}$. Parar donde dice la cota costaría 2,6 veces más riesgo.
 
-**Precedentes.** Ng (1997) y Kwa et al. (2024, teorema 6) tratan el mismo mecanismo. Véase `PRIORITY_AUDIT.md`, §2.
+**Precedente.** `[CONOCIDO]` Es un caso de Gui et al. (2026, §3.3), que lo enuncian para cualquier ruido log-cóncavo. La prueba de arriba es independiente, pero el resultado no es nuevo.
 
 ## K4. La U aparece cuando las familias son distintas
 
@@ -64,6 +66,8 @@ Dos familias al 50 %: A con pérdida 0,20 y B con 0,23. $n=400$. `[NUM]`
 | Mismo ruido; las de A son copias de un modelo y las de B son independientes | 3<!--k4_con_u/correlacion_distinta/T_optimo--> | 0,2095<!--k4_con_u/correlacion_distinta/riesgo_minimo--> | 0,2150<!--k4_con_u/correlacion_distinta/riesgo_T1--> | 0,2300<!--k4_con_u/correlacion_distinta/riesgo_T_max--> |
 
 En ambos casos buscar mucho acaba siendo **peor que no buscar**. Con ruido distinto, la familia peor gana el 99,7<!--k4_con_u/ruido_distinto/prob_familia_B_en_T_max*100--> % de las veces al final. Es lo que describe TabArena en su apéndice A.6.
+
+**Precedentes.** `[CONOCIDO]` Ng (1997, §3.2) ya da esta causa: las hipótesis buenas tienen errores de validación menos dispersos y pierden la carrera por el mínimo. Gui et al. (2026, prop. 3.4) dan el límite con varianza dependiente de la calidad.
 
 ## K5. La suma de la especificación, resuelta
 
@@ -133,6 +137,41 @@ Igual que en 1B, esto optimiza una cota.
 Bajo K3 parar antes siempre perjudica o no cambia nada, así que un detector válido debe **no parar nunca** ahí. Bajo K4 sí conviene. Los dos casos se distinguen por la relación entre $L$ y el ruido de cada familia. El espectro de los residuos informa del ruido, pero $L$ solo se conoce con un error del mismo orden, $n^{-1/2}$, que el efecto buscado.
 
 `[CONJ]` Ninguna regla que use solo la matriz de residuos localiza $T^*$ de forma consistente sin un supuesto sobre las familias. Se probaría con un argumento de dos puntos.
+
+## K12. Mi propia propuesta R1 no era nueva
+
+La primera versión de la auditoría ponía en el centro este enunciado: la curva $T\mapsto\mathbb E L(\hat\theta_T)$ no cambia de sentido más veces que $h$. Es el **teorema 3.2 de Gui et al.** (octubre de 2026). Misra et al. (22-12-2026) lo afinan y añaden una cota inferior.
+
+**Prueba corta `[CONOCIDO]`.** Sumando por partes, $\mathbb E L(\hat\theta_T)=h_0+\sum_k (h_k-h_{k-1})S_k^T$, con $S_k=P(\hat L\ge x_k)$. La diferencia entre $T+1$ y $T$ es una suma de exponenciales en $T$ con coeficientes $(h_k-h_{k-1})(S_k-1)$. Por la regla de Descartes no se anula más veces que cambios de signo tienen los coeficientes. $\square$
+
+**Comprobación.** En aritmética entera exacta, 4000<!--k12_mejor_de_n/descartes/casos--> casos al azar dan 0<!--k12_mejor_de_n/descartes/violaciones--> violaciones, y la cota se alcanza con dos o más giros en 89<!--k12_mejor_de_n/descartes/cota_alcanzada_con_2_o_mas-->.
+
+**El ejemplo de Ng, reproducido.** Con su montaje exacto (§3.1):
+
+| | Aquí | Ng (1997) |
+|---|---|---|
+| $h(0{,}17)$ | 0,0648<!--k12_mejor_de_n/ng/h_017--> | 0,0648 |
+| $h(0{,}20)$ | 0,0252<!--k12_mejor_de_n/ng/h_020--> | 0,0252 |
+| $h(0{,}23)$ | 0,0727<!--k12_mejor_de_n/ng/h_023--> | 0,0727 |
+| Riesgo mínimo | 0,035<!--k12_mejor_de_n/ng/riesgo_minimo--> | ≈ 0,035 |
+| Riesgo con $T\to\infty$ | 0,206<!--k12_mejor_de_n/ng/limite--> | ≈ 0,206 |
+| $T$ óptimo | 99<!--k12_mejor_de_n/ng/T_optimo--> | ≈ 101 |
+
+La única diferencia es el óptimo, y la curva es casi plana ahí: 0,034669<!--k12_mejor_de_n/ng/riesgo_minimo--> frente a 0,034671<!--k12_mejor_de_n/ng/riesgo_T_101--> con $T=101$.
+
+## K13. Un teorema publicado que no se puede citar como está
+
+Khalaf et al. (NeurIPS 2025, teorema 1 y corolario 1) afirman que, para el mejor de $n$ y **cualquier** recompensa verdadera acotada y no negativa, la curva tiene como mucho un extremo interior.
+
+**`[DEM]` Es falso.** Sea $U\sim\mathrm{Unif}(0,1)$ el cuantil de la puntuación, y la recompensa 1 en $[0;\,0{,}5]$ y en $(0{,}9;\,0{,}99]$, y 0 en el resto. Entonces
+
+$$f(n)=0{,}5^n+0{,}99^n-0{,}9^n .$$
+
+Empieza en 0,59<!--k12_mejor_de_n/khalaf/f_1-->, baja a 0,366<!--k12_mejor_de_n/khalaf/f_minimo--> en $n=$ 3<!--k12_mejor_de_n/khalaf/n_minimo-->, sube a 0,706<!--k12_mejor_de_n/khalaf/f_maximo--> en $n=$ 25<!--k12_mejor_de_n/khalaf/n_maximo--> y tiende a 0. Son dos extremos interiores, comprobados con fracciones exactas.
+
+**Dónde falla la prueba.** Aplican la disminución de variación de Karlin a $h_\theta(x)=r_t(x)\,\partial_\theta\log p_\theta(x)$, que depende de $\theta$. El teorema exige una función fija.
+
+**Qué citar en su lugar.** Gui et al., teorema 3.2. La conclusión de Khalaf et al. sí vale si la recompensa condicionada tiene un solo giro. Misra et al. muestran curvas reales con dos giros. No he visto que nadie señale el error de forma explícita.
 
 ## Referencias mal citadas en la especificación
 
