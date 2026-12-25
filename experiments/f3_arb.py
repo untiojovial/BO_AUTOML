@@ -7,7 +7,7 @@ from pathlib import Path
 
 from flint import acb, arb, ctx, fmpz
 
-ctx.prec = 160
+ctx.prec = 400
 LIM = 25
 
 

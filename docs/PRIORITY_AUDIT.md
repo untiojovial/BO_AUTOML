@@ -70,6 +70,8 @@ La columna «Leído» dice qué se abrió de verdad. «Metadatos» significa que
 | Caruana et al., ICML 2004, [doi](https://doi.org/10.1145/1015330.1015432), e ICDM 2006, [doi](https://doi.org/10.1109/icdm.2006.76) | El algoritmo | Metadatos; lo describe Purucker y Beel |
 | **Purucker y Beel**, 2023, [2307.00286](https://arxiv.org/abs/2307.00286) | Cuándo sobreajustan los pesos según la métrica; dispersión y pesos discretos | §4 y fragmentos |
 | **TabArena**, [2506.16791](https://arxiv.org/abs/2506.16791) | Ap. A.6: ModernNCA y RealMLP se eligen de más por sobreajuste. ModernNCA empeora a partir de 25 configuraciones. **Piden un método para corregirlo** | Ap. A.6 |
+| **Lacoste et al.**, 2014, [1402.0796](https://arxiv.org/abs/1402.0796) | `[CONOCIDO]` Mezclar configuraciones durante la búsqueda gana a elegir una sola, en 22 conjuntos de regresión y 39 de clasificación. Añadido el 25-12-2026 | Resumen y fragmentos |
+| **Lévesque, Gagné y Sabourin**, UAI 2016, [1605.06394](https://arxiv.org/abs/1605.06394) | `[CONOCIDO]` Dicen expresamente que quedarse con una sola configuración sobreajusta la validación y que elegir varias lo reduce. No comparan con la parada ideal ni miden el *overtuning*. Añadido el 25-12-2026 | Resumen y §§2, 4 (fragmentos) |
 | Auto-sklearn, NeurIPS 2015, y 2.0, [doi](https://doi.org/10.15488/15562); AutoGluon, [2003.06505](https://arxiv.org/abs/2003.06505) | Sistemas de referencia | Metadatos |
 
 ### Diversidad y calibración

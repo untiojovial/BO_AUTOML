@@ -6,7 +6,7 @@ Fecha: 25-12-2026. Las cifras salen de `results/` y las comprueba `paper/check_n
 
 1. **E1 falla.** La diferencia de ruido entre familias no explica en qué conjuntos aparece el *overtuning* mejor que el ruido total.
 2. **El problema es real y frecuente** con 100 filas de validación, también con búsqueda bayesiana.
-3. **Parar antes ayuda poco. Promediar las mejores ayuda mucho.** Es el hallazgo que pasa a la Fase 4.
+3. **Con poca validación, promediar las mejores ayuda más que parar antes**, incluso si se conociera el momento ideal de parar. Es el hallazgo que pasa a la Fase 4. Con mucha validación, la ventaja casi desaparece.
 4. **`GUARD-AUTOML` no se sostiene** en ninguna de las tres versiones probadas.
 
 ## E1: prueba con el criterio fijado de antemano
@@ -73,7 +73,21 @@ Media de las $k$ mejores tras 1.000 pruebas, frente a **una sola con el mejor mo
 | Diferencia mediana, $m=100$ | −0,15<!--@f1_promedio:resumen/100/frente_a_mejor_T/5--> | −0,24<!--@f1_promedio:resumen/100/frente_a_mejor_T/10--> | −0,29<!--@f1_promedio:resumen/100/frente_a_mejor_T/20--> | −0,33<!--@f1_promedio:resumen/100/frente_a_mejor_T/50--> |
 | Conjuntos en que gana | 87<!--@f1_promedio:resumen/100/gana_a_mejor_T/5*100--> % | 92<!--@f1_promedio:resumen/100/gana_a_mejor_T/10*100--> % | 92<!--@f1_promedio:resumen/100/gana_a_mejor_T/20*100--> % | 95<!--@f1_promedio:resumen/100/gana_a_mejor_T/50*100--> % |
 
-El OT mediano pasa de 0,27<!--@f1_promedio:resumen/100/ot_mediana/1--> con una sola a 0,00<!--@f1_promedio:resumen/100/ot_mediana/20--> con 20.
+### Corrección: la ventaja estaba inflada
+
+Las tablas 1B, 1C, 1E y la anterior miden el riesgo en filas **fuera de pliegue**, donde a cada fila la predice un solo modelo. En el test de TabRepo cada configuración ya es la media de una bolsa de modelos, y promediar encima aporta menos. Las mismas selecciones, medidas en los dos sitios ($k=20$ frente a la parada ideal):
+
+| Filas para elegir | Fuera de pliegue | **Test exterior** | Gana en test |
+|---|---|---|---|
+| 100 | −0,31<!--@f1_test_exterior:resumen/100/fuera_de_pliegue/k20_menos_ideal/mediana--> | **−0,11<!--@f1_test_exterior:resumen/100/test/k20_menos_ideal/mediana-->** | 32<!--@f1_test_exterior:resumen/100/test/k20_menos_ideal/gana--> de 37<!--@f1_test_exterior:resumen/100/test/n--> |
+| 400 | −0,18<!--@f1_test_exterior:resumen/400/fuera_de_pliegue/k20_menos_ideal/mediana--> | **−0,04<!--@f1_test_exterior:resumen/400/test/k20_menos_ideal/mediana-->** | 29<!--@f1_test_exterior:resumen/400/test/k20_menos_ideal/gana--> de 37<!--@f1_test_exterior:resumen/400/test/n--> |
+| 1600 | −0,12<!--@f1_test_exterior:resumen/1600/fuera_de_pliegue/k20_menos_ideal/mediana--> | **−0,02<!--@f1_test_exterior:resumen/1600/test/k20_menos_ideal/mediana-->** | 20<!--@f1_test_exterior:resumen/1600/test/k20_menos_ideal/gana--> de 28<!--@f1_test_exterior:resumen/1600/test/n--> |
+
+El efecto con 100 filas sigue siendo claro, pero es un tercio de lo que parecía. Con 1.600 es casi nulo. La Fase 4 usa el test como medida principal. (`topo_2_1` se retira: su archivo de test está truncado en origen.)
+
+### *Overtuning* al promediar
+
+Fuera de pliegue, el OT mediano pasa de 0,27<!--@f1_promedio:resumen/100/ot_mediana/1--> con una sola a 0,00<!--@f1_promedio:resumen/100/ot_mediana/20--> con 20.
 
 ## 1D. Partición
 
@@ -101,4 +115,4 @@ Con $m=400$, la versión de Rademacher empeora: +0,08<!--@f1_elegir:resumen/400/
 
 - **La hipótesis original y la de las familias: NO-GO.** No se vuelve a ellas.
 - **GO, con otro centro: «promediar, no parar».** Las hipótesis se fijan en [`PROTOCOL_EXPERIMENTS.md`](PROTOCOL_EXPERIMENTS.md) y se contrastan con conjuntos que siguen sin abrirse.
-- **Novedad, sin exagerar.** Que promediar estabiliza la selección se sabe desde hace décadas, y Cawley y Talbot (2010) lo mencionan como remedio. Lo que no he encontrado es la comparación con la parada ideal ni la medida de cuánto desaparece el *overtuning*.
+- **Novedad, sin exagerar.** Que promediar estabiliza la selección se sabe desde hace décadas. Lacoste et al. (2014) y Lévesque et al. (2016) ya muestran que mezclar configuraciones gana a elegir una sola, y Cawley y Talbot (2010) lo mencionan como remedio. Lo que no he encontrado es la comparación con la parada ideal ni la medida de cuánto desaparece el *overtuning*.

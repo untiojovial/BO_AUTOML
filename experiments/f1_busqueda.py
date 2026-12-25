@@ -57,7 +57,8 @@ def objetivo(y):
     return np.minimum(z, np.median(z) + 2 * (np.median(z) - z.min()) + 1e-9)
 
 
-def gp_ei(v, D2, w, rng):
+def gp_ei(v, D2, w, rng, brecha=None):
+    """`brecha`, si se da, es un diccionario donde se anota t -> cota del arrepentimiento restante (Makarova et al., 2022)."""
     s = ini(v, w, rng)
     K, ruido, cada = None, None, 25
     while len(s) < T:
@@ -84,6 +85,9 @@ def gp_ei(v, D2, w, rng):
         m = b @ V
         va = np.maximum(1 - np.einsum("ij,ij->j", V, V), 1e-10)
         dt = np.sqrt(va)
+        if brecha is not None:
+            c = np.sqrt(2 * np.log(len(v) * t**2 * np.pi**2 / 0.6) / 5) * dt
+            brecha[t] = sd * float((m + c)[s].min() - (m - c).min())
         u = (z.min() - m) / dt
         ei = dt * (u * norm.cdf(u) + norm.pdf(u))
         ei[s] = -1

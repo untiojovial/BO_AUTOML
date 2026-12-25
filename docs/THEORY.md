@@ -25,16 +25,16 @@ $$\rho(k)=-\frac Bk\sum_{i\le k}e_i-\Bigl(1-\frac1k\Bigr)\delta .$$
 
 **Teorema 3 (regla exacta) `[DEM]` `[LEAN: coste_succ_sub, k_optimo]`.** Sea $D_k=\sum_{i\le k}i\,(e_i-e_{i+1})$. Entonces
 $$\rho(k+1)-\rho(k)=\frac{B D_k-\delta}{k(k+1)},$$
-$D_k$ es creciente, y $\rho$ alcanza su mínimo en el primer $k$ con $B D_k\ge\delta$.
+$D_k$ es creciente, y $\rho$ alcanza su mínimo en el primer $k$ con $B D_k\ge\delta$ (o en $k=T$ si no hay ninguno).
 
 *Prueba.* $\sum_{i\le k}(e_i-e_{k+1})=D_k$ por partes. Sustituyendo, $\frac1k\sum_{i\le k}e_i-\frac1{k+1}\sum_{i\le k+1}e_i=\frac{D_k}{k(k+1)}$, y el segundo término aporta $-\delta/(k(k+1))$. Como $e$ es decreciente, $D_k$ crece, así que la diferencia cambia de signo una sola vez. $\square$
 
-No supone normalidad ni $T$ grande. Se comprobó antes en 20.000 casos al azar, sin fallos `[NUM]`.
+No supone normalidad ni $T$ grande. Se comprobó antes en 20.000<!--@f2_ley_k:regla_exacta/casos--> casos al azar, con 0<!--@f2_ley_k:regla_exacta/fallos--> fallos `[NUM]`.
 
 **Corolario 4 `[DEM]` `[LEAN: k_optimo_exponencial]`.** Si $i(e_i-e_{i+1})=\beta$ para todo $i$ (cola exponencial, por la representación de Rényi), entonces
 $$k^*=\Bigl\lfloor\frac{\delta}{B\beta}\Bigr\rfloor+1 .$$
 
-**Lectura para la normal.** Con $\sigma^2=\tau^2+s^2$, los espaciamientos se comportan como $\beta\approx\sigma/\sqrt{2\ln T}$ para $i$ fijo y $T\to\infty$, de modo que $k^*\approx\delta\,\sigma\sqrt{2\ln T}/\tau^2$. Conviene promediar más cuanto más ruido hay y cuanto más se ha buscado. Es una aproximación: con $T=1000$ el primer espaciamiento es 0,287<!--@f2_ley_k:normal/1000/primer_espaciamiento--> y la fórmula da 0,269<!--@f2_ley_k:normal/1000/raiz_teorica-->, y los siguientes crecen `[NUM]`, así que el corolario sobrestima $k^*$ cuando este es grande.
+**Lectura para la normal.** Con $\sigma^2=\tau^2+s^2$, los espaciamientos se comportan como $\beta\approx\sigma/\sqrt{2\ln T}$ para $i$ fijo y $T\to\infty$, de modo que $k^*\approx\delta\,\sigma\sqrt{2\ln T}/\tau^2$. Conviene promediar más cuanto más ruido hay y cuanto más se ha buscado. Es una aproximación: con $T=1000$ el primer espaciamiento es 0,287<!--@f2_ley_k:normal/1000/primer_espaciamiento--> y la fórmula da 0,269<!--@f2_ley_k:normal/1000/raiz_teorica-->, y los siguientes crecen `[ARB]` (certificado hasta el 30.º), así que el corolario sobrestima $k^*$ cuando este es grande.
 
 **Corolario 5 `[DEM]`.** Con $\delta>0$ fijo, $k$ fijo y errores normales, promediar $k$ gana a la ganadora para todo $T$ suficientemente grande: el coste $B(e_1-\frac1k\sum_{i\le k}e_i)$ tiende a 0 y el dividendo $(1-1/k)\delta$ no.
 
@@ -49,11 +49,15 @@ $$-\ln\sum_i w_ip_i\;\le\;\bar\ell-\ln\Bigl(1+\frac{V}{2(1+M)}\Bigr).$$
 
 *Prueba.* Para $x\ge-M$ vale $e^x\ge1+x+\frac{x^2}{2(1+M)}$. Si $x\ge0$ es la cota de Taylor. Si $x=-t<0$, basta $2(1+t)e^{-t}\ge2-t^2$; la diferencia vale 0 en $t=0$ y su derivada es $2t(1-e^{-t})\ge0$. Se aplica a $x=\bar\ell-\ell_i$ y se promedia: el término lineal se anula. $\square$
 
-**Lectura.** $V$ es la dispersión de las pérdidas entre modelos en la misma fila: justo la parte del error de validación que no es común a todos, la que hace ganar a un modelo por suerte. Con pérdida logarítmica no hace falta suponer nada más sobre la diversidad.
+**Lectura.** Promediando sobre filas, $\mathbb E V=\sum_i w_i\bigl[\operatorname{Var}(\ell_i-\bar\ell)+(L_i-\bar L)^2\bigr]$. El primer término es justo el ruido de validación que no es común a todos, el que hace ganar a un modelo por suerte. Con pérdida logarítmica no hace falta suponer nada más sobre la diversidad.
+
+**Límite.** El teorema es fila a fila. Como el logaritmo es cóncavo, al promediar filas **no** se puede cambiar $V$ por $\mathbb EV$: si la dispersión se concentra en unas pocas filas, el dividendo es menor de lo que sugiere $\mathbb EV$.
 
 **Proposición 7 (rescate) `[DEM]` `[LEAN: rescate]`.** Si la búsqueda cambia un modelo por otro peor en $\Delta\le z\sqrt{v/m}$, y la mezcla a medias de ambos tiene un dividendo de al menos $\kappa v$, la mezcla no es peor que el modelo abandonado en cuanto $z\le2\kappa\sqrt{mv}$.
 
 *Prueba.* El riesgo de la mezcla es a lo sumo $R+\Delta/2-\kappa v$, y $\frac z2\sqrt{v/m}\le\kappa\sqrt{mv}\sqrt{v/m}=\kappa v$. $\square$
+
+**Con pérdida logarítmica, $\kappa$ es explícita `[DEM]`.** Si $|\ell_1-\ell_2|\le2M$ en toda fila, vale $\kappa=\dfrac1{8(1+M)+4M^2}$. *Prueba.* En una fila con $d=\ell_1-\ell_2$, $V=d^2/4$ y las pérdidas pasan de la media en $|d|/2\le M$. Por el teorema 6 y $\ln(1+x)\ge x/(1+x)$, el dividendo es al menos $\frac{d^2}{8(1+M)+d^2}\ge\kappa d^2$. Se promedia y se usa $\mathbb E d^2\ge v$. $\square$
 
 La hipótesis sobre $\Delta$ es natural: si gana el peor, la suerte ha compensado $\Delta$, y $z$ es el número de errores típicos que ha hecho falta. **Límite:** solo compara dos modelos. No demuestra que promediar las $k$ mejores iguale siempre a la parada ideal, y no es cierto siempre: basta que las $k$ mejores sean copias de un modelo malo.
 
@@ -65,7 +69,7 @@ La hipótesis sobre $\Delta$ es natural: si gana el peor, la suerte ha compensad
 
 ## 5. Búsqueda adaptativa
 
-**Proposición 9 `[DEM]`.** Si los $\hat L_i$ son intercambiables, el mínimo de $T$ candidatos distintos tiene la misma ley con cualquier búsqueda, por adaptativa que sea. Si además $(L_i,\hat L_i)$ son conjuntamente intercambiables, también el riesgo del elegido.
+**Proposición 9 `[DEM]`.** Si los $\hat L_i$ son intercambiables, también dadas las características que use la búsqueda, el mínimo de $T$ candidatos distintos tiene la misma ley con cualquier búsqueda, por adaptativa que sea. Si además $(L_i,\hat L_i)$ son conjuntamente intercambiables, también el riesgo del elegido.
 
 *Prueba.* Condicionando en lo ya visto, el siguiente candidato, se elija como se elija, es una extracción sin reemplazo de los no vistos: por intercambiabilidad su ley condicional no depende del índice. Por inducción, la sucesión observada tiene la misma ley que la del orden fijo. $\square$
 

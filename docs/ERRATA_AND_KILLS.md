@@ -185,6 +185,10 @@ Las tres versiones pierden frente a promediar un número fijo de las mejores: pa
 
 Con 100 filas de validación, 50 pasos de Caruana mejoran a la ganadora en −0,26<!--@f1_elegir:resumen/100/caruana_50/mediana-->, y la media simple de las 10 mejores, en −0,55<!--@f1_elegir:resumen/100/media_10_mejores/mediana-->. Caruana et al. ya avisaban de este sobreajuste y proponían empezar por varias de las mejores.
 
+## K17. Medir fuera de pliegue exagera lo que aporta promediar
+
+Mi primera medida usaba filas fuera de pliegue. Ahí cada fila la predice un solo modelo, mientras que en el test de TabRepo cada configuración ya es una bolsa. Con 100 filas de validación, la ventaja sobre la parada ideal baja de −0,31<!--@f1_test_exterior:resumen/100/fuera_de_pliegue/k20_menos_ideal/mediana--> a −0,11<!--@f1_test_exterior:resumen/100/test/k20_menos_ideal/mediana-->. Se detectó en el ensayo, antes de congelar el protocolo de la Fase 4.
+
 ## Referencias mal citadas en la especificación
 
 | Dice | Es |
