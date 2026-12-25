@@ -1,4 +1,4 @@
-\begin{thebibliography}{35}
+\begin{thebibliography}{38}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -109,6 +109,15 @@ Matthias Feurer, Aaron Klein, Katharina Eggensperger, Jost~Tobias Springenberg,
 \newblock In \emph{Advances in Neural Information Processing Systems},
   volume~28, pages 2755--2763, 2015.
 
+\bibitem[Grinsztajn et~al.(2022)Grinsztajn, Oyallon, and
+  Varoquaux]{grinsztajn2022}
+L{\'e}o Grinsztajn, Edouard Oyallon, and Ga{\"e}l Varoquaux.
+\newblock Why do tree-based models still outperform deep learning on typical
+  tabular data?
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}, volume~35, 2022.
+\newblock arXiv:2207.08815.
+
 \bibitem[Gui et~al.(2026)Gui, Shao, Li, Guo, and Wang]{gui2026}
 Cheng Gui, Yihua Shao, Lei Li, Jingcai Guo, and Maolin Wang.
 \newblock Whether or where? {T}ail calibration signals finite-budget reward
@@ -194,6 +203,14 @@ James Pickands.
 \newblock \emph{The Annals of Mathematical Statistics}, 39\penalty0
   (3):\penalty0 881--889, 1968.
 
+\bibitem[Purucker and Beel(2022)]{purucker2023assembled}
+Lennart Purucker and Joeran Beel.
+\newblock {Assembled-OpenML}: Creating efficient benchmarks for ensembles in
+  {AutoML} with {OpenML}.
+\newblock In \emph{International Conference on Automated Machine Learning,
+  Workshop Track}, 2022.
+\newblock arXiv:2307.00285.
+
 \bibitem[Purucker and Beel(2023)]{purucker2023}
 Lennart Purucker and Joeran Beel.
 \newblock {CMA-ES} for post hoc ensembling in {AutoML}: A great success and
@@ -201,6 +218,16 @@ Lennart Purucker and Joeran Beel.
 \newblock In \emph{International Conference on Automated Machine Learning},
   2023.
 \newblock arXiv:2307.00286.
+
+\bibitem[Purucker et~al.(2023)Purucker, Schneider, Anastacio, Beel, Bischl, and
+  Hoos]{purucker2023qdo}
+Lennart Purucker, Lennart Schneider, Marie Anastacio, Joeran Beel, Bernd
+  Bischl, and Holger Hoos.
+\newblock {Q(D)O-ES}: Population-based quality (diversity) optimisation for
+  post hoc ensemble selection in {AutoML}.
+\newblock In \emph{International Conference on Automated Machine Learning},
+  volume 224 of \emph{Proceedings of Machine Learning Research}, 2023.
+\newblock arXiv:2307.08364.
 
 \bibitem[Ranjan and Gneiting(2010)]{ranjan2010}
 Roopesh Ranjan and Tilmann Gneiting.

@@ -134,9 +134,17 @@ def conjuntos():
             r" \\ \midrule \endhead \bottomrule \endfoot" + "\n" + "\n".join(" & ".join(x) + r" \\" for x in f) + "\n" + r"\end{longtable}" + "\n")
 
 
+def estudio2():
+    d = J("f5_confirmacion")["resumen"]
+    F = {"parada_fija": "Best fixed stopping (hindsight)", "una": "Single best, no stopping", "caruana": "Basic greedy ensemble", "caruana_mejorado": "Improved greedy ensemble", "k5": "Average of top 5", "k10": "Average of top 10",
+         "k50": "Average of top 50", "todas": "Average of all"}
+    return tabla("l" + "rcr" * 2, ["Rival"] + ["Median", "95\\% CI", "Wins"] * 2,
+                 [[n] + [x for h in "AB" for v in [d[h]["k20_menos"][k]] for x in (num(v["mediana"]), f"$[{v['ic95_mediana'][0]:.2f},{v['ic95_mediana'][1]:.2f}]$", f"{v['gana']}/{v['n']}")] for k, n in F.items()])
+
+
 def tablas():
     return {"hypotheses": hipotesis(), "main": comparaciones(["azar_100_test", "azar_400_test"]), "oof": comparaciones(["azar_100_oof", "azar_400_oof"]), "all": comparaciones(["azar_toda_test"]), "bo": bo(),
-            "e1": e1(), "adaptive": adaptativo(), "split": particion(), "zones": zonas(), "practice": practica(), "robust": robustez(), "family": familias(), "datasets": conjuntos()}
+            "e1": e1(), "adaptive": adaptativo(), "split": particion(), "zones": zonas(), "practice": practica(), "robust": robustez(), "family": familias(), "datasets": conjuntos(), "study2": estudio2()}
 
 
 if __name__ == "__main__":

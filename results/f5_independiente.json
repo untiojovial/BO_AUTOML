@@ -1,0 +1,231 @@
+{
+ "resumen": {
+  "frente_a_fija": {
+   "n": 44,
+   "gana": 38,
+   "mediana": -0.13151111824329148,
+   "p_signo": 4.715187742476701e-07
+  },
+  "frente_a_una": {
+   "n": 44,
+   "gana": 40,
+   "mediana": -0.21550317195662355,
+   "p_signo": 8.525717021257151e-09
+  },
+  "mismo_signo_que_el_original": 41,
+  "original_por_grupos": {
+   "n": 34,
+   "gana": 30,
+   "mediana": -0.09819373690733708,
+   "p_signo": 3.08244489133358e-06
+  }
+ },
+ "grupos": {
+  "puma": [
+   "puma32H",
+   "puma8NH"
+  ],
+  "defectos de software": [
+   "pc3",
+   "mc1",
+   "jm1"
+  ],
+  "vuelo F16": [
+   "ailerons",
+   "elevators"
+  ],
+  "agnostic": [
+   "ada",
+   "hiva_agnostic"
+  ],
+  "sint\u00e9ticos de Friedman y Breiman": [
+   "fried",
+   "2dplanes",
+   "twonorm"
+  ],
+  "vivienda": [
+   "house_16H",
+   "houses",
+   "house_sales",
+   "house_prices_nominal"
+  ]
+ },
+ "conjuntos": {
+  "house_16H": {
+   "frente_a_fija": -0.23064330648708675,
+   "frente_a_una": -0.23064330648707995
+  },
+  "Mercedes_Benz_Greener_Manufacturing": {
+   "frente_a_fija": -0.19268503691030123,
+   "frente_a_una": -4.4361392121193095
+  },
+  "wind": {
+   "frente_a_fija": -0.29717432335418476,
+   "frente_a_una": -0.29717432335418476
+  },
+  "Moneyball": {
+   "frente_a_fija": -0.19855025737977094,
+   "frente_a_una": -0.19855025737976897
+  },
+  "yprop_4_1": {
+   "frente_a_fija": -0.4333026543848372,
+   "frente_a_una": -0.8378540101050279
+  },
+  "fried": {
+   "frente_a_fija": -0.11443033823387151,
+   "frente_a_una": -0.12969073000322695
+  },
+  "us_crime": {
+   "frente_a_fija": -0.4417536856892364,
+   "frente_a_una": -0.5826072937096931
+  },
+  "houses": {
+   "frente_a_fija": -0.10181420078056001,
+   "frente_a_una": -0.14376124428198966
+  },
+  "cardiotocography": {
+   "frente_a_fija": 0.00390947633417925,
+   "frente_a_una": 0.003909476334179282
+  },
+  "baseball": {
+   "frente_a_fija": -0.2686625705550389,
+   "frente_a_una": -0.3432963645144057
+  },
+  "space_ga": {
+   "frente_a_fija": -0.004515533620397917,
+   "frente_a_una": -0.004515533620398504
+  },
+  "pbcseq": {
+   "frente_a_fija": -0.07399180833845177,
+   "frente_a_una": -0.1439913250941062
+  },
+  "2dplanes": {
+   "frente_a_fija": -0.16417514985659623,
+   "frente_a_una": -0.16725716533813334
+  },
+  "eeg-eye-state": {
+   "frente_a_fija": 0.0013959732091722314,
+   "frente_a_una": 0.0013959732091719406
+  },
+  "cmc": {
+   "frente_a_fija": -0.203238154248803,
+   "frente_a_una": -0.203238154248822
+  },
+  "parity5_plus_5": {
+   "frente_a_fija": 7.001497190245078e-05,
+   "frente_a_una": 7.001497190245078e-05
+  },
+  "SAT11-HAND-runtime-regression": {
+   "frente_a_fija": -0.04283154213123873,
+   "frente_a_una": -0.09402001599806943
+  },
+  "electricity": {
+   "frente_a_fija": -0.0030725796021922012,
+   "frente_a_una": -0.0030725796021924784
+  },
+  "hiva_agnostic": {
+   "frente_a_fija": -0.5253487161433028,
+   "frente_a_una": -1.5984672325098574
+  },
+  "puma32H": {
+   "frente_a_fija": 0.03358766524118321,
+   "frente_a_una": 0.03358766524118321
+  },
+  "visualizing_soil": {
+   "frente_a_fija": 0.043728638197415244,
+   "frente_a_una": -0.01807429679898823
+  },
+  "segment": {
+   "frente_a_fija": -0.21499048185790762,
+   "frente_a_una": -0.5665549280446431
+  },
+  "pollen": {
+   "frente_a_fija": 0.0044437545109620915,
+   "frente_a_una": -0.7823283575816204
+  },
+  "Click_prediction_small": {
+   "frente_a_fija": -0.259917122864428,
+   "frente_a_una": -1.0509178313021814
+  },
+  "elevators": {
+   "frente_a_fija": -0.07811877954085066,
+   "frente_a_una": -0.07811877954085221
+  },
+  "pc3": {
+   "frente_a_fija": -0.8514425012078956,
+   "frente_a_una": -1.4475913851361208
+  },
+  "house_prices_nominal": {
+   "frente_a_fija": -0.16760412129430713,
+   "frente_a_una": -0.2147821640254291
+  },
+  "hill-valley": {
+   "frente_a_fija": -0.021083259654603816,
+   "frente_a_una": -0.021083259654604176
+  },
+  "house_sales": {
+   "frente_a_fija": -0.1305966479093881,
+   "frente_a_una": -0.43075617435149693
+  },
+  "Titanic": {
+   "frente_a_fija": -0.0222702229658787,
+   "frente_a_una": -0.11300455404753593
+  },
+  "churn": {
+   "frente_a_fija": -0.03760383838858076,
+   "frente_a_una": -0.040515022547132025
+  },
+  "first-order-theorem-proving": {
+   "frente_a_fija": -0.09429599392354654,
+   "frente_a_una": -0.24134000001400024
+  },
+  "ailerons": {
+   "frente_a_fija": -0.25566019512080007,
+   "frente_a_una": -0.30438947876009875
+  },
+  "wall-robot-navigation": {
+   "frente_a_fija": -0.006637308200851295,
+   "frente_a_una": -0.01878972467444597
+  },
+  "twonorm": {
+   "frente_a_fija": -0.18705920207319254,
+   "frente_a_una": -0.21622417988781797
+  },
+  "Bioresponse": {
+   "frente_a_fija": -0.13242558857719483,
+   "frente_a_una": -0.3486320912627633
+  },
+  "kdd_internet_usage": {
+   "frente_a_fija": -0.4114568640282668,
+   "frente_a_una": -0.4949542810605876
+  },
+  "abalone": {
+   "frente_a_fija": -0.12077926985963895,
+   "frente_a_una": -0.12489548691797575
+  },
+  "ada": {
+   "frente_a_fija": -0.07387693036583383,
+   "frente_a_una": -0.2316156575986227
+  },
+  "spambase": {
+   "frente_a_fija": -0.1876523414987588,
+   "frente_a_una": -0.3157012201534956
+  },
+  "mc1": {
+   "frente_a_fija": -0.385102508986665,
+   "frente_a_una": -1.8806452772418771
+  },
+  "puma8NH": {
+   "frente_a_fija": -0.2665855857758097,
+   "frente_a_una": -0.404875482046527
+  },
+  "mfeat-factors": {
+   "frente_a_fija": -0.09330307465034669,
+   "frente_a_una": -0.09330307465034715
+  },
+  "jm1": {
+   "frente_a_fija": -0.7154978330604717,
+   "frente_a_una": -1.1997052697887056
+  }
+ }
+}

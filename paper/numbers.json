@@ -378,5 +378,117 @@
 "RegB": [
 "f4_robustez:resumen/400/arrepentimiento_k_teoria",
 3
+],
+"IndWins": [
+"f5_independiente:resumen/frente_a_fija/gana",
+0
+],
+"IndEff": [
+"f5_independiente:resumen/frente_a_fija/mediana",
+3
+],
+"GrpWins": [
+"f5_independiente:resumen/original_por_grupos/gana",
+0
+],
+"GrpN": [
+"f5_independiente:resumen/original_por_grupos/n",
+0
+],
+"ExtOk": [
+"f5_externo:resumen/coinciden",
+0
+],
+"ExtN": [
+"f5_externo:resumen/pares",
+0
+],
+"StwoN": [
+"f5_confirmacion:n",
+0
+],
+"StwoWins": [
+"f5_confirmacion:hipotesis/S1/gana",
+0
+],
+"StwoP": [
+"f5_confirmacion:hipotesis/S1/p_holm",
+"sci"
+],
+"StwoEff": [
+"f5_confirmacion:hipotesis/S1/efecto_mediano",
+2
+],
+"StwoLo": [
+"f5_confirmacion:resumen/A/k20_menos/parada_fija/ic95_mediana/0",
+2
+],
+"StwoHi": [
+"f5_confirmacion:resumen/A/k20_menos/parada_fija/ic95_mediana/1",
+2
+],
+"StwoPct": [
+"f5_confirmacion:resumen/A/pct_frente_a_fija*-1",
+1
+],
+"SbWins": [
+"f5_confirmacion:hipotesis/S2/gana",
+0
+],
+"SbP": [
+"f5_confirmacion:hipotesis/S2/p_holm",
+"sci"
+],
+"SbEff": [
+"f5_confirmacion:hipotesis/S2/efecto_mediano",
+3
+],
+"SbPct": [
+"f5_confirmacion:resumen/B/pct_frente_a_una*-1",
+1
+],
+"SaOT": [
+"f5_confirmacion:resumen/A/ot/prevalencia",
+0
+],
+"AvB": [
+"f5_confirmacion:resumen/A_k20_menos_B_una/mediana",
+3
+],
+"SaImpWins": [
+"f5_confirmacion:resumen/A/k20_menos/caruana_mejorado/gana",
+0
+],
+"SbImpWins": [
+"f5_confirmacion:resumen/B/k20_menos/caruana_mejorado/gana",
+0
+],
+"NewN": [
+"f5_extra:S1/nuevos/n",
+0
+],
+"NewWins": [
+"f5_extra:S1/nuevos/gana",
+0
+],
+"StwoSeen": [
+"f5_extra:S1/vistos/n",
+0
+],
+"NoExWins": [
+"f5_extra:S1/sin_extremos/gana",
+0
+],
+"NoExN": [
+"f5_extra:S1/sin_extremos/n",
+0
+],
+"SaFull": [
+"f5_extra:mejor_no_parar/A",
+0
+],
+"AvBloss": [
+"f5_extra:A_k20_menos_B_una/pierde",
+0
 ]
 }

@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}%
-When many configurations are compared on a small validation set, the winner is partly a lucky one, and searching longer can make the final model worse. The usual remedies are to stop earlier or to correct the winner's score. We ask whether it is better to keep searching and average the best configurations. We froze and published a protocol, then ran it once on \NConf{} tabular datasets that had not been opened. With 100 validation rows, the plain average of the 20 best of 1{,}000 configurations has lower test risk than a single configuration, \emph{even when the search is stopped at the best fixed length for each dataset}, which nobody knows in practice. It wins in \MainWins{} of \NConf{} datasets, with a median loss reduction of \PctIdeal\%. It does not beat an oracle that picks the best moment of each run by looking at test data. Three of our seven hypotheses were confirmed. Four missed the preset effect size, among them the everyday case in which all validation rows are available: there the plain average gains almost nothing and a greedy weighted ensemble is the better choice. An earlier preregistered hypothesis, that differences in noise between model families explain where the problem appears, was not supported. We also give an exact rule for how many candidates to average in a simple model, and a bound showing that under log loss the noise that misleads selection is also diversity that averaging can use. The core statements are checked in Lean~4.
+When many configurations are compared on a small validation set, the winner is partly a lucky one, and searching longer can make the final model worse. The usual remedies are to stop earlier or to correct the winner's score. We ask whether it is better to keep searching and average the best configurations. In two studies with protocols published in advance, we compare the plain average of the 20 best configurations with a single configuration whose search stops at the best fixed length for each dataset, which nobody knows in practice. In Study~1, with published predictions and 100 validation rows, the average has lower test risk in \MainWins{} of \NConf{} datasets (median loss reduction \PctIdeal\%). In Study~2, with models trained on only 400 rows, it does so in \StwoWins{} of \StwoN{} (\StwoPct\%). The advantage has clear limits. It nearly vanishes when all validation rows or cross-validation are used, where greedy ensembles do at least as well; an improved greedy ensemble already ties with 100 rows; and an oracle that picks the best moment of each run on test data beats the average. Five of our nine hypotheses missed the preset effect size, and an earlier one, that noise differences between model families explain the problem, was not supported. An exact rule for how many candidates to average and a lower bound on the gain under log loss help to interpret the results.
 \end{abstract}
 
 \begin{keywords}
@@ -34,7 +34,7 @@ Automated machine learning tries many configurations and keeps the one with the 
 
 The natural reaction is to distrust the winner: stop the search earlier \citep{makarova2022}, or pick a configuration that is not the top-scoring one \citep{ng1997}. A second reaction is to keep the search and stop relying on one winner. Ensembles of configurations are standard in AutoML systems \citep{feurer2015,erickson2020}, and it has long been known that they tend to beat the single best configuration \citep{caruana2004,lacoste2014,levesque2016}. What we have not found, in a search that was not systematic, is a direct comparison between the two reactions when the validation set is small, with stopping given a strong advantage: the best fixed search length for each dataset, chosen in hindsight.
 
-This paper makes that comparison. Its main question is:
+This paper makes that comparison. Its main question, which we test in two studies, is:
 
 \begin{quote}
 \emph{After a long search on a small validation set, is the plain average of the best few configurations better than a single configuration, even if the search had been stopped at the best length for that dataset?}
@@ -43,13 +43,14 @@ This paper makes that comparison. Its main question is:
 \paragraph{What we find.}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
 \item \textbf{With 100 validation rows, yes.} The average of the top 20 wins in \MainWins{} of \NConf{} reserved datasets (Holm-adjusted $p=\MainP$, Section~\ref{sec:confirm}). The rival uses information nobody has in practice. An even stronger rival, an oracle that looks at the test set to choose the best moment of every single run, does beat the average (Section~\ref{sec:robust}).
-\item \textbf{With all validation rows, the plain average is not worth much.} The median gain over the single best is \PctAllTop\%. A greedy weighted ensemble gains \PctAllGreedy\% and beats the plain average in \AllGreedyWins{} of \NConf{} datasets. Weights pay off once there is enough data to estimate them.
-\item \textbf{Four of seven confirmatory hypotheses did not meet our own bar.} We required both significance and a minimum effect, and we report the four failures as failures. Of the three that passed, one is fragile: the average beats basic greedy ensemble selection with 100 rows, but only ties with an improved version of it.
+\item \textbf{The result holds when the training data are small too.} In a second study with models trained on 400 rows from another collection, the average wins in \StwoWins{} of \StwoN{} datasets (Section~\ref{sec:study2}). There the search rarely hurt, so the gain comes from averaging itself and not from avoiding too long a search.
+\item \textbf{With all validation rows, the plain average is not worth much.} The median gain over the single best is \PctAllTop\%. A greedy weighted ensemble gains \PctAllGreedy\% and beats the plain average in \AllGreedyWins{} of \NConf{} datasets. Weights pay off once there is enough data to estimate them. Five-fold cross-validation has a similar effect: the average still wins in most datasets, but by little.
+\item \textbf{Five of nine confirmatory hypotheses did not meet our own bar.} We required both significance and a minimum effect. Four of seven failed in Study~1 and one of two in Study~2. Of the four that passed, one is fragile: the average beats basic greedy ensemble selection with 100 rows, but only ties with an improved version of it.
 \item \textbf{The explanation we first proposed was not supported.} We had conjectured that differences in noise between model families predict which datasets suffer. A preregistered test did not support it (Section~\ref{sec:e1}).
 \item \textbf{How things are measured matters.} On out-of-fold rows the advantage of averaging looks two to three times larger than on the outer test set. We noticed this before freezing the protocol and used the stricter measure. Later we found that taking a minimum over noisy averages inflates overtuning, and we correct for it in Section~\ref{sec:robust}.
 \end{enumerate}
 
-\paragraph{What is and is not new.} That averaging stabilizes selection is old. The shape of the best-of-$T$ curve is due to recent work on language models \citep{gui2026,misra2026}. Our contributions are the preregistered comparison against the best fixed stopping time, the evidence on where it stops working, the negative result on model families, and two elementary results: an exact rule for the number of candidates to average (Theorem~\ref{thm:kstar}) and a lower bound on what averaging gains under log loss (Theorem~\ref{thm:dividend}).
+\paragraph{What is and is not new.} That averaging stabilizes selection is old. The shape of the best-of-$T$ curve is due to recent work on language models \citep{gui2026,misra2026}. Our contributions are the preregistered comparison against the best fixed stopping time in two settings, the evidence on where averaging stops helping, the negative result on model families, and two elementary results: an exact rule for the number of candidates to average (Theorem~\ref{thm:kstar}) and a lower bound on what averaging gains under log loss (Theorem~\ref{thm:dividend}).
 
 \section{Related Work}
 
@@ -59,7 +60,7 @@ This paper makes that comparison. Its main question is:
 
 \paragraph{Adaptive data analysis.} Worst-case guarantees for reusing a holdout set exist \citep{dwork2015,blum2015}, and similarity between models softens the problem \citep{mania2019}. We include the Thresholdout mechanism as a rival, although it was designed for a different purpose.
 
-\paragraph{Ensembles of configurations.} Greedy ensemble selection \citep{caruana2004} is the default in several systems. Its authors already proposed ways to reduce its overfitting: starting from several of the best models, bagging the procedure \citep{caruana2004} and pruning the library \citep{caruana2006}. We test a version with all three. \citet{lacoste2014} and \citet{levesque2016} build ensembles during Bayesian optimization, and the latter note that selecting a single model at the end can overfit and that selecting several reduces the risk. \citet{purucker2023} study when numerical optimization of the weights overfits. Stacking goes back to \citet{wolpert1992} and \citet{breiman1996}.
+\paragraph{Ensembles of configurations.} Greedy ensemble selection \citep{caruana2004} is the default in several systems. Its authors already proposed ways to reduce its overfitting: starting from several of the best models, bagging the procedure \citep{caruana2004} and pruning the library \citep{caruana2006}. We test a version with all three. \citet{lacoste2014} and \citet{levesque2016} build ensembles during Bayesian optimization, and the latter note that selecting a single model at the end can overfit and that selecting several reduces the risk. \citet{purucker2023} study when numerical optimization of the weights overfits. The evidence on small samples is mixed. In a benchmark built from OpenML runs, every ensemble method did worse on average than the single best model as long as small datasets were included; there the ensembles learned from only 5\% of the data in each fold, and the authors also point to a lack of diversity among the models \citep{purucker2023assembled}. \citet{purucker2023qdo} call the lack of generalization from validation to test data the main challenge of post hoc ensembling. These studies fit weights or a selection. Our question is about the plain average of the best few, against a rival that stops at the right time. Stacking goes back to \citet{wolpert1992} and \citet{breiman1996}.
 
 \paragraph{Selecting versus averaging in statistics.} It is known that selecting one model is suboptimal in deviation and that averaging can fix it \citep{dai2012}; when to combine and when to select has been studied for linear models \citep{yuan2005,cui2026}. \citet{mclatchie2024} estimate selection-induced bias with order statistics. \citet{emelianov2020} study how unequal noise between groups distorts selection. The trade-off in Section~\ref{sec:howmany} has the same algebra as recombination in evolution strategies \citep{beyer1995}, where averaging the best $\mu$ of $\lambda$ offspring trades selection strength for ``genetic repair''.
 
@@ -121,13 +122,13 @@ $D_k$ is nondecreasing, and $\rho$ is minimized at the first $k$ with $B D_k\ge\
 Nothing here requires normality or large $T$. We checked the rule against direct search on \RuleCases{} random cases before proving it, with \RuleFails{} failures.
 
 \begin{corollary}\label{cor:closed}
-If $i(e_i-e_{i+1})=\beta$ for all $i$, as for exponential tails, then $k^*=\lfloor\delta/(B\beta)\rfloor+1$. \lean{k_optimo_exponencial}
+If $i(e_i-e_{i+1})=\beta$ for all $i$, as for exponential tails, and $B>0$, then $k^*=\min\{T,\lfloor\delta/(B\beta)\rfloor+1\}$. \lean{k_optimo_exponencial}
 \end{corollary}
 
 For normal scores with standard deviation $\sigma$ and fixed $i$, $i(e_i-e_{i+1})\to\sigma/\sqrt{2\ln T}$ to first order. This suggests $k^*\approx\delta\sigma\sqrt{2\ln T}/\tau^2$: average more when validation is noisier and when the search has been longer. The approximation is rough. For $T=1000$ the first normalized spacing is \OrdFirst{} (certified with ball arithmetic), against \RenyiT{} from the formula, and the later ones grow, so the corollary overstates large $k^*$. Figure~\ref{fig:law} shows the exact values.
 
 \begin{corollary}\label{cor:limit}
-With normal scores, $\delta>0$ and $k$ fixed, the top-$k$ average has lower expected risk than the single best for all large enough $T$.
+With normal scores, $\delta>0$ and $k\ge2$ fixed, the top-$k$ average has lower expected risk than the single best for all large enough $T$.
 \end{corollary}
 
 \begin{figure}[t]\centering\includegraphics[width=.92\linewidth]{figures/law}
@@ -161,7 +162,7 @@ If the pairs $(L_i,\hat L_i)$ are exchangeable given whatever features the searc
 
 Any extra optimism of Bayesian optimization therefore comes from structure that makes some candidates predictable from others. In simulations with Gaussian-process quality and noise, the optimism of expected improvement was at most \AdaMax{} times that of random search. The excess was largest at intermediate smoothness and absent for pure white noise (Appendix~\ref{app:pilots}).
 
-\section{Data and Protocol}\label{sec:protocol}
+\section{Study 1: Data and Protocol}\label{sec:protocol}
 
 \paragraph{Data.} TabRepo \citep{salinas2023} publishes the row-level predictions of a large set of configurations on about 200 tabular datasets. We use about 1{,}500 configurations of nine model families: CatBoost, LightGBM, XGBoost, random forests, extremely randomized trees, two neural networks, linear models and nearest neighbors. Validation predictions are out-of-fold on 90\% of the data; the remaining 10\% is an outer test set. We use outer fold 0 of a fixed revision, at most 8{,}000 validation rows, and exclude the two families with only a few configurations. Datasets need at least 1{,}000 rows, at least eight families and a prediction file of at most 250~MB. We kept one member of each series of near-duplicate datasets. This left 91.
 
@@ -181,9 +182,9 @@ Any extra optimism of Bayesian optimization therefore comes from structure that 
 A hypothesis counts as confirmed only if it is significant \emph{and} the median difference is at least 0.05 margins, except H1, which has no effect requirement. % fijo
 The value $k=20$ was chosen on development data. Results are averages over 40 random validation samples and search orders per dataset (16 for Bayesian optimization, 10 with all rows).
 
-\paragraph{Timeline.} Both protocols were pushed to a public repository, with hashes of the text, the code and the dataset list, before the corresponding predictions were downloaded. This is weaker than a third-party registry, since the timestamps come from our own commits. The author had used aggregated TabRepo error tables in earlier work, so the datasets themselves were not new to them; row-level predictions were.
+\paragraph{Timeline.} The protocols of the family test and of this study were pushed to a public repository, with hashes of the text, the code and the dataset list, before the corresponding predictions were downloaded. This is weaker than a third-party registry, since the timestamps come from our own commits. The author had used aggregated TabRepo error tables in earlier work, so the datasets themselves were not new to them; row-level predictions were.
 
-\section{Results}
+\section{Study 1: Results}\label{sec:results}
 
 \subsection{Preregistered test of the family explanation}\label{sec:e1}
 
@@ -235,6 +236,9 @@ After the confirmatory run we reviewed our own manuscript as a hostile referee w
 
 \paragraph{H5 depends on the version of the rival.} With new random samples, the advantage over basic greedy selection is \RepGreedyEff{} margins, just short of our bar. Against the improved greedy method it disappears: \ImpEff{} margins and \ImpWins{} wins of \NConf. The practical message is not that uniform weights are special, but that with very little validation data the ensemble must be kept from chasing noise, and uniform weights are the simplest way to do so.
 
+\paragraph{Independent recomputation.} We rewrote the test of H2 without using any code of the project, with other random seeds, another grid of $T$ and 300 searches per dataset. The average wins in \IndWins{} of \NConf{} datasets, with a median of \IndEff{} margins. We also compared our test losses with error tables that were published separately for the same models: \ExtOk{} of \ExtN{} combinations of dataset and family agree to within 0.1\%. % fijo
+Some reserved datasets share an origin, for example three on software defects. Counting each such group once, H2 holds in \GrpWins{} of \GrpN{} groups.
+
 \paragraph{Exclusions.} If the six excluded datasets were counted as losses, H2 would still hold (\MainWins{} wins of \ExN, unadjusted $p=\ExMainP$). H5 would not ($p=\ExGreedyP$).
 
 \subsection{When to average and when to weight}
@@ -259,12 +263,34 @@ One ingredient is informative by itself. With 100 rows, the slope $B$ is zero or
 
 \subsection{Practical reading}
 
-Combining the confirmatory and the exploratory results, and only for tabular problems like these:
+Combining the confirmatory and the exploratory results, and only for tabular problems like these (Study~2, in the next section, agrees with the first point and puts greedy ensembles slightly ahead with 500 cross-validated rows):
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item with about 100 validation rows, do not deploy the winner. Keep searching and average the best 20 to 50, or use a greedy ensemble with pruning, sorted start and bagging;
 \item with a few hundred rows, the plain average and the greedy ensemble are equally good, and both beat the winner;
 \item with 1{,}000 to 4{,}000 rows, our largest setting, use a greedy weighted ensemble. Overtuning is rare (\OTallCross{} of \NConf{} datasets when cross-fitted) and the plain average adds little.
 \end{itemize}
+
+\section{A Second Study With Truly Small Samples}\label{sec:study2}
+
+Study~1 has one weakness that no reanalysis can repair: its validation sets are small, but its models were trained on many more rows than a real small problem offers. After seeing its results we therefore ran a second study in which the training data are small too. The protocol was again published with hashes before the data were downloaded.
+
+\paragraph{Design.} We used \StwoN{} datasets from the tabular benchmark of \citet{grinsztajn2022}, a different collection: eight binary classification and fifteen regression tasks. We excluded the 18 datasets of an earlier pilot and files larger than 100~MB. In each dataset we drew 500 rows for training and selection, and up to 2{,}000 other rows as a test set, four times. We trained 240 configurations: 40 from each of six families (linear models, nearest neighbors, random forests or extremely randomized trees, gradient boosting, neural networks and support vector machines).
+
+There are two arms. In the \emph{hold-out} arm the models are trained on 400 rows, selected on the remaining 100 and tested as they are; each draw gives five such splits. In the \emph{cross-validation} arm selection uses the 500 out-of-fold rows, and the predictor of a configuration is the average of its five fold models. Random search tries the configurations without replacement up to all 240, and the risk of the single best after $T$ trials is averaged exactly over search orders. Losses are those of Study~1. The margin is computed in the same way, but from the test risk of the 240 configurations in the hold-out arm.
+
+\paragraph{Hypotheses.} S1, the main one, repeats H2 in the hold-out arm: the top-20 average has lower test risk than the single best with the best fixed search length. S2 concerns the cross-validation arm: the top-20 average has lower risk than the cross-validation winner. The test, the correction and the minimum effect are those of Study~1, with Holm's correction over the two. The choice $k=20$ was carried over unchanged.
+
+\begin{table}[t]\centering\caption{Study 2: top-20 average against each rival, in margins, \StwoN{} datasets. Left block: hold-out with 400 training and 100 validation rows (S1 is the first row). Right block: five-fold cross-validation on 500 rows (S2 is the second row). The other rows are secondary.}\label{tab:study2}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/study2}\end{table}
+
+\paragraph{S1 is confirmed.} With hold-out, the average beats best fixed stopping in \StwoWins{} of \StwoN{} datasets ($p_{\mathrm{Holm}}=\StwoP$). The median difference is \StwoEff{} margins, with interval $[\StwoLo,\StwoHi]$, about twice that of Study~1, and the median loss is \StwoPct\% lower (Table~\ref{tab:study2}). Of these datasets, \StwoSeen{} also appear in some form in the list of Study~1. In the \NewN{} that do not, the average wins in \NewWins.
+
+\paragraph{S2 is not confirmed.} With cross-validation the average still beats the winner in \SbWins{} datasets, and the sign test is significant ($p_{\mathrm{Holm}}=\SbP$). But the median effect, \SbEff{} margins or \SbPct\% of the loss, is below our bar. Cross-validation uses five times as many validation rows and averages five models per configuration, so it leaves less noise to remove. This agrees with what Study~1 found with all validation rows.
+
+\paragraph{Averaging helped although the search rarely hurt.} In the hold-out arm only \SaOT{} of \StwoN{} datasets lose a tenth of a margin or more by searching to the end, and in \SaFull{} of them the best fixed length is the full search. With 240 trials instead of 1{,}000 and other models, the overtuning of Study~1 is largely absent. The advantage of the average is therefore not only a cure for searching too long: it also removes variance that no stopping rule addresses.
+
+\paragraph{Cheaper than cross-validation, and not much worse.} Averaging 20 models chosen by hold-out needs a fifth of the training runs of the cross-validation search. The cross-validation winner has lower risk in \AvBloss{} datasets, but the median difference is only \AvB{} margins (exploratory). At prediction time the order is reversed: 20 models against five.
+
+\paragraph{Rivals and robustness.} The improved greedy ensemble again ties with the plain average under hold-out (\SaImpWins{} wins for the average) and is better under cross-validation, where the average wins in only \SbImpWins. The basic greedy ensemble loses under hold-out; under cross-validation it is ahead by less than the uncertainty. In two regression datasets, \texttt{topo\_2\_1} and \texttt{yprop\_4\_1}, some models extrapolate wildly and even best fixed stopping is worse than predicting the mean. Medians and sign tests are not sensitive to this, and without them S1 holds in \NoExWins{} of \NoExN{} datasets.
 
 \section{What Did Not Work}
 
@@ -280,8 +306,8 @@ We list the ideas that failed because they shaped the final question.
 \section{Limitations}
 
 \begin{itemize}[leftmargin=*,itemsep=3pt]
-\item \textbf{Small validation is simulated.} We took 100 rows of the out-of-fold predictions. The models were trained on more data than a real problem with 100 validation rows would have. A holdout from a small training set may behave differently.
-\item \textbf{One collection and one fold.} All data come from TabRepo, outer fold 0, tabular problems with at least 1{,}000 rows. Nothing here speaks to images or text.
+\item \textbf{Small samples.} In Study~1 the small validation set is a sample of out-of-fold predictions from models trained on more data. Study~2 removes this problem, but with fewer datasets, 240 simple configurations and no preprocessing search.
+\item \textbf{Scope.} Study~1 uses one outer fold of one collection. The two studies share \StwoSeen{} datasets, so they are not independent samples of problems. Everything is tabular; nothing here speaks to images or text.
 \item \textbf{Cost.} An average of 20 models costs roughly 20 times as much at prediction time as one of them. The comparison with a single configuration concerns accuracy only.
 \item \textbf{The unit.} Effects are in margins, a scale we defined. The relative changes in Table~\ref{tab:practice} are small in absolute terms, a few percent of the loss.
 \item \textbf{The bar.} The minimum effect of 0.05 margins was our judgment. Another value would change the verdicts on H4 and H6, whose effects are \HfourEff{} and \HsixEff. % fijo
@@ -292,7 +318,7 @@ We list the ideas that failed because they shaped the final question.
 
 \section{Conclusion}
 
-With a very small validation set, continuing the search and averaging the best 20 configurations beat a single configuration even when the search was stopped at the best fixed length for each dataset, on data we had not opened. The advantage shrinks as validation data grow, and with all rows available a greedy weighted ensemble is preferable. An improved greedy method does as well as the plain average with 100 rows, so what matters is not depending on one winner, rather than the exact weights. For practice this suggests spending less effort on deciding when to stop. Our attempts to explain where overtuning appears, and to detect it from validation data alone, did not succeed, and both questions remain open.
+With a very small validation set, continuing the search and averaging the best 20 configurations beat a single configuration even when the search was stopped at the best fixed length for each dataset. This held in two studies, one with published predictions and one with models trained on 400 rows. The advantage shrinks as validation data grow or when cross-validation is used, and with all rows available a greedy weighted ensemble is preferable. An improved greedy method does as well as the plain average with 100 rows, so what matters is not depending on one winner, rather than the exact weights. For practice this suggests spending less effort on deciding when to stop. Our attempts to explain where overtuning appears, and to detect it from validation data alone, did not succeed, and both questions remain open.
 
 \section*{Reproducibility and use of AI tools}
 
@@ -325,7 +351,7 @@ while $(1-\frac1{k+1})-(1-\frac1k)=\frac1{k(k+1)}$. This proves the identity. Si
 \end{prf}
 
 \begin{prf}{Corollary~\ref{cor:closed}}
-Here $D_k=\beta k$, and the first $k$ with $B\beta k\ge\delta$ is at most $\lfloor\delta/(B\beta)\rfloor+1$. If $\delta/(B\beta)$ is an integer, both that integer and the next are optimal, since the difference between them is zero.
+Here $D_k=\beta k$, and the first $k$ with $B\beta k\ge\delta$ is at most $\lfloor\delta/(B\beta)\rfloor+1$. If $\delta/(B\beta)$ is an integer, both that integer and the next are optimal, since the difference between them is zero. If no $k<T$ satisfies the condition, the optimum is $T$. The Lean statement covers the case without the cap at $T$.
 \end{prf}
 
 \begin{prf}{Corollary~\ref{cor:limit}}
