@@ -173,6 +173,18 @@ Empieza en 0,59<!--k12_mejor_de_n/khalaf/f_1-->, baja a 0,366<!--k12_mejor_de_n/
 
 **Qué citar en su lugar.** Gui et al., teorema 3.2. La conclusión de Khalaf et al. sí vale si la recompensa condicionada tiene un solo giro. Misra et al. muestran curvas reales con dos giros. No he visto que nadie señale el error de forma explícita.
 
+## K14. La explicación por familias no se sostiene
+
+Era la hipótesis central tras la Fase 0 (E1). La correlación parcial entre lo predicho por familias y lo observado, descontado el ruido total, es −0,04<!--@e1_fuego:dictamen/parcial/valor-->. Criterio fijado antes de ver los datos; detalle en [`PHASE1_DISCOVERY.md`](PHASE1_DISCOVERY.md).
+
+## K15. `GUARD-AUTOML`
+
+Las tres versiones pierden frente a promediar un número fijo de las mejores: parar por complejidad de Rademacher, parar por *bootstrap* y elegir cuántas promediar corrigiendo el optimismo. El motivo de fondo está en K11: el detector solo ve los mismos datos ruidosos que causan el problema.
+
+## K16. Caruana no es la protección que se suponía
+
+Con 100 filas de validación, 50 pasos de Caruana mejoran a la ganadora en −0,26<!--@f1_elegir:resumen/100/caruana_50/mediana-->, y la media simple de las 10 mejores, en −0,55<!--@f1_elegir:resumen/100/media_10_mejores/mediana-->. Caruana et al. ya avisaban de este sobreajuste y proponían empezar por varias de las mejores.
+
 ## Referencias mal citadas en la especificación
 
 | Dice | Es |

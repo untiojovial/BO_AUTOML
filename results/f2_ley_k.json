@@ -1,0 +1,89 @@
+{
+ "regla_exacta": {
+  "casos": 20000,
+  "fallos": 0
+ },
+ "normal": {
+  "10": {
+   "e1": 1.5387527308351747,
+   "espaciamientos_crecientes": true,
+   "primer_espaciamiento": 0.5373956862593605,
+   "raiz_teorica": 0.46599060178465607,
+   "coste_k10": null,
+   "(H10-1)*primer": 1.0366192186137901,
+   "k_optimo_segun_delta_sobre_B_sigma": {
+    "0.1": 1,
+    "0.3": 1,
+    "1.0": 2,
+    "3.0": 4,
+    "10.0": 8
+   }
+  },
+  "100": {
+   "e1": 2.5075936364416376,
+   "espaciamientos_crecientes": true,
+   "primer_espaciamiento": 0.35944909229706523,
+   "raiz_teorica": 0.3295051144911304,
+   "coste_k10": 0.7778025007394165,
+   "(H10-1)*primer": 0.6933658879587437,
+   "k_optimo_segun_delta_sobre_B_sigma": {
+    "0.1": 1,
+    "0.3": 1,
+    "1.0": 3,
+    "3.0": 7,
+    "10.0": 19
+   }
+  },
+  "1000": {
+   "e1": 3.241435769136666,
+   "espaciamientos_crecientes": true,
+   "primer_espaciamiento": 0.28730247706958956,
+   "raiz_teorica": 0.2690397993802069,
+   "coste_k10": 0.5944832605203199,
+   "(H10-1)*primer": 0.5541973575536804,
+   "k_optimo_segun_delta_sobre_B_sigma": {
+    "0.1": 1,
+    "0.3": 2,
+    "1.0": 4,
+    "3.0": 9,
+    "10.0": 27
+   }
+  },
+  "10000": {
+   "e1": 3.8516158170857886,
+   "espaciamientos_crecientes": true,
+   "primer_espaciamiento": 0.24596243478747803,
+   "raiz_teorica": 0.23299530089232803,
+   "coste_k10": 0.49911105596163186,
+   "(H10-1)*primer": 0.47445372837378197,
+   "k_optimo_segun_delta_sobre_B_sigma": {
+    "0.1": 1,
+    "0.3": 2,
+    "1.0": 4,
+    "3.0": 11,
+    "10.0": 33
+   }
+  }
+ },
+ "simulacion": {
+  "1": {
+   "simulado": -1.801192706663799,
+   "ee": 0.0060194571960113874,
+   "formula": -1.7980250571915852
+  },
+  "5": {
+   "simulado": -1.5866330106266109,
+   "ee": 0.0027474219754816684,
+   "formula": -1.5857150523326533
+  },
+  "30": {
+   "simulado": -1.254122861914023,
+   "ee": 0.0011380981389792287,
+   "formula": -1.2541644815996
+  }
+ },
+ "dividendo_log": {
+  "casos": 200000,
+  "peor_holgura": 1.8721135730821416e-14
+ }
+}
