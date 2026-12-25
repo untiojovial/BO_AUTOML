@@ -1,0 +1,241 @@
+\begin{thebibliography}{35}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abdaljalil et~al.(2026)Abdaljalil, Serpedin, and
+  Kurban]{abdaljalil2026}
+Samir Abdaljalil, Erchin Serpedin, and Hasan Kurban.
+\newblock Best-of-{N} selection with discrete judges: Exact analysis and rubric
+  design.
+\newblock \emph{arXiv preprint arXiv:2612.10757}, 2026.
+
+\bibitem[Beyer(1995)]{beyer1995}
+Hans-Georg Beyer.
+\newblock Toward a theory of evolution strategies: On the benefits of sex---the
+  $(\mu/\mu,\lambda)$ theory.
+\newblock \emph{Evolutionary Computation}, 3\penalty0 (1):\penalty0 81--111,
+  1995.
+
+\bibitem[Bischl et~al.(2023)Bischl, Binder, Lang, Pielok, Richter, Coors,
+  Thomas, Ullmann, Becker, Boulesteix, Deng, and Lindauer]{bischl2023}
+Bernd Bischl, Martin Binder, Michel Lang, Tobias Pielok, Jakob Richter, Stefan
+  Coors, Janek Thomas, Theresa Ullmann, Marc Becker, Anne-Laure Boulesteix,
+  Difan Deng, and Marius Lindauer.
+\newblock Hyperparameter optimization: Foundations, algorithms, best practices,
+  and open challenges.
+\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 13\penalty0
+  (2):\penalty0 e1484, 2023.
+
+\bibitem[Blum and Hardt(2015)]{blum2015}
+Avrim Blum and Moritz Hardt.
+\newblock The ladder: A reliable leaderboard for machine learning competitions.
+\newblock \emph{arXiv preprint arXiv:1502.04585}, 2015.
+
+\bibitem[Breiman(1996)]{breiman1996}
+Leo Breiman.
+\newblock Stacked regressions.
+\newblock \emph{Machine Learning}, 24\penalty0 (1):\penalty0 49--64, 1996.
+
+\bibitem[Caruana et~al.(2004)Caruana, Niculescu-Mizil, Crew, and
+  Ksikes]{caruana2004}
+Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, and Alex Ksikes.
+\newblock Ensemble selection from libraries of models.
+\newblock In \emph{International Conference on Machine Learning}, 2004.
+
+\bibitem[Caruana et~al.(2006)Caruana, Munson, and Niculescu-Mizil]{caruana2006}
+Rich Caruana, Miles~Arthur Munson, and Alexandru Niculescu-Mizil.
+\newblock Getting the most out of ensemble selection.
+\newblock In \emph{IEEE International Conference on Data Mining}, pages
+  828--833, 2006.
+
+\bibitem[Cawley and Talbot(2010)]{cawley2010}
+Gavin~C. Cawley and Nicola L.~C. Talbot.
+\newblock On over-fitting in model selection and subsequent selection bias in
+  performance evaluation.
+\newblock \emph{Journal of Machine Learning Research}, 11:\penalty0 2079--2107,
+  2010.
+
+\bibitem[Cui and Yang(2026)]{cui2026}
+Bosen Cui and Yuhong Yang.
+\newblock Non-nested least-squares model averaging: Oracle improvement and
+  adaptive candidate model construction.
+\newblock \emph{arXiv preprint arXiv:2611.40981}, 2026.
+
+\bibitem[Dai et~al.(2012)Dai, Rigollet, and Zhang]{dai2012}
+Dong Dai, Philippe Rigollet, and Tong Zhang.
+\newblock Deviation optimal learning using greedy {Q}-aggregation.
+\newblock \emph{The Annals of Statistics}, 40\penalty0 (3):\penalty0
+  1878--1905, 2012.
+
+\bibitem[Dwork et~al.(2015)Dwork, Feldman, Hardt, Pitassi, Reingold, and
+  Roth]{dwork2015}
+Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold,
+  and Aaron Roth.
+\newblock The reusable holdout: Preserving validity in adaptive data analysis.
+\newblock \emph{Science}, 349\penalty0 (6248):\penalty0 636--638, 2015.
+
+\bibitem[Emelianov et~al.(2020)Emelianov, Gast, Gummadi, and
+  Loiseau]{emelianov2020}
+Vitalii Emelianov, Nicolas Gast, Krishna~P. Gummadi, and Patrick Loiseau.
+\newblock On fair selection in the presence of implicit variance.
+\newblock In \emph{ACM Conference on Economics and Computation}, 2020.
+\newblock arXiv:2006.13699.
+
+\bibitem[Erickson et~al.(2020)Erickson, Mueller, Shirkov, Zhang, Larroy, Li,
+  and Smola]{erickson2020}
+Nick Erickson, Jonas Mueller, Alexander Shirkov, Hang Zhang, Pedro Larroy,
+  Mu~Li, and Alexander Smola.
+\newblock {AutoGluon-Tabular}: Robust and accurate {AutoML} for structured
+  data.
+\newblock \emph{arXiv preprint arXiv:2003.06505}, 2020.
+
+\bibitem[Erickson et~al.(2025)Erickson, Purucker, Tschalzev, Holzm{\"u}ller,
+  Desai, Salinas, and Hutter]{erickson2025}
+Nick Erickson, Lennart Purucker, Andrej Tschalzev, David Holzm{\"u}ller,
+  Prateek~Mutalik Desai, David Salinas, and Frank Hutter.
+\newblock {TabArena}: A living benchmark for machine learning on tabular data.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}, 2025.
+\newblock arXiv:2506.16791.
+
+\bibitem[Feurer et~al.(2015)Feurer, Klein, Eggensperger, Springenberg, Blum,
+  and Hutter]{feurer2015}
+Matthias Feurer, Aaron Klein, Katharina Eggensperger, Jost~Tobias Springenberg,
+  Manuel Blum, and Frank Hutter.
+\newblock Efficient and robust automated machine learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~28, pages 2755--2763, 2015.
+
+\bibitem[Gui et~al.(2026)Gui, Shao, Li, Guo, and Wang]{gui2026}
+Cheng Gui, Yihua Shao, Lei Li, Jingcai Guo, and Maolin Wang.
+\newblock Whether or where? {T}ail calibration signals finite-budget reward
+  hacking in best-of-{N} selection.
+\newblock \emph{arXiv preprint arXiv:2610.34375}, 2026.
+
+\bibitem[Khalaf et~al.(2025)Khalaf, Mayrink~Verdun, Oesterling, Lakkaraju, and
+  Calmon]{khalaf2025}
+Hadi Khalaf, Claudio Mayrink~Verdun, Alex Oesterling, Himabindu Lakkaraju, and
+  Flavio du~Pin Calmon.
+\newblock Inference-time reward hacking in large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock arXiv:2506.19248.
+
+\bibitem[Krogh and Vedelsby(1994)]{krogh1994}
+Anders Krogh and Jesper Vedelsby.
+\newblock Neural network ensembles, cross validation, and active learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~7, pages 231--238, 1994.
+
+\bibitem[Kwa et~al.(2024)Kwa, Thomas, and Garriga-Alonso]{kwa2024}
+Thomas Kwa, Drake Thomas, and Adri{\`a} Garriga-Alonso.
+\newblock Catastrophic {G}oodhart: Regularizing {RLHF} with {KL} divergence
+  does not mitigate heavy-tailed reward misspecification.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock arXiv:2407.14503.
+
+\bibitem[Lacoste et~al.(2014)Lacoste, Larochelle, Laviolette, and
+  Marchand]{lacoste2014}
+Alexandre Lacoste, Hugo Larochelle, Fran{\c c}ois Laviolette, and Mario
+  Marchand.
+\newblock Sequential model-based ensemble optimization.
+\newblock \emph{arXiv preprint arXiv:1402.0796}, 2014.
+
+\bibitem[L{\'e}vesque et~al.(2016)L{\'e}vesque, Gagn{\'e}, and
+  Sabourin]{levesque2016}
+Julien-Charles L{\'e}vesque, Christian Gagn{\'e}, and Robert Sabourin.
+\newblock {B}ayesian hyperparameter optimization for ensemble learning.
+\newblock In \emph{Conference on Uncertainty in Artificial Intelligence}, 2016.
+\newblock arXiv:1605.06394.
+
+\bibitem[Makarova et~al.(2022)Makarova, Shen, Perrone, Klein, Faddoul, Krause,
+  Seeger, and Archambeau]{makarova2022}
+Anastasia Makarova, Huibin Shen, Valerio Perrone, Aaron Klein, Jean~Baptiste
+  Faddoul, Andreas Krause, Matthias Seeger, and Cedric Archambeau.
+\newblock Automatic termination for hyperparameter optimization.
+\newblock In \emph{International Conference on Automated Machine Learning},
+  2022.
+\newblock arXiv:2104.08166.
+
+\bibitem[Mania et~al.(2019)Mania, Miller, Schmidt, Hardt, and Recht]{mania2019}
+Horia Mania, John Miller, Ludwig Schmidt, Moritz Hardt, and Benjamin Recht.
+\newblock Model similarity mitigates test set overuse.
+\newblock \emph{arXiv preprint arXiv:1905.12580}, 2019.
+
+\bibitem[McLatchie and Vehtari(2024)]{mclatchie2024}
+Yann McLatchie and Aki Vehtari.
+\newblock Efficient estimation and correction of selection-induced bias with
+  order statistics.
+\newblock \emph{Statistics and Computing}, 34:\penalty0 132, 2024.
+
+\bibitem[Misra et~al.(2026)Misra, Ananthakrishnan, and Jagadeesan]{misra2026}
+Ujval Misra, Nivasini Ananthakrishnan, and Meena Jagadeesan.
+\newblock Nonmonotone scaling of best-of-{N} under reward misalignment.
+\newblock \emph{arXiv preprint arXiv:2612.37479}, 2026.
+
+\bibitem[Nagler et~al.(2024)Nagler, Schneider, Bischl, and Feurer]{nagler2024}
+Thomas Nagler, Lennart Schneider, Bernd Bischl, and Matthias Feurer.
+\newblock Reshuffling resampling splits can improve generalization of
+  hyperparameter optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock arXiv:2405.15393.
+
+\bibitem[Ng(1997)]{ng1997}
+Andrew~Y. Ng.
+\newblock Preventing ``overfitting'' of cross-validation data.
+\newblock In \emph{International Conference on Machine Learning}, pages
+  245--253, 1997.
+
+\bibitem[Pickands(1968)]{pickands1968}
+James Pickands.
+\newblock Moment convergence of sample extremes.
+\newblock \emph{The Annals of Mathematical Statistics}, 39\penalty0
+  (3):\penalty0 881--889, 1968.
+
+\bibitem[Purucker and Beel(2023)]{purucker2023}
+Lennart Purucker and Joeran Beel.
+\newblock {CMA-ES} for post hoc ensembling in {AutoML}: A great success and
+  salvageable failure.
+\newblock In \emph{International Conference on Automated Machine Learning},
+  2023.
+\newblock arXiv:2307.00286.
+
+\bibitem[Ranjan and Gneiting(2010)]{ranjan2010}
+Roopesh Ranjan and Tilmann Gneiting.
+\newblock Combining probability forecasts.
+\newblock \emph{Journal of the Royal Statistical Society: Series B},
+  72\penalty0 (1):\penalty0 71--91, 2010.
+
+\bibitem[Salinas and Erickson(2023)]{salinas2023}
+David Salinas and Nick Erickson.
+\newblock {TabRepo}: A large scale repository of tabular model evaluations and
+  its {AutoML} applications.
+\newblock \emph{arXiv preprint arXiv:2311.02971}, 2023.
+
+\bibitem[Schneider et~al.(2025)Schneider, Bischl, and Feurer]{schneider2025}
+Lennart Schneider, Bernd Bischl, and Matthias Feurer.
+\newblock Overtuning in hyperparameter optimization.
+\newblock In \emph{International Conference on Automated Machine Learning},
+  2025.
+\newblock arXiv:2506.19540.
+
+\bibitem[Smith and Winkler(2006)]{smith2006}
+James~E. Smith and Robert~L. Winkler.
+\newblock The optimizer's curse: Skepticism and postdecision surprise in
+  decision analysis.
+\newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
+
+\bibitem[Wolpert(1992)]{wolpert1992}
+David~H. Wolpert.
+\newblock Stacked generalization.
+\newblock \emph{Neural Networks}, 5\penalty0 (2):\penalty0 241--259, 1992.
+
+\bibitem[Yuan and Yang(2005)]{yuan2005}
+Zheng Yuan and Yuhong Yang.
+\newblock Combining linear regression models: When and how?
+\newblock \emph{Journal of the American Statistical Association}, 100\penalty0
+  (472):\penalty0 1202--1214, 2005.
+
+\end{thebibliography}

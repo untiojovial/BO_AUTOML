@@ -1,0 +1,440 @@
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,booktabs,longtable,enumitem,lastpage}
+\newenvironment{prf}[1]{\par\noindent\textbf{Proof of #1.}\ }{\hfill\BlackBox\\[2mm]}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\lean}[1]{\textsf{[Lean: \texttt{\detokenize{#1}}]}}
+\input{numbers}
+\ShortHeadings{Average, Don't Stop?}{[Authors]}
+\firstpageno{1}
+\setlength{\belowcaptionskip}{5pt}
+\emergencystretch=3em
+\begin{document}
+\title{Average, Don't Stop? A Preregistered Study of Selection Overfitting in AutoML with Small Validation Sets}
+\author{\name [Author name to be completed] \email [e-mail to be completed]\\
+\addr [Affiliation and ORCID to be completed]}
+\editor{---}
+\maketitle
+
+\begin{abstract}%
+When many configurations are compared on a small validation set, the winner is partly a lucky one, and searching longer can make the final model worse. The usual remedies are to stop earlier or to correct the winner's score. We ask whether it is better to keep searching and average the best configurations. We froze and published a protocol, then ran it once on \NConf{} tabular datasets that had not been opened. With 100 validation rows, the plain average of the 20 best of 1{,}000 configurations has lower test risk than a single configuration, \emph{even when the search is stopped at the best fixed length for each dataset}, which nobody knows in practice. It wins in \MainWins{} of \NConf{} datasets, with a median loss reduction of \PctIdeal\%. It does not beat an oracle that picks the best moment of each run by looking at test data. Three of our seven hypotheses were confirmed. Four missed the preset effect size, among them the everyday case in which all validation rows are available: there the plain average gains almost nothing and a greedy weighted ensemble is the better choice. An earlier preregistered hypothesis, that differences in noise between model families explain where the problem appears, was not supported. We also give an exact rule for how many candidates to average in a simple model, and a bound showing that under log loss the noise that misleads selection is also diversity that averaging can use. The core statements are checked in Lean~4.
+\end{abstract}
+
+\begin{keywords}
+automated machine learning, model selection, validation overfitting, ensembles, preregistration
+\end{keywords}
+
+\section{Introduction}
+
+Automated machine learning tries many configurations and keeps the one with the lowest validation loss. Because the validation loss is noisy, the winner tends to look better than it is. This is the optimizer's curse \citep{smith2006}. A stronger effect can also occur: beyond some point, trying more configurations makes the \emph{true} risk of the winner go up. \citet{schneider2025} call this \emph{overtuning}, define it, and measure it on a large collection of tuning runs.
+
+The natural reaction is to distrust the winner: stop the search earlier \citep{makarova2022}, or pick a configuration that is not the top-scoring one \citep{ng1997}. A second reaction is to keep the search and stop relying on one winner. Ensembles of configurations are standard in AutoML systems \citep{feurer2015,erickson2020}, and it has long been known that they tend to beat the single best configuration \citep{caruana2004,lacoste2014,levesque2016}. What we have not found, in a search that was not systematic, is a direct comparison between the two reactions when the validation set is small, with stopping given a strong advantage: the best fixed search length for each dataset, chosen in hindsight.
+
+This paper makes that comparison. Its main question is:
+
+\begin{quote}
+\emph{After a long search on a small validation set, is the plain average of the best few configurations better than a single configuration, even if the search had been stopped at the best length for that dataset?}
+\end{quote}
+
+\paragraph{What we find.}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{With 100 validation rows, yes.} The average of the top 20 wins in \MainWins{} of \NConf{} reserved datasets (Holm-adjusted $p=\MainP$, Section~\ref{sec:confirm}). The rival uses information nobody has in practice. An even stronger rival, an oracle that looks at the test set to choose the best moment of every single run, does beat the average (Section~\ref{sec:robust}).
+\item \textbf{With all validation rows, the plain average is not worth much.} The median gain over the single best is \PctAllTop\%. A greedy weighted ensemble gains \PctAllGreedy\% and beats the plain average in \AllGreedyWins{} of \NConf{} datasets. Weights pay off once there is enough data to estimate them.
+\item \textbf{Four of seven confirmatory hypotheses did not meet our own bar.} We required both significance and a minimum effect, and we report the four failures as failures. Of the three that passed, one is fragile: the average beats basic greedy ensemble selection with 100 rows, but only ties with an improved version of it.
+\item \textbf{The explanation we first proposed was not supported.} We had conjectured that differences in noise between model families predict which datasets suffer. A preregistered test did not support it (Section~\ref{sec:e1}).
+\item \textbf{How things are measured matters.} On out-of-fold rows the advantage of averaging looks two to three times larger than on the outer test set. We noticed this before freezing the protocol and used the stricter measure. Later we found that taking a minimum over noisy averages inflates overtuning, and we correct for it in Section~\ref{sec:robust}.
+\end{enumerate}
+
+\paragraph{What is and is not new.} That averaging stabilizes selection is old. The shape of the best-of-$T$ curve is due to recent work on language models \citep{gui2026,misra2026}. Our contributions are the preregistered comparison against the best fixed stopping time, the evidence on where it stops working, the negative result on model families, and two elementary results: an exact rule for the number of candidates to average (Theorem~\ref{thm:kstar}) and a lower bound on what averaging gains under log loss (Theorem~\ref{thm:dividend}).
+
+\section{Related Work}
+
+\paragraph{Overfitting the validation set.} \citet{ng1997} showed that choosing the hypothesis with the lowest cross-validation error can be worse than choosing a worse-scoring one, traced it to unequal variances, and proposed a rule to correct it. \citet{cawley2010} documented the effect for kernel methods and mentioned regularization, early stopping and model averaging as remedies. \citet{schneider2025} defined overtuning and found it to be common, usually mild and sometimes severe. In their analysis more robust resampling reduced it. The early stopping rule of \citet{makarova2022} also reduced it, but by a comparatively small amount, and test performance was worse nearly as often as it was better. In the TabArena benchmark, \citet{erickson2025} observe that some neural networks receive too much weight because they overfit the validation data, and ask for a remedy. \citet{nagler2024} showed that reshuffling the splits can help and derived the limiting distribution of the validation loss surface. \citet{bischl2023} review hyperparameter optimization in general.
+
+\paragraph{Best-of-$T$ selection.} In language models, one samples $T$ answers and keeps the one a proxy reward prefers. \citet{gui2026} show that the curve of true reward against $T$ cannot change direction more often than the conditional expectation of the true reward given the proxy; \citet{misra2026} sharpen this and add a lower bound; \citet{abdaljalil2026} treat discrete scores. \citet{kwa2024} study the limit of strong selection. With a fixed validation set, random search is exactly this setting, so these results carry over. Theorem~\ref{thm:curve} is the finite version. One published statement in this line, by \citet{khalaf2025}, needs an extra assumption; Appendix~\ref{app:khalaf} gives a small example.
+
+\paragraph{Adaptive data analysis.} Worst-case guarantees for reusing a holdout set exist \citep{dwork2015,blum2015}, and similarity between models softens the problem \citep{mania2019}. We include the Thresholdout mechanism as a rival, although it was designed for a different purpose.
+
+\paragraph{Ensembles of configurations.} Greedy ensemble selection \citep{caruana2004} is the default in several systems. Its authors already proposed ways to reduce its overfitting: starting from several of the best models, bagging the procedure \citep{caruana2004} and pruning the library \citep{caruana2006}. We test a version with all three. \citet{lacoste2014} and \citet{levesque2016} build ensembles during Bayesian optimization, and the latter note that selecting a single model at the end can overfit and that selecting several reduces the risk. \citet{purucker2023} study when numerical optimization of the weights overfits. Stacking goes back to \citet{wolpert1992} and \citet{breiman1996}.
+
+\paragraph{Selecting versus averaging in statistics.} It is known that selecting one model is suboptimal in deviation and that averaging can fix it \citep{dai2012}; when to combine and when to select has been studied for linear models \citep{yuan2005,cui2026}. \citet{mclatchie2024} estimate selection-induced bias with order statistics. \citet{emelianov2020} study how unequal noise between groups distorts selection. The trade-off in Section~\ref{sec:howmany} has the same algebra as recombination in evolution strategies \citep{beyer1995}, where averaging the best $\mu$ of $\lambda$ offspring trades selection strength for ``genetic repair''.
+
+\section{Setting}\label{sec:setting}
+
+A pool contains configurations $i=1,\dots,C$, each with a trained predictor. Let $L_i$ be the true risk of configuration $i$, and let $\hat L_i=L_i+\varepsilon_i$ be its mean loss on $m$ validation rows. All configurations share the same rows. The search tries $T$ configurations. The \emph{single best} is the one with the lowest $\hat L_i$ among those tried. The \emph{top-$k$ average} predicts with the plain mean of the predictions (probabilities or regression values) of the $k$ lowest.
+
+\paragraph{Overtuning.} Let $R(T)$ be the expected true risk of the single best after $T$ trials. We measure
+\[
+\mathrm{OT}=\frac{R(T_{\max})-\min_{T\le T_{\max}}R(T)}{\text{margin}},\qquad
+\text{margin}=\operatorname{median}_i L_i-\operatorname{quantile}_{1\%}L_i .
+\]
+The margin is the distance between a typical configuration and the best ones, computed once per dataset from its out-of-fold rows, and every difference in this paper is expressed in this unit. \citet{schneider2025} divide by $R(1)-\min_T R(T)$ instead. We avoid that denominator because it depends on how bad the worst configurations in the pool are.
+
+\paragraph{Best fixed stopping.} For each dataset we take $\min_T R(T)$ for the single best on the outer test set, over a grid of $T$ from 1 to $T_{\max}$. This is the single best with the best fixed search length, chosen with hindsight (our protocol calls it ``ideal stopping''). No rule that fixes the length in advance can do better on average within the grid. A rule that adapts to each run could, and Section~\ref{sec:robust} compares against the extreme case. The minimum is taken over averages of a finite number of runs, which favors stopping.
+
+\section{Theory}\label{sec:theory}
+
+The results in this section are elementary and serve to interpret the experiments. The tag \textsf{[Lean: \textit{name}]} marks statements whose deterministic core is formalized (Appendix~\ref{app:lean}). Proofs are in Appendix~\ref{app:proofs}.
+
+\subsection{When more search hurts}
+
+\begin{theorem}[finite form of \citealp{gui2026}]\label{thm:curve}
+Order a finite pool by validation score. Let $S_k$ be the probability that a random draw scores as badly as rank $k$ or worse, with $S_0=1$ and $S_n=0$, and let $h_k$ be the mean true risk at rank $k$. The expected risk of the best of $T\ge1$ random draws is
+\[
+R(T)=h_0+\sum_{k=0}^{n-1}(h_{k+1}-h_k)\,S_{k+1}^{\,T}.
+\]
+If $h$ is nondecreasing, $R$ never increases. \lean{riesgo_eq, sin_overtuning}
+\end{theorem}
+
+So overtuning requires that somewhere in the ranking better scores go with worse models, and for long searches it is the top of the ranking that matters. When quality and noise are independent and the noise has the same log-concave law for every configuration, $h$ is monotone and more search never hurts. A U-shaped curve needs noise that differs between configurations. A small example shows how. A search draws one of three configurations. The best-scored one is drawn with probability 0.1 and is bad (risk 1), the second is drawn with probability 0.4 and is good (risk 0), and the third is bad (risk 1). % fijo
+The expected risk of the winner is \Ua{} after one trial, \Ub{} after three and \Uc{} after twenty: at first the search finds the good configuration, and later it finds the impostor \lean{testigo_en_U}.
+
+\subsection{How many to average}\label{sec:howmany}
+
+Take minus the validation loss as the score, and let $e_1\ge e_2\ge\dots$ be the expected scores of the best, second best, and so on. Assume:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item[(A1)] the expected true risk falls linearly with the score, with slope $B\in[0,1]$. This holds for independent normal quality and noise, with $B=\tau^2/(\tau^2+s^2)$, where $\tau^2$ and $s^2$ are their variances;
+\item[(A2)] the loss is squared error, and two selected predictors are at mean squared distance $2\delta$.
+\end{itemize}
+
+\begin{proposition}\label{prop:risk}
+Under (A1) and (A2) the expected risk of the top-$k$ average is, up to a constant,
+\[
+\rho(k)=-\frac Bk\sum_{i\le k}e_i-\Bigl(1-\frac1k\Bigr)\delta .
+\]
+\end{proposition}
+
+The first term is what selection buys, and it weakens as $k$ grows. The second is the \emph{diversity dividend} \citep{krogh1994}.
+
+\begin{theorem}[exact rule]\label{thm:kstar}
+Let $D_k=\sum_{i\le k} i\,(e_i-e_{i+1})$. Then
+\[
+\rho(k+1)-\rho(k)=\frac{B D_k-\delta}{k(k+1)},
+\]
+$D_k$ is nondecreasing, and $\rho$ is minimized at the first $k$ with $B D_k\ge\delta$, or at $k=T$ if there is none. \lean{coste_succ_sub, k_optimo}
+\end{theorem}
+
+Nothing here requires normality or large $T$. We checked the rule against direct search on \RuleCases{} random cases before proving it, with \RuleFails{} failures.
+
+\begin{corollary}\label{cor:closed}
+If $i(e_i-e_{i+1})=\beta$ for all $i$, as for exponential tails, then $k^*=\lfloor\delta/(B\beta)\rfloor+1$. \lean{k_optimo_exponencial}
+\end{corollary}
+
+For normal scores with standard deviation $\sigma$ and fixed $i$, $i(e_i-e_{i+1})\to\sigma/\sqrt{2\ln T}$ to first order. This suggests $k^*\approx\delta\sigma\sqrt{2\ln T}/\tau^2$: average more when validation is noisier and when the search has been longer. The approximation is rough. For $T=1000$ the first normalized spacing is \OrdFirst{} (certified with ball arithmetic), against \RenyiT{} from the formula, and the later ones grow, so the corollary overstates large $k^*$. Figure~\ref{fig:law} shows the exact values.
+
+\begin{corollary}\label{cor:limit}
+With normal scores, $\delta>0$ and $k$ fixed, the top-$k$ average has lower expected risk than the single best for all large enough $T$.
+\end{corollary}
+
+\begin{figure}[t]\centering\includegraphics[width=.92\linewidth]{figures/law}
+\caption{Theorem~\ref{thm:kstar} for independent normal scores. Left: what is lost in selection by averaging $k$ candidates instead of taking the first. Right: the optimal number to average as a function of the diversity dividend. Order-statistic means are computed with certified ball arithmetic.}\label{fig:law}\end{figure}
+
+\subsection{The noise that misleads also pays}
+
+A configuration wins by luck when its loss on the validation rows differs from the others by chance. That requires its row-level losses to differ from the others'. Under log loss, such differences bound the dividend from below.
+
+\begin{theorem}[log-loss dividend]\label{thm:dividend}
+On one row, let $\ell_i=-\ln p_i$ be the losses, $w$ convex weights, $\bar\ell=\sum_i w_i\ell_i$ and $V=\sum_i w_i(\ell_i-\bar\ell)^2$. If $\ell_i-\bar\ell\le M$ for all $i$, with $M\ge0$, then
+\[
+-\ln\sum_i w_ip_i\;\le\;\bar\ell-\ln\Bigl(1+\frac{V}{2(1+M)}\Bigr).
+\]
+\lean{exp_cota, dividendo_log}
+\end{theorem}
+
+Averaged over rows, $\E V=\sum_i w_i\{\Var(\ell_i-\bar\ell)+(\E\ell_i-\E\bar\ell)^2\}$. The variance term is the part of the validation noise that is not shared by all models, which is the part that can produce a lucky winner. No separate assumption on diversity is needed. The bound is row by row: the logarithm is concave, so $V$ cannot be replaced by $\E V$, and noise concentrated in a few rows pays less than $\E V$ suggests.
+
+\begin{proposition}[rescue]\label{prop:rescue}
+Suppose the search replaces a model by one that is worse by $\Delta\le z\sqrt{v/m}$, and that the equal mixture of the two has a dividend of at least $\kappa v$. The mixture is no worse than the abandoned model as soon as $z\le2\kappa\sqrt{mv}$. \lean{rescate} Under log loss with $|\ell_1-\ell_2|\le2M$ and $v=\Var(\ell_1-\ell_2)$, one can take $\kappa=1/(8(1+M)+4M^2)$.
+\end{proposition}
+
+This explains how averaging can undo a bad late replacement. \textbf{It does not prove that the top-$k$ average beats the best fixed stopping time}, and that is false in general: the top $k$ could be copies of one bad model. Whether it holds in practice is an empirical question.
+
+\subsection{Adaptivity}
+
+\begin{proposition}\label{prop:adaptive}
+If the pairs $(L_i,\hat L_i)$ are exchangeable given whatever features the search uses, then the risk and score of the best of $T$ distinct candidates have the same law for every search strategy, adaptive or not.
+\end{proposition}
+
+Any extra optimism of Bayesian optimization therefore comes from structure that makes some candidates predictable from others. In simulations with Gaussian-process quality and noise, the optimism of expected improvement was at most \AdaMax{} times that of random search. The excess was largest at intermediate smoothness and absent for pure white noise (Appendix~\ref{app:pilots}).
+
+\section{Data and Protocol}\label{sec:protocol}
+
+\paragraph{Data.} TabRepo \citep{salinas2023} publishes the row-level predictions of a large set of configurations on about 200 tabular datasets. We use about 1{,}500 configurations of nine model families: CatBoost, LightGBM, XGBoost, random forests, extremely randomized trees, two neural networks, linear models and nearest neighbors. Validation predictions are out-of-fold on 90\% of the data; the remaining 10\% is an outer test set. We use outer fold 0 of a fixed revision, at most 8{,}000 validation rows, and exclude the two families with only a few configurations. Datasets need at least 1{,}000 rows, at least eight families and a prediction file of at most 250~MB. We kept one member of each series of near-duplicate datasets. This left 91.
+
+\paragraph{Split.} We ordered the names by a cryptographic hash. The first 40 were for development and the next 50 were reserved. Reserved predictions were not downloaded until the confirmatory protocol was public.
+
+\paragraph{Search.} Random search draws a family uniformly and then a configuration within it, 1{,}000 times with replacement. Repeated draws add nothing, and the top 20 are always distinct. Bayesian optimization uses a Gaussian process with expected improvement over the same pool, with the real hyperparameters as inputs, for 200 trials.
+
+\paragraph{Loss.} Log loss for classification, with probabilities clipped at single-precision rounding error, and squared error divided by the target variance for regression.
+
+\paragraph{Where risk is measured.} In TabRepo, an out-of-fold row is predicted by one model of the bag, whereas a test row is predicted by the average of the whole bag. Averaging configurations adds less on top of a bag. In the development data, the advantage over best fixed stopping with 100 rows was about a third as large on the test set as on out-of-fold rows (Table~\ref{tab:zones}). We therefore made the outer test set the primary measure.
+
+\begin{table}[t]\centering\caption{Development data: the same selections measured in two places. Median difference between the top-20 average and best fixed stopping, in margins, and number of datasets where the average wins.}\label{tab:zones}\input{tables/zones}\end{table}
+
+\paragraph{Rules compared.} \emph{Single best}; \emph{best fixed stopping}; three versions of a stopping or size rule that only looks at the validation residuals, which we had planned as our own method (GUARD): stopping by empirical Rademacher complexity, stopping by a row bootstrap, and choosing $k$ after correcting for selection; greedy ensemble selection with replacement, 50 steps \citep{caruana2004}; convex stacking; Thresholdout \citep{dwork2015}; a one-standard-error penalty; shrinkage toward family means; the average of all configurations; other values of $k$; and, for Bayesian optimization, the stopping rule of \citet{makarova2022}. Appendix~\ref{app:rules} gives details.
+
+\paragraph{Hypotheses.} Seven hypotheses were fixed (Table~\ref{tab:hyp}). The main one is H2. All use the outer test set. The unit is the dataset. We use a one-sided exact sign test (binomial for H1) with Holm's correction over the seven at level 0.05. % fijo
+A hypothesis counts as confirmed only if it is significant \emph{and} the median difference is at least 0.05 margins, except H1, which has no effect requirement. % fijo
+The value $k=20$ was chosen on development data. Results are averages over 40 random validation samples and search orders per dataset (16 for Bayesian optimization, 10 with all rows).
+
+\paragraph{Timeline.} Both protocols were pushed to a public repository, with hashes of the text, the code and the dataset list, before the corresponding predictions were downloaded. This is weaker than a third-party registry, since the timestamps come from our own commits. The author had used aggregated TabRepo error tables in earlier work, so the datasets themselves were not new to them; row-level predictions were.
+
+\section{Results}
+
+\subsection{Preregistered test of the family explanation}\label{sec:e1}
+
+Our first hypothesis was that overtuning appears where some families are noisier or less correlated than others. For each development dataset we split the validation rows into two halves. One half fed a Gaussian model in which noise depends only on the family; the other gave the observed overtuning at 100 validation rows. The hypothesis needed three criteria. Appendix~\ref{app:family} gives the details.
+
+\begin{table}[t]\centering\caption{Preregistered test of the family explanation and its replication. Spearman correlations across datasets with 95\% bootstrap intervals. The third row was the deciding criterion: its interval had to exclude zero.}\label{tab:e1}\small\setlength{\tabcolsep}{5pt}\input{tables/e1}\end{table}
+
+The first two criteria were met and the third was not (Table~\ref{tab:e1}). The family model predicts overtuning, but once a simple noise-to-signal ratio that ignores families is accounted for, nothing is left: the partial correlation is \PartialDev{} $[\PartialDevLo,\PartialDevHi]$. \textbf{The hypothesis was not supported.} In the reserved datasets the same analysis gives \PartialRep{} $[\PartialRepLo,\PartialRepHi]$. This again fails the criterion, although narrowly and with a larger estimate. The two intervals overlap widely. The fair reading is that these samples do not settle the matter, not that families are irrelevant.
+
+Two observations help to interpret the failure. First, overtuning itself is a stable property of a dataset: repeating the procedure on other rows predicts it with correlation \CeilDev. Second, Gaussian noise with the correct covariances overstates it. In an exploratory comparison the median overtuning was \GaussOT{} with Gaussian noise and \RealOT{} with the real one. The shape of the loss distribution matters, and second moments are not enough.
+
+\subsection{Confirmatory results}\label{sec:confirm}
+
+Six of the 50 reserved datasets were removed by the preset rule for files that are truncated at the source (Appendix~\ref{app:excluded}), which leaves \NConf. Table~\ref{tab:hyp} gives the verdicts.
+
+\begin{table}[t]\centering\caption{Confirmatory hypotheses on \NConf{} reserved datasets. Effects are median differences in margins; negative favors the top-20 average. Confirmation needs $p_{\mathrm{Holm}}$ below the level and an effect of at least 0.05 margins in favor. The pilot column comes from development data and was known when the protocol was frozen.}\label{tab:hyp}\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/hypotheses}\end{table} % fijo
+
+\paragraph{Overtuning is common with 100 rows (H1, confirmed).} \OTcount{} of \NConf{} datasets lose at least a tenth of a margin by searching up to 1{,}000 configurations. This count is slightly inflated by simulation noise; a more precise estimate gives \OTexact{} (Section~\ref{sec:robust}).
+
+\paragraph{The top-20 average beats best fixed stopping (H2, confirmed).} The median difference is \MainEff{} margins, with 95\% interval $[\MainLo,\MainHi]$. The average wins in \MainWins{} of \NConf{} datasets: \BinWins{} of \BinN{} binary, \MulWins{} of \MulN{} multiclass and \RegWins{} of \RegN{} regression problems. In relative terms the median reduction in loss is \PctIdeal\% against best fixed stopping and \PctSingle\% against the single best at the end. Figure~\ref{fig:curves} shows why: the curve of the single best flattens or rises after a few dozen trials, while the average keeps improving.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/curves}
+\caption{Test risk along a random search, relative to the single best with the best fixed search length in each dataset. Lines are medians across datasets and bands are interquartile ranges. Values above the top of the axis are cut.}\label{fig:curves}\end{figure}
+
+\paragraph{Averaging reduces overtuning, but by less than our bar (H3, not confirmed).} Overtuning of at least a tenth of a margin occurs in \OTk{} datasets with the average and in \OTcount{} with the single best. The median difference is \HthreeEff{} margins, nominally significant ($p_{\mathrm{Holm}}=\HthreeP$) but too small. Section~\ref{sec:robust} shows that even this small difference is probably an artifact.
+
+\paragraph{Our own method did not earn its place (H4, not confirmed).} The average clearly beats both stopping versions of GUARD; the Rademacher version loses in \RadWins{} of \NConf{} datasets. Against the version that estimates $k$, the median advantage is \HfourEff, just under the bar. This still means that estimating $k$ from the validation data was no better than fixing it.
+
+\paragraph{The plain average beats the greedy ensemble with 100 rows (H5, confirmed).} The median difference is \GreedyEff{} margins, with \GreedyWins{} wins of \NConf. Convex stacking is closer: \StackEff{} and \StackWins{} wins.
+
+\paragraph{Bayesian optimization (H6, not confirmed).} Overtuning also appears with expected improvement, in \BOOT{} of \NConf{} datasets. The average beats best fixed stopping in \HsixWins{} datasets, but the median effect, \HsixEff, misses the bar. Against the stopping rule of \citet{makarova2022} the difference is \MakEff{} margins, with \MakWins{} wins.
+
+\paragraph{All validation rows (H7, not confirmed).} When configurations are chosen with every available validation row, the average beats the single best in \HsevenWins{} datasets with a median effect of \HsevenEff{} margins ($p_{\mathrm{Holm}}=\HsevenP$). This is the most common situation in practice, and there the plain average has little to offer.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/forest}
+\caption{Top-20 average against each rival on the outer test set. Points are medians across datasets with 95\% bootstrap intervals; negative favors the average. ``Wins'' counts datasets where the average has lower risk.}\label{fig:forest}\end{figure}
+
+\subsection{Robustness checks}\label{sec:robust}
+
+After the confirmatory run we reviewed our own manuscript as a hostile referee would (the report is in the repository). The checks below answer the main objections. They were designed after seeing the results and are exploratory.
+
+\begin{table}[t]\centering\caption{Exploratory checks on the reserved datasets with new random validation samples. Median difference between the top-20 average and each rival, in margins, and datasets where the average wins. ``Per-run oracle'' picks the best moment of each run by looking at test risk. ``Improved greedy'' prunes the library to the 100 best, starts from the best few and averages ten bags.}\label{tab:robust}\small\input{tables/robust}\end{table}
+
+\paragraph{Simulation noise inflates overtuning.} $R(T_{\max})-\min_T R(T)$ is never negative, so noise in $R$ pushes it up. We recomputed the curve of the single best averaging exactly over search orders and over 400 validation samples. With 100 rows, \OTexact{} of \NConf{} datasets show overtuning of at least a tenth of a margin, against \OTcount{} in the confirmatory run, and choosing the stopping point on one half of the samples and measuring on the other gives the same count. H1 therefore stands, but the median overtuning is \OTexactMed, not \OTmed. With 400 rows the count is \OTexactFour, no longer clearly above 10\%. The best fixed length varies widely: its quartiles across datasets are about \TqLo, \TqMed{} and \TqHi{} trials, so for at least a quarter of the datasets the search should not be stopped at all.
+
+\paragraph{H3 should not be read as a small real effect.} The curve of the single best is noisier than that of the average, so its overtuning is inflated more. With the stopping point chosen on one half of the runs and evaluated on the other, the average has less overtuning in only \HthreeCross{} of \NConf{} datasets. What averaging does is lower the curve. We have no evidence that it changes its shape.
+
+\paragraph{H2 is conservative for fixed stopping and false for a per-run oracle.} The same bias helps the rival in H2. Against the precise estimate of best fixed stopping, the advantage is \PrecEff{} margins with \PrecWins{} wins. The per-run oracle, in contrast, beats the average in most datasets: the difference is \OraEff{} margins and the average wins in only \OraWins. This oracle selects among the successive leaders using the test set itself, so no real rule can match it in general. But it marks the limit of our claim: we have shown that averaging beats fixed stopping and the adaptive rules we tried, not every conceivable adaptive rule.
+
+\paragraph{H5 depends on the version of the rival.} With new random samples, the advantage over basic greedy selection is \RepGreedyEff{} margins, just short of our bar. Against the improved greedy method it disappears: \ImpEff{} margins and \ImpWins{} wins of \NConf. The practical message is not that uniform weights are special, but that with very little validation data the ensemble must be kept from chasing noise, and uniform weights are the simplest way to do so.
+
+\paragraph{Exclusions.} If the six excluded datasets were counted as losses, H2 would still hold (\MainWins{} wins of \ExN, unadjusted $p=\ExMainP$). H5 would not ($p=\ExGreedyP$).
+
+\subsection{When to average and when to weight}
+
+This comparison is also exploratory. Table~\ref{tab:practice} compares the plain average with basic greedy selection as the validation set grows. With 100 rows the plain average is better. With 400 they are tied. With all rows the greedy ensemble is better: it beats the plain average in \AllGreedyWins{} of \NConf{} datasets and the single best in \AllGreedySingleWins. This is what one expects if weights help only when there is enough data to estimate them.
+
+\begin{table}[t]\centering\caption{Exploratory comparison of the plain average and the basic greedy ensemble, confirmatory run. The first three columns are median changes in test loss, in percent; ``fixed'' is best fixed stopping. The last two compare greedy with top-20 in margins; wins count datasets where greedy is better.}\label{tab:practice}\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/practice}\end{table}
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/datasets}
+\caption{Difference between the top-20 average and best fixed stopping in each reserved dataset. Each series is sorted by its own values, so horizontal positions do not match across series.}\label{fig:datasets}\end{figure}
+
+\subsection{How many to average, in theory and in the data}
+
+The choice of $k$ is not delicate (Figure~\ref{fig:howmany}, left). With 100 rows, averaging 50 instead of 20 changes the median by \KfiftyEff{} margins in favor of 50, and averages of 5 or 10 are somewhat worse. With all rows the curve is flat from about 5 to 50 and then rises. Averaging all configurations is much worse.
+
+Does Theorem~\ref{thm:kstar} explain where the best $k$ lies? For each dataset we measured its three ingredients: the spacings of the ordered validation losses, the slope $B$ of test risk on validation loss among the 50 best, and the dividend $\delta$ from the top 20. The $k$ given by the theorem and the best $k$ in the data have rank correlation \SpA{} with 100 rows, \SpB{} with 400 and \SpC{} with all rows (Figure~\ref{fig:howmany}, right). The model orders the datasets well, but it underestimates the level when there are more rows: the median $k$ is \KtB{} in the model and \KdB{} in the data with 400 rows, and \KtC{} against \KdC{} with all rows. Since the risk curve is flat around its minimum, the error costs little (median regret \RegB{} margins with 400 rows). \textbf{This is an explanation, not a method:} $B$ and $\delta$ were measured on the test set. The version that estimates them from validation data (GUARD, estimated $k$) was no better than a fixed $k$.
+
+One ingredient is informative by itself. With 100 rows, the slope $B$ is zero or negative in \SlopeA{} of \NConf{} datasets: \emph{among the 50 best configurations, a better validation score does not indicate a better model}. The count is \SlopeB{} with 400 rows and \SlopeC{} with all rows. Where the ranking at the top carries no information, choosing the first is choosing at random, and averaging costs nothing.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/howmany}
+\caption{Left: test risk of the top-$k$ average relative to best fixed stopping, median over datasets. Right: $k$ predicted by Theorem~\ref{thm:kstar} with ingredients measured on the test set, against the best $k$ in the data, one point per dataset and setting. Points are shifted slightly at random to show overlaps. When the slope is not positive the prediction is the largest $k$ considered, 200.}\label{fig:howmany}\end{figure}
+
+\subsection{Practical reading}
+
+Combining the confirmatory and the exploratory results, and only for tabular problems like these:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item with about 100 validation rows, do not deploy the winner. Keep searching and average the best 20 to 50, or use a greedy ensemble with pruning, sorted start and bagging;
+\item with a few hundred rows, the plain average and the greedy ensemble are equally good, and both beat the winner;
+\item with 1{,}000 to 4{,}000 rows, our largest setting, use a greedy weighted ensemble. Overtuning is rare (\OTallCross{} of \NConf{} datasets when cross-fitted) and the plain average adds little.
+\end{itemize}
+
+\section{What Did Not Work}
+
+We list the ideas that failed because they shaped the final question.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{A universal U-shaped curve.} We set out to prove that test risk always ends up rising with $T$, with a closed-form optimum. This is false. With homogeneous log-concave noise the curve never rises (Theorem~\ref{thm:curve}).
+\item \textbf{A universal ensemble size for the greedy method.} After about eight steps the curve is flat on development data. We found no optimum worth locating.
+\item \textbf{A certified detector that stops at the right time.} The two stopping versions of GUARD lost clearly to a fixed $k$, and the version that estimates $k$ was no better than it. The detector sees only the noisy data that cause the problem. We conjecture that no rule based on the validation losses alone can locate the best stopping time consistently, but have not proved it.
+\item \textbf{Families as the explanation.} See Section~\ref{sec:e1}.
+\end{itemize}
+
+\section{Limitations}
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{Small validation is simulated.} We took 100 rows of the out-of-fold predictions. The models were trained on more data than a real problem with 100 validation rows would have. A holdout from a small training set may behave differently.
+\item \textbf{One collection and one fold.} All data come from TabRepo, outer fold 0, tabular problems with at least 1{,}000 rows. Nothing here speaks to images or text.
+\item \textbf{Cost.} An average of 20 models costs roughly 20 times as much at prediction time as one of them. The comparison with a single configuration concerns accuracy only.
+\item \textbf{The unit.} Effects are in margins, a scale we defined. The relative changes in Table~\ref{tab:practice} are small in absolute terms, a few percent of the loss.
+\item \textbf{The bar.} The minimum effect of 0.05 margins was our judgment. Another value would change the verdicts on H4 and H6, whose effects are \HfourEff{} and \HsixEff. % fijo
+\item \textbf{Theory.} Assumptions (A1) and (A2) are strong, and the data contradict normal noise. The rule for $k^*$ explains the trade-off; it is not a recipe.
+\item \textbf{Rivals.} The confirmatory rival was basic greedy selection. The improved version was added afterwards, with settings we chose once and did not tune, and it closes the gap with 100 rows. The Thresholdout, Makarova et al.\ and GUARD rules are our own implementations.
+\item \textbf{Self-review.} The adversarial review was carried out by the same system that wrote the paper. It found real errors, but it does not replace independent referees.
+\end{itemize}
+
+\section{Conclusion}
+
+With a very small validation set, continuing the search and averaging the best 20 configurations beat a single configuration even when the search was stopped at the best fixed length for each dataset, on data we had not opened. The advantage shrinks as validation data grow, and with all rows available a greedy weighted ensemble is preferable. An improved greedy method does as well as the plain average with 100 rows, so what matters is not depending on one winner, rather than the exact weights. For practice this suggests spending less effort on deciding when to stop. Our attempts to explain where overtuning appears, and to detect it from validation data alone, did not succeed, and both questions remain open.
+
+\section*{Reproducibility and use of AI tools}
+
+Code, protocols, hashes, results and formal proofs are in the project repository. Every number in the text is a macro generated from the result files, and a script checks that text, tables and results agree. The research was carried out with an AI assistant that wrote the code, the proofs and the draft. \textbf{The proofs and the text have not yet been checked by a human reader}, apart from what Lean verifies.
+
+\bibliography{references}
+
+\appendix
+
+\section{Proofs}\label{app:proofs}
+
+\begin{prf}{Theorem~\ref{thm:curve}}
+Rank $k$ wins exactly when no draw is better and at least one draw is at rank $k$, which has probability $S_k^T-S_{k+1}^T$. Hence $R(T)=\sum_{k<n}h_k(S_k^T-S_{k+1}^T)$. Summation by parts gives
+\[
+R(T)=h_0S_0^T-h_nS_n^T+\sum_{k<n}(h_{k+1}-h_k)S_{k+1}^T,
+\]
+where $h_n$ is arbitrary. Now use $S_0=1$ and, since $T\ge1$, $S_n^T=0$. If $h$ is nondecreasing, each term is a nonnegative constant times $S^T$ with $S\in[0,1]$, which does not increase with $T$.
+\end{prf}
+
+\begin{prf}{Proposition~\ref{prop:risk}}
+For squared error and weights $1/k$, the ambiguity decomposition \citep{krogh1994} states that the risk of the mean equals the mean of the risks minus $\frac{1}{2k^2}\sum_{i,j}\|p_i-p_j\|^2$. There are $k(k-1)$ ordered pairs with $i\ne j$, each with expectation $2\delta$ by (A2), so the expected reduction is $(1-1/k)\delta$. By (A1), the expected risk of the candidate at rank $i$ is a constant minus $Be_i$. The weighted decomposition is formalized as \texttt{ambiguedad}.
+\end{prf}
+
+\begin{prf}{Theorem~\ref{thm:kstar}}
+Summation by parts gives $\sum_{i\le k}(e_i-e_{k+1})=D_k$. Then
+\[
+\frac1k\sum_{i\le k}e_i-\frac1{k+1}\sum_{i\le k+1}e_i=\frac{\sum_{i\le k}e_i-k\,e_{k+1}}{k(k+1)}=\frac{D_k}{k(k+1)},
+\]
+while $(1-\frac1{k+1})-(1-\frac1k)=\frac1{k(k+1)}$. This proves the identity. Since $e$ is nonincreasing, the increments $k(e_k-e_{k+1})$ of $D$ are nonnegative and $D$ is nondecreasing. So $\rho(k+1)-\rho(k)$ is nonpositive up to the first $k$ with $BD_k\ge\delta$ and nonnegative from there on.
+\end{prf}
+
+\begin{prf}{Corollary~\ref{cor:closed}}
+Here $D_k=\beta k$, and the first $k$ with $B\beta k\ge\delta$ is at most $\lfloor\delta/(B\beta)\rfloor+1$. If $\delta/(B\beta)$ is an integer, both that integer and the next are optimal, since the difference between them is zero.
+\end{prf}
+
+\begin{prf}{Corollary~\ref{cor:limit}}
+The cost of averaging is $B(e_1-\frac1k\sum_{i\le k}e_i)\le B(e_1-e_k)$. For normal samples the $k$ largest values, centered and scaled by a factor of order $\sqrt{2\ln T}/\sigma$, converge in law with their moments \citep{pickands1968}, so $e_1-e_k=O(\sigma/\sqrt{\ln T})\to0$. The dividend $(1-1/k)\delta$ does not depend on $T$.
+\end{prf}
+
+\begin{prf}{Theorem~\ref{thm:dividend}}
+We first show that $e^x\ge1+x+\frac{x^2}{2(1+M)}$ for $x\ge-M$. If $x\ge0$ this follows from $e^x\ge1+x+x^2/2$. If $x=-t$ with $0\le t\le M$, it is enough to prove it with $t$ in place of $M$, that is, $2(1+t)e^{-t}\ge2-t^2$. The difference $g(t)=2(1+t)e^{-t}-(2-t^2)$ satisfies $g(0)=0$ and $g'(t)=2t(1-e^{-t})\ge0$. Apply the inequality to $x=\bar\ell-\ell_i\ge-M$, multiply by $w_i$ and add. The linear terms cancel, so
+\[
+e^{\bar\ell}\sum_iw_ie^{-\ell_i}\ge1+\frac{V}{2(1+M)}.
+\]
+Take logarithms.
+\end{prf}
+
+\begin{prf}{Proposition~\ref{prop:rescue}}
+Let $R$ be the risk of the abandoned model. The mean of the two risks is $R+\Delta/2$, so the mixture has risk at most $R+\Delta/2-\kappa v$. Moreover $\Delta/2\le\frac z2\sqrt{v/m}\le\kappa\sqrt{mv}\sqrt{v/m}=\kappa v$.
+
+For log loss, write $d=\ell_1-\ell_2$ on a row. Then $V=d^2/4$ and each loss exceeds the mean by at most $|d|/2\le M$. By Theorem~\ref{thm:dividend} and $\ln(1+x)\ge x/(1+x)$, the dividend on that row is at least $\frac{d^2}{8(1+M)+d^2}\ge\kappa d^2$, using $d^2\le4M^2$. Average over rows and use $\E d^2\ge v$.
+\end{prf}
+
+\begin{prf}{Proposition~\ref{prop:adaptive}}
+Condition on the features and on the pairs already seen. By exchangeability, the conditional law of the pair at any unseen index is the same, so the choice of index does not affect the law of the next observation. By induction, the sequence of observed pairs has the same law as under a fixed order, and the best of them is a function of that sequence.
+\end{prf}
+
+\section{Formal Verification}\label{app:lean}
+
+The Lean~4.20 development with Mathlib contains fourteen main theorems and three helper lemmas, no \texttt{sorry}, and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It covers the deterministic parts of Theorems~\ref{thm:curve}, \ref{thm:kstar} and~\ref{thm:dividend}, Corollary~\ref{cor:closed}, the first part of Proposition~\ref{prop:rescue}, and four auxiliary facts: % fijo
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \texttt{techo\_diversidad}: if variances are at least $\sigma^2$ and covariances at least $\rho\sigma^2$ with $\rho\le1$, no convex combination of $N$ models has variance below $\sigma^2(\rho+(1-\rho)/N)$;
+\item \texttt{mezcla\_log}: the log loss of a mixture is at most the weighted mean of the log losses;
+\item \texttt{promedio\_no\_calibrado}: averaging two calibrated predictors can give an uncalibrated one, a known fact \citep{ranjan2010} with an explicit example;
+\item \texttt{stacking\_sin\_restringir}: with unrestricted weights a combination of probabilities can leave $[0,1]$.
+\end{itemize}
+\textbf{Not formalized:} the probabilistic modeling that leads to these statements, the explicit $\kappa$, Corollary~\ref{cor:limit} and Proposition~\ref{prop:adaptive}. Lean checks that the formal statements follow from their hypotheses. It does not check that they say what we intend.
+
+Order-statistic means were computed with ball arithmetic. For $T=1000$ normal draws, the expected maximum is \OrdOne, the selection cost of averaging ten is \OrdTen, and the optimal $k$ is \KstarOne{} when $\delta=B\sigma$ and \KstarTen{} when $\delta=10B\sigma$.
+
+\section{A Caution About Unimodality}\label{app:khalaf}
+
+\citet{khalaf2025} state that, for a bounded nonnegative true reward and best-of-$n$ sampling, the expected true reward has at most one interior extremum in $n$. As stated this needs an extra condition. Let the proxy rank be uniform on $[0,1]$, and let the true reward be 1 on $[0,0.5]$ and on $(0.9,0.99]$, and 0 elsewhere. Then % fijo
+\[
+f(n)=0.5^n+0.99^n-0.9^n , % fijo
+\]
+with $f(1)=\KhA$, $f(3)=\KhB$ and $f(25)=\KhC$, and $f(n)\to0$. There is an interior minimum and an interior maximum. The conclusion does hold when the conditional mean reward given the proxy changes direction at most once, which is the condition in \citet{gui2026}.
+
+\section{Details of the Rules}\label{app:rules}
+
+All rules see only the $m$ validation rows. The configurations tried are $1,\dots,t$ in order, $X_{ij}$ is the loss of configuration $i$ on row $j$, and $E$ is $X$ after removing the row means and then the configuration means.
+
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item \textbf{GUARD, Rademacher.} For each $t$ in the grid, add to the best validation loss the width $\E_\sigma\max_{i\le t}\frac1m\sum_j\sigma_jE_{ij}$ over random signs $\sigma$ (200 draws). Keep the leader at the $t$ that minimizes the sum.
+\item \textbf{GUARD, bootstrap.} Resample rows 100 times. In each resample, find the leader among the first $t$ and score it on the rows left out. Average over resamples and keep the leader at the best $t$.
+\item \textbf{GUARD, estimated $k$.} For $k\le100$, add to the validation loss of the top-$k$ average the mean over the selected of $(1-B_f)(\bar X_f-\bar X_i)$, where $\bar X_f$ is the family mean and $B_f$ is the estimated share of true variance in family $f$. Choose the best $k$.
+\item \textbf{Greedy ensemble.} Start empty; at each of 50 steps add, with replacement, the configuration that most reduces the validation loss of the average.
+\item \textbf{Convex stacking.} Minimize the validation loss over the simplex, with 300 multiplicative updates from uniform weights.
+\item \textbf{Standard-error penalty.} Minimize $\bar X_i+\sqrt{\sum_jE_{ij}^2}/m$.
+\item \textbf{Family shrinkage.} Shrink each $\bar X_i$ toward its family mean by the factor $B_f$ and take the minimum.
+\item \textbf{Thresholdout.} Split the rows in two halves. Use the first-half loss unless it differs from the second-half loss by more than a noisy threshold, in which case use a noisy version of the second-half loss.
+\item \textbf{Improved greedy ensemble} (exploratory). Keep the 100 best on validation. For each of ten bags, take a random half of them, start from the average of the best $N\le25$ with $N$ chosen on validation, and add models greedily up to 50. Average the bags.
+\item \textbf{Stopping rule of \citet{makarova2022}.} Stop when the gap between the lowest upper bound over evaluated configurations and the lowest lower bound over the pool falls below the standard error of the incumbent's validation loss, all on the logarithmic scale the search works in. We follow the published rule with the Gaussian process of our own implementation; it is not the authors' code.
+\end{itemize}
+
+\section{Details of the Family Test}\label{app:family}
+
+This appendix describes the preregistered test of Section~\ref{sec:e1}. The rows of each development dataset were split at random into halves A and B.
+
+\paragraph{Observed overtuning (half B).} Four hundred times, $m$ rows are drawn for validation and the remaining rows of B measure the risk. For each draw the risk of the winner after $T$ trials is averaged exactly over search orders with the probabilities of Theorem~\ref{thm:curve}, for $T$ from 1 to 1{,}000.
+
+\paragraph{Predicted overtuning (half A).} The losses are reduced to a Gaussian model in which the validation error of configuration $i$ in family $f$ is $G_f+\sigma_fz_i$. The vector $G$ has the covariance of the family means, $\sigma_f^2$ is the average residual variance within the family, and the $z_i$ are independent standard normals. The estimated risks are shrunk toward the family mean, so that their spread does not include their own estimation error. The same overtuning is then computed by simulation.
+
+\paragraph{Noise-to-signal ratio (half A).} The square root of the average variance of the validation loss, after removing what is common to all configurations, divided by the margin. It does not use family labels.
+
+\paragraph{Decision.} Three criteria were required at $m=100$: overtuning in at least 10\% of datasets (C1); rank correlation between predicted and observed overtuning of at least 0.4, with an interval excluding zero (C2); and an interval excluding zero for the same correlation after partialling out the noise-to-signal ratio (C3). % fijo
+Table~\ref{tab:family} shows that C3 also fails in every secondary setting.
+
+\begin{table}[!htbp]\centering\caption{The preregistered test in its primary and secondary settings, development data. The zero-one loss applies to classification only.}\label{tab:family}\small\input{tables/family}\end{table}
+
+\section{Excluded Datasets}\label{app:excluded}
+
+The preset rule removes a dataset if more than 2\% of its configurations have all-zero predictions in the validation or the test file. The hashes we compared match those of the published files, so the truncation is in the source. Reserved datasets removed: \texttt{ozone-level-8hr}, \texttt{pol}, \texttt{OnlineNewsPopularity}, \texttt{madelon}, \texttt{Brazilian\_houses} and \texttt{satimage}. In development: \texttt{volcanoes-a3}, \texttt{wilt} and \texttt{topo\_2\_1}. The first preregistered test predates this rule and included the first two of these, whose validation files are truncated; without them its verdict does not change, and its second criterion also fails (correlation \FamSens).
+
+\section{Additional Results}\label{app:more}
+
+Tables~\ref{tab:main} to~\ref{tab:all} give the full comparisons for each setting, as differences in margins with 95\% bootstrap intervals for the median. Negative values favor the top-20 average.
+
+\begin{table}[!htbp]\centering\caption{Top-20 average against each rival, outer test set, random search. Left block: 100 validation rows. Right block: 400.}\label{tab:main}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/main}\end{table}
+
+\begin{table}[!htbp]\centering\caption{As Table~\ref{tab:main}, but with risk measured on out-of-fold rows. Secondary analysis: this measure overstates the gain for bagged models.}\label{tab:oof}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/oof}\end{table}
+
+\begin{table}[!htbp]\centering\caption{Bayesian optimization, 200 trials, 100 validation rows, outer test set.}\label{tab:bo}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/bo}\end{table}
+
+\begin{table}[!htbp]\centering\caption{Random search with all validation rows (at most 4{,}000), outer test set.}\label{tab:all}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/all}\end{table}
+
+\section{Exploratory Pilots}\label{app:pilots}
+
+These pilots used development data or simulations and fixed the direction of the study. They confirm nothing.
+
+\paragraph{Adaptive versus random search.} Quality and noise are Gaussian processes on a circle of 512 points with spectrum $k^{-\alpha}$. Expected improvement uses the true kernel, which is the most favorable case for the search. Table~\ref{tab:adaptive} gives the ratio of its optimism to that of random search. The ratio is \AdaZero{} for white noise without signal, as Proposition~\ref{prop:adaptive} predicts.
+
+\begin{table}[!htbp]\centering\caption{Optimism of the selected candidate: expected improvement divided by random search.}\label{tab:adaptive}\input{tables/adaptive}\end{table}
+
+\paragraph{How to split.} We trained 32 configurations of four model families on 500 rows of 18 datasets that originate from OpenML, chose one with each scheme, refitted it on all 500 rows and measured it on up to 4{,}000 fresh rows, with six repetitions. Cross-validation with five or ten folds was best (Table~\ref{tab:split}).
+
+\begin{table}[!htbp]\centering\caption{Regret of the chosen configuration, in units of the distance between the median and the best configuration.}\label{tab:split}\input{tables/split}\end{table}
+
+\paragraph{Stopping versus averaging.} On out-of-fold rows, the bootstrap version of GUARD improved the median by \PilotStop{} margins over the single best, and the plain average of the top ten by \PilotTen. This gap is what turned the project from stopping to averaging.
+
+\section{Results by Dataset}
+
+{\scriptsize\setlength{\tabcolsep}{4pt}\input{tables/datasets}}
+
+\end{document}

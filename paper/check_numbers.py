@@ -1,7 +1,8 @@
 """Comprueba que cada cifra del manuscrito y de docs/ coincide con results/*.json. Sale con error si alguna no coincide.
 
 En docs/ una cifra se etiqueta con un comentario invisible justo detrás:  0,63<!--@e1_fuego:dictamen/prevalencia-->
-(admite «*100» al final para porcentajes). En el manuscrito todas las cifras son macros de paper/numbers.tex, que escribe este script.
+(admite «*100» al final para porcentajes). En el manuscrito todas las cifras son macros de paper/numbers.tex, que escribe este script,
+o están en tablas que genera paper/make_tables.py y que aquí se vuelven a generar y comparar.
     python paper/check_numbers.py            # comprueba
     python paper/check_numbers.py --escribe  # regenera paper/numbers.tex a partir de paper/numbers.json
 """
@@ -47,7 +48,7 @@ def macros():
 
 def docs():
     n, mal = 0, []
-    for f in sorted((R / "docs").glob("*.md")):
+    for f in [R / "README.md", *sorted((R / "docs").glob("*.md")), *sorted((R / "paper").glob("*.md"))]:
         for m in re.finditer(r"([−-]?\d[\d.]*(?:,\d+)?)<!--@([^>]+?)-->", f.read_text()):
             t = m.group(1).replace("−", "-").replace(".", "").replace(",", ".")
             dec = len(t.split(".")[1]) if "." in t else 0
@@ -67,6 +68,12 @@ if __name__ == "__main__":
             f.write_text(t)
         if not f.exists() or f.read_text() != t:
             mal.append("paper/numbers.tex no coincide con results/")
+        sys.path.insert(0, str(R / "paper"))
+        import make_tables
+
+        for k, v in make_tables.tablas().items():
+            if not (g := R / f"paper/tables/{k}.tex").exists() or g.read_text() != v:
+                mal.append(f"paper/tables/{k}.tex no coincide con results/")
         tex = "".join(p.read_text() for p in sorted((R / "paper").glob("*.tex")) if p.name != "numbers.tex")
         M = json.loads((R / "paper/numbers.json").read_text())
         usadas = {k for k in M if re.search(r"\\" + k + r"(?![A-Za-z])", tex)}

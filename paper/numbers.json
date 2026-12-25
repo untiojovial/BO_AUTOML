@@ -1,0 +1,382 @@
+{
+"NConf": [
+"f4_confirmacion:analisis/azar_100_test/n",
+0
+],
+"PartialDev": [
+"e1_fuego:dictamen/parcial/valor",
+2
+],
+"PartialDevLo": [
+"e1_fuego:dictamen/parcial/ic95/0",
+2
+],
+"PartialDevHi": [
+"e1_fuego:dictamen/parcial/ic95/1",
+2
+],
+"PartialRep": [
+"f4_replica_e1:dictamen/parcial/valor",
+2
+],
+"PartialRepLo": [
+"f4_replica_e1:dictamen/parcial/ic95/0",
+2
+],
+"PartialRepHi": [
+"f4_replica_e1:dictamen/parcial/ic95/1",
+2
+],
+"CeilDev": [
+"e1_fuego:dictamen/spearman_techo/valor",
+2
+],
+"FamSens": [
+"e1_sensibilidad:principal_m100/spearman_completo/valor",
+2
+],
+"GaussOT": [
+"f1_mecanismo:resumen/principal/gauss_compartido/mediana",
+2
+],
+"RealOT": [
+"f1_mecanismo:resumen/principal/real_compartido/mediana",
+2
+],
+"OTcount": [
+"f4_confirmacion:analisis/azar_100_test/ot_una/prevalencia",
+0
+],
+"OTk": [
+"f4_confirmacion:analisis/azar_100_test/ot_k20/prevalencia",
+0
+],
+"OTmed": [
+"f4_confirmacion:analisis/azar_100_test/ot_una/mediana",
+3
+],
+"MainEff": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/parada_ideal/mediana",
+3
+],
+"MainLo": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/parada_ideal/ic95_mediana/0",
+3
+],
+"MainHi": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/parada_ideal/ic95_mediana/1",
+3
+],
+"MainWins": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/parada_ideal/gana",
+0
+],
+"MainP": [
+"f4_confirmacion:hipotesis/H2/p_holm",
+"sci"
+],
+"GreedyEff": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/caruana_50/mediana",
+3
+],
+"GreedyWins": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/caruana_50/gana",
+0
+],
+"HthreeEff": [
+"f4_confirmacion:hipotesis/H3/efecto_mediano",
+3
+],
+"HfourEff": [
+"f4_confirmacion:hipotesis/H4/efecto_mediano",
+3
+],
+"HsixEff": [
+"f4_confirmacion:hipotesis/H6/efecto_mediano",
+3
+],
+"HsevenEff": [
+"f4_confirmacion:hipotesis/H7/efecto_mediano",
+3
+],
+"HsevenP": [
+"f4_confirmacion:hipotesis/H7/p_holm",
+3
+],
+"HthreeP": [
+"f4_confirmacion:hipotesis/H3/p_holm",
+4
+],
+"HsixWins": [
+"f4_confirmacion:analisis/gp_ei_100_test/k20_frente_a/parada_ideal/gana",
+0
+],
+"HsevenWins": [
+"f4_confirmacion:analisis/azar_toda_test/k20_frente_a/sin_parada/gana",
+0
+],
+"BOOT": [
+"f4_confirmacion:analisis/gp_ei_100_test/ot_una/prevalencia",
+0
+],
+"MakEff": [
+"f4_confirmacion:analisis/gp_ei_100_test/k20_frente_a/makarova/mediana",
+3
+],
+"MakWins": [
+"f4_confirmacion:analisis/gp_ei_100_test/k20_frente_a/makarova/gana",
+0
+],
+"StackEff": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/stacking/mediana",
+3
+],
+"StackWins": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/stacking/gana",
+0
+],
+"KfiftyEff": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/k50/mediana",
+3
+],
+"RadWins": [
+"f4_confirmacion:analisis/azar_100_test/k20_frente_a/guard_rademacher/gana",
+0
+],
+"PctSingle": [
+"f4_extra:azar_100_test/pct_frente_a_una*-1",
+1
+],
+"PctIdeal": [
+"f4_extra:azar_100_test/pct_frente_a_ideal*-1",
+1
+],
+"PctAllTop": [
+"f4_extra:azar_toda_test/pct_frente_a_una*-1",
+1
+],
+"PctAllGreedy": [
+"f4_extra:azar_toda_test/pct_caruana_frente_a_una*-1",
+1
+],
+"AllGreedyWins": [
+"f4_extra:azar_toda_test/caruana_menos_k20/gana",
+0
+],
+"AllGreedySingleWins": [
+"f4_extra:azar_toda_test/caruana_menos_una/gana",
+0
+],
+"BinWins": [
+"f4_extra:azar_100_test/por_tipo/binario/gana",
+0
+],
+"BinN": [
+"f4_extra:azar_100_test/por_tipo/binario/n",
+0
+],
+"MulWins": [
+"f4_extra:azar_100_test/por_tipo/multiclase/gana",
+0
+],
+"MulN": [
+"f4_extra:azar_100_test/por_tipo/multiclase/n",
+0
+],
+"RegWins": [
+"f4_extra:azar_100_test/por_tipo/regresion/gana",
+0
+],
+"RegN": [
+"f4_extra:azar_100_test/por_tipo/regresion/n",
+0
+],
+"OrdFirst": [
+"arb_certificates:1000/primer_espaciamiento/valor",
+4
+],
+"OrdOne": [
+"arb_certificates:1000/e1/valor",
+4
+],
+"OrdTen": [
+"arb_certificates:1000/coste_k10/valor",
+4
+],
+"RenyiT": [
+"f2_ley_k:normal/1000/raiz_teorica",
+4
+],
+"KstarOne": [
+"arb_certificates:1000/k_optimo_por_delta_sobre_B_sigma/1",
+0
+],
+"KstarTen": [
+"arb_certificates:1000/k_optimo_por_delta_sobre_B_sigma/10",
+0
+],
+"RuleCases": [
+"f2_ley_k:regla_exacta/casos",
+0
+],
+"RuleFails": [
+"f2_ley_k:regla_exacta/fallos",
+0
+],
+"AdaMax": [
+"f1_adaptativo:celdas/6/cociente_T16",
+2
+],
+"AdaZero": [
+"f1_adaptativo:celdas/0/cociente_T16",
+2
+],
+"KhA": [
+"arb_certificates:khalaf/f1/valor",
+3
+],
+"KhB": [
+"arb_certificates:khalaf/f3/valor",
+3
+],
+"KhC": [
+"arb_certificates:khalaf/f25/valor",
+3
+],
+"PilotStop": [
+"f1_elegir:resumen/100/guard_bootstrap/mediana",
+2
+],
+"PilotTen": [
+"f1_elegir:resumen/100/media_10_mejores/mediana",
+2
+],
+"OTexact": [
+"f4_ot_exacto:resumen/100_test/directo/prevalencia",
+0
+],
+"OTexactMed": [
+"f4_ot_exacto:resumen/100_test/directo/mediana",
+3
+],
+"OTexactFour": [
+"f4_ot_exacto:resumen/400_test/directo/prevalencia",
+0
+],
+"TqLo": [
+"f4_ot_exacto:resumen/100_test/T_ideal_cuartiles/0",
+0
+],
+"TqMed": [
+"f4_ot_exacto:resumen/100_test/T_ideal_cuartiles/1",
+0
+],
+"TqHi": [
+"f4_ot_exacto:resumen/100_test/T_ideal_cuartiles/2",
+0
+],
+"PrecEff": [
+"f4_ot_exacto:resumen/100_test/k20_menos_ideal/mediana",
+3
+],
+"PrecWins": [
+"f4_ot_exacto:resumen/100_test/k20_menos_ideal/gana",
+0
+],
+"HthreeCross": [
+"f4_robustez:resumen/100/ot_k20_menos_una_cruzado/gana",
+0
+],
+"OraEff": [
+"f4_robustez:resumen/100/k20_menos_ideal_por_repeticion/mediana",
+3
+],
+"OraWins": [
+"f4_robustez:resumen/100/k20_menos_ideal_por_repeticion/gana",
+0
+],
+"RepGreedyEff": [
+"f4_robustez:resumen/100/k20_menos_caruana/mediana",
+3
+],
+"ImpEff": [
+"f4_robustez:resumen/100/k20_menos_caruana_mejorado/mediana",
+3
+],
+"ImpWins": [
+"f4_robustez:resumen/100/k20_menos_caruana_mejorado/gana",
+0
+],
+"ExN": [
+"f4_robustez:resumen/excluidos_como_derrota/parada_ideal/n",
+0
+],
+"ExMainP": [
+"f4_robustez:resumen/excluidos_como_derrota/parada_ideal/p",
+"sci"
+],
+"ExGreedyP": [
+"f4_robustez:resumen/excluidos_como_derrota/caruana_50/p",
+2
+],
+"SpA": [
+"f4_robustez:resumen/100/spearman_k/0",
+2
+],
+"SpB": [
+"f4_robustez:resumen/400/spearman_k/0",
+2
+],
+"SpC": [
+"f4_robustez:resumen/toda/spearman_k/0",
+2
+],
+"SlopeA": [
+"f4_extra:robustez/100/pendiente_no_positiva",
+0
+],
+"SlopeB": [
+"f4_extra:robustez/400/pendiente_no_positiva",
+0
+],
+"SlopeC": [
+"f4_extra:robustez/toda/pendiente_no_positiva",
+0
+],
+"OTallCross": [
+"f4_robustez:resumen/toda/ot_cruzado/prevalencia",
+0
+],
+"Ua": [
+"f4_extra:ejemplo_U/1",
+2
+],
+"Ub": [
+"f4_extra:ejemplo_U/3",
+2
+],
+"Uc": [
+"f4_extra:ejemplo_U/20",
+2
+],
+"KtB": [
+"f4_robustez:resumen/400/k_teoria_mediano",
+0
+],
+"KdB": [
+"f4_robustez:resumen/400/k_mejor_mediano",
+0
+],
+"KtC": [
+"f4_robustez:resumen/toda/k_teoria_mediano",
+1
+],
+"KdC": [
+"f4_robustez:resumen/toda/k_mejor_mediano",
+0
+],
+"RegB": [
+"f4_robustez:resumen/400/arrepentimiento_k_teoria",
+3
+]
+}

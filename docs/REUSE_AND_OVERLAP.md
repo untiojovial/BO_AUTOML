@@ -1,6 +1,6 @@
 # Qué viene de los repositorios previos y qué es propio (Fase 0)
 
-Los cinco repositorios que cita la especificación, clonados aparte y **solo leídos**. No se ha copiado código ni se ha modificado ninguno.
+Los cinco repositorios que cita la especificación, clonados aparte y **solo leídos**. No se ha copiado código (salvo el estilo de *JMLR*, §4) ni se ha modificado ninguno.
 
 ## 1. Versiones consultadas
 
@@ -50,6 +50,8 @@ El miembro derecho es, literalmente, el valor de una política de optimización 
 | `BO-ANTIPINSKER` | TabRepo: 241 conjuntos y 8 familias |
 
 El protocolo de la Fase 4 debe declarar estos solapamientos y separar los conjuntos de desarrollo de los confirmatorios. Las preguntas son otras, pero los conjuntos no son nuevos para el autor.
+
+**Añadido el 25-12-2026.** `paper/jmlr2e.sty`, el estilo público de *JMLR*, se copió del clon de `HETERO-BO`. Es de *JMLR*, no de ese repositorio, y es el único archivo copiado. Las conclusiones de la Fase 4 no usan ningún lema de los cinco repositorios.
 
 ## 5. Qué sería propio de este repositorio
 

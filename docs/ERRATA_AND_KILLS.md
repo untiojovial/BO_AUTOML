@@ -21,6 +21,10 @@ Notación: $n$ es el tamaño de validación, $L$ la pérdida poblacional, $\hat 
 | K11 | 4: detectar $T^*$ mirando solo los residuos | Imposible sin un supuesto sobre las familias `[CONJ]` |
 | K12 | *(No es de la especificación.)* R1, mi reformulación de 1B | **Ya publicada** |
 | K13 | *(No es de la especificación.)* Khalaf et al., NeurIPS 2025, teorema 1 | **Falso** tal como está enunciado |
+| K14 | E1: las familias explican dónde hay *overtuning* | **No se sostiene** |
+| K15 | 4: `GUARD-AUTOML` | **Pierde** frente a un $k$ fijo |
+| K16–K17 | Caruana protege; medir fuera de pliegue | Protege menos que la media simple; **exagera** |
+| K18–K20 | *(Revisión del manuscrito.)* Parada ideal, H3 y H5 | **Rebajadas** |
 
 ## K1. El espectro no decide si el sobreajuste satura
 
@@ -188,6 +192,20 @@ Con 100 filas de validación, 50 pasos de Caruana mejoran a la ganadora en −0,
 ## K17. Medir fuera de pliegue exagera lo que aporta promediar
 
 Mi primera medida usaba filas fuera de pliegue. Ahí cada fila la predice un solo modelo, mientras que en el test de TabRepo cada configuración ya es una bolsa. Con 100 filas de validación, la ventaja sobre la parada ideal baja de −0,31<!--@f1_test_exterior:resumen/100/fuera_de_pliegue/k20_menos_ideal/mediana--> a −0,11<!--@f1_test_exterior:resumen/100/test/k20_menos_ideal/mediana-->. Se detectó en el ensayo, antes de congelar el protocolo de la Fase 4.
+
+## K18. «Parada ideal» era solo la mejor parada fija
+
+El primer borrador decía que promediar gana «aunque se conociera el momento ideal de parar». Es cierto para el mejor $T$ fijo de cada conjunto y falso para el mejor $T$ de cada ejecución: ese oráculo gana a la media de 20 por 0,092<!--@f4_robustez:resumen/100/k20_menos_ideal_por_repeticion/mediana--> márgenes, y la media vence en 4<!--@f4_robustez:resumen/100/k20_menos_ideal_por_repeticion/gana--> de 44 conjuntos.
+
+## K19. El mínimo de medias ruidosas infla el *overtuning*
+
+$R(T_{\max})-\min_TR(T)$ no puede ser negativo. Con 40 repeticiones, la mediana salía 0,084<!--@f4_confirmacion:analisis/azar_100_test/ot_una/mediana-->; con el cálculo exacto sobre los sorteos y 400 particiones, 0,034<!--@f4_ot_exacto:resumen/100_test/directo/mediana-->. La prevalencia apenas cambia (16<!--@f4_confirmacion:analisis/azar_100_test/ot_una/prevalencia--> y 15<!--@f4_ot_exacto:resumen/100_test/directo/prevalencia--> conjuntos). E1 no está afectada: ya usaba el cálculo exacto.
+
+**Consecuencia: H3 no tiene apoyo.** La curva de la ganadora es más ruidosa que la de la media, así que se infla más. Al cruzar mitades, la media tiene menos *overtuning* en 21<!--@f4_robustez:resumen/100/ot_k20_menos_una_cruzado/gana--> de 44. Mi primera corrección, con pocas repeticiones, daba 10<!--@f4_robustez:resumen/100/ot_cruzado/prevalencia--> conjuntos en H1 y era a su vez demasiado ruidosa.
+
+## K20. La ventaja sobre Caruana depende de la versión
+
+H5 se confirmó frente a la versión básica. Frente a una con biblioteca recortada, inicio ordenado y bolsas hay empate: −0,008<!--@f4_robustez:resumen/100/k20_menos_caruana_mejorado/mediana--> márgenes, 23<!--@f4_robustez:resumen/100/k20_menos_caruana_mejorado/gana--> de 44. No son los pesos iguales lo que protege, sino no perseguir el ruido.
 
 ## Referencias mal citadas en la especificación
 
