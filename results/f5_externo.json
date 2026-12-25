@@ -1,0 +1,594 @@
+{
+ "resumen": {
+  "binario": {
+   "pares": 205,
+   "coinciden": 205,
+   "error_relativo_mediano": 2.0218359342164737e-08,
+   "peor": 4.012273780806131e-08
+  },
+  "multiclase": {
+   "pares": 56,
+   "coinciden": 55,
+   "error_relativo_mediano": 4.746248311504637e-08,
+   "peor": 0.0017121591642991368
+  },
+  "regresion": {
+   "pares": 87,
+   "coinciden": 87,
+   "error_relativo_mediano": 2.109635953891236e-08,
+   "peor": 2.1270586322685774e-06
+  },
+  "pares": 348,
+  "coinciden": 347
+ },
+ "conjuntos": {
+  "house_16H": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 1.8151239284393742e-08,
+    "ExtraTrees": 2.1211968570753608e-08,
+    "KNeighbors": 1.6755245234831092e-08,
+    "LightGBM": 1.8771134551796728e-08,
+    "LinearModel": 2.1270586322685774e-06,
+    "NeuralNetTorch": 1.8799502977945433e-08,
+    "RandomForest": 1.7303494958663725e-08,
+    "XGBoost": 1.8116508497941518e-08
+   }
+  },
+  "Mercedes_Benz_Greener_Manufacturing": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 3.023929651680299e-08,
+    "ExtraTrees": 2.482930698615524e-08,
+    "LightGBM": 3.095141239207596e-08,
+    "LinearModel": 2.6403890142745186e-08,
+    "NeuralNetTorch": 2.8273444830522605e-08,
+    "RandomForest": 2.8729141329174348e-08,
+    "XGBoost": 2.8059895302782962e-08
+   }
+  },
+  "wind": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.7405394088055708e-08,
+    "ExtraTrees": 1.656690520954822e-08,
+    "KNeighbors": 2.4882534352050496e-08,
+    "LightGBM": 1.745090989237051e-08,
+    "LinearModel": 6.406783009945295e-09,
+    "NeuralNetTorch": 1.865738533926568e-08,
+    "RandomForest": 2.067355291132266e-08,
+    "XGBoost": 1.8088291771836396e-08
+   }
+  },
+  "Moneyball": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.3370921749850812e-08,
+    "ExtraTrees": 2.5935838607532336e-08,
+    "KNeighbors": 1.7146444591319808e-08,
+    "LightGBM": 2.256285125750512e-08,
+    "LinearModel": 2.5184238578529332e-08,
+    "NeuralNetTorch": 2.0924193164794417e-08,
+    "RandomForest": 1.6937721111798595e-08,
+    "XGBoost": 2.208162097565207e-08
+   }
+  },
+  "yprop_4_1": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 1.7855359095974493e-08,
+    "ExtraTrees": 2.2464825052115062e-08,
+    "KNeighbors": 1.624483225393616e-08,
+    "LightGBM": 1.626071190246332e-08,
+    "LinearModel": 2.8877229171839408e-08,
+    "NeuralNetTorch": 1.578115018435805e-08,
+    "RandomForest": 2.080304263611308e-08,
+    "XGBoost": 1.907876312722545e-08
+   }
+  },
+  "fried": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.8507259429082077e-08,
+    "ExtraTrees": 1.9611452171141228e-08,
+    "KNeighbors": 1.8304600123829896e-08,
+    "LightGBM": 1.7310600134784766e-08,
+    "LinearModel": 3.4095712107184916e-08,
+    "NeuralNetTorch": 1.9761634190847122e-08,
+    "RandomForest": 1.7112429832264348e-08,
+    "XGBoost": 1.8618363150291473e-08
+   }
+  },
+  "us_crime": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.7078729990568907e-08,
+    "ExtraTrees": 1.981962630087435e-08,
+    "KNeighbors": 2.0214609982816243e-08,
+    "LightGBM": 2.881561400898379e-08,
+    "LinearModel": 2.9021681932784876e-08,
+    "NeuralNetTorch": 2.3190676631704157e-08,
+    "RandomForest": 2.0723276876843426e-08,
+    "XGBoost": 2.964763979094753e-08
+   }
+  },
+  "houses": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.3966475115845434e-08,
+    "ExtraTrees": 2.3909961112886474e-08,
+    "KNeighbors": 2.1087029015303955e-08,
+    "LightGBM": 2.0965238062704948e-08,
+    "LinearModel": 1.8660038892148366e-08,
+    "NeuralNetTorch": 1.8562682743547885e-08,
+    "RandomForest": 2.198431439599282e-08,
+    "XGBoost": 2.2850799330603444e-08
+   }
+  },
+  "cardiotocography": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 9.907409534140327e-06,
+    "ExtraTrees": 2.6050622432346245e-06,
+    "KNeighbors": 2.2151808364479174e-08,
+    "LightGBM": 0.0017121591642991368,
+    "LinearModel": 0.000966160118899998,
+    "NeuralNetTorch": 0.00015315086970127108,
+    "RandomForest": 2.5089558175693304e-06,
+    "XGBoost": 1.6030220765488053e-06
+   }
+  },
+  "baseball": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 3.9723954585942106e-08,
+    "ExtraTrees": 8.244658674864634e-08,
+    "KNeighbors": 1.9772300246321054e-07,
+    "LightGBM": 3.9417362313843334e-08,
+    "LinearModel": 4.2063885057406445e-08,
+    "NeuralNetTorch": 4.03026328203526e-08,
+    "RandomForest": 1.8233763136134144e-07,
+    "XGBoost": 4.135450467352053e-08
+   }
+  },
+  "space_ga": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.1021520945182424e-08,
+    "ExtraTrees": 1.5824033158387634e-08,
+    "KNeighbors": 1.7399287905482163e-08,
+    "LightGBM": 1.8617589722990067e-08,
+    "LinearModel": 1.867664833697387e-08,
+    "NeuralNetTorch": 1.923880902500862e-08,
+    "RandomForest": 1.716675219797826e-08,
+    "XGBoost": 1.825639590035458e-08
+   }
+  },
+  "pbcseq": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.503430711917743e-08,
+    "ExtraTrees": 1.7400780358262356e-08,
+    "KNeighbors": 1.722607556188578e-08,
+    "LightGBM": 2.221722428044604e-08,
+    "LinearModel": 4.012273780806131e-08,
+    "NeuralNetTorch": 2.029988950578589e-08,
+    "RandomForest": 1.625341283224009e-08,
+    "XGBoost": 2.4341165161822874e-08
+   }
+  },
+  "2dplanes": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.5628787821472254e-08,
+    "ExtraTrees": 1.687350172683563e-08,
+    "KNeighbors": 3.08170044697581e-08,
+    "LightGBM": 1.780537914237872e-08,
+    "LinearModel": 1.2030381738980752e-08,
+    "NeuralNetTorch": 1.4259569245722867e-08,
+    "RandomForest": 2.3553885572556222e-08,
+    "XGBoost": 1.674672351045498e-08
+   }
+  },
+  "eeg-eye-state": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.1726020683894877e-08,
+    "ExtraTrees": 2.2697006687350756e-08,
+    "KNeighbors": 2.0136307086798524e-08,
+    "LightGBM": 2.340848548572195e-08,
+    "LinearModel": 1.667268234596786e-08,
+    "NeuralNetTorch": 1.9019490457533575e-08,
+    "RandomForest": 2.3837261157435345e-08,
+    "XGBoost": 2.5152455698686805e-08
+   }
+  },
+  "cmc": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 1.664921331206451e-08,
+    "ExtraTrees": 1.6876125308555827e-08,
+    "KNeighbors": 2.6766629203045585e-08,
+    "LightGBM": 1.8261156470496664e-08,
+    "LinearModel": 1.8751953597650817e-08,
+    "NeuralNetTorch": 1.7331370997757947e-08,
+    "RandomForest": 2.4959566433765692e-08,
+    "XGBoost": 1.7461017668820817e-08
+   }
+  },
+  "parity5_plus_5": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 0.0,
+    "ExtraTrees": 1.8647263515194095e-08,
+    "LightGBM": 1.1001075293225533e-08,
+    "LinearModel": 9.536743222217691e-09,
+    "NeuralNetTorch": 3.422354872867373e-09,
+    "RandomForest": 1.9432234895741633e-08,
+    "XGBoost": 5.192689685377362e-09
+   }
+  },
+  "SAT11-HAND-runtime-regression": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.3494777922135495e-08,
+    "ExtraTrees": 2.542313044515762e-08,
+    "KNeighbors": 2.184681758080856e-08,
+    "LightGBM": 1.8262162464142556e-08,
+    "LinearModel": 1.5294464190801348e-08,
+    "NeuralNetTorch": 2.4623031243974402e-08,
+    "RandomForest": 1.827462497563018e-08,
+    "XGBoost": 1.7078918291511147e-08
+   }
+  },
+  "electricity": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.803565768937631e-08,
+    "ExtraTrees": 2.291792050642558e-08,
+    "KNeighbors": 2.560169202416865e-08,
+    "LightGBM": 1.8259424421894708e-08,
+    "LinearModel": 2.099003642484982e-08,
+    "NeuralNetTorch": 2.2756170997076777e-08,
+    "RandomForest": 1.947114242123384e-08,
+    "XGBoost": 1.7505165119985244e-08
+   }
+  },
+  "hiva_agnostic": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.8358474795673985e-08,
+    "ExtraTrees": 2.0531652230650145e-08,
+    "LightGBM": 2.6482753313374454e-08,
+    "LinearModel": 2.6264977079116566e-08,
+    "NeuralNetTorch": 2.3552109498768637e-08,
+    "RandomForest": 3.038206790274465e-08,
+    "XGBoost": 2.9273213018605177e-08
+   }
+  },
+  "puma32H": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.018236578044402e-08,
+    "ExtraTrees": 2.0034814166391133e-08,
+    "KNeighbors": 1.8890163185988538e-08,
+    "LightGBM": 2.7851787848617566e-08,
+    "LinearModel": 3.887515761104505e-08,
+    "NeuralNetTorch": 1.9176892716480354e-08,
+    "RandomForest": 2.4827753646816146e-08,
+    "XGBoost": 2.828370666545154e-08
+   }
+  },
+  "visualizing_soil": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 0.0,
+    "ExtraTrees": 0.0,
+    "KNeighbors": 1.707415543525086e-08,
+    "LightGBM": 0.0,
+    "LinearModel": 0.0,
+    "NeuralNetTorch": 0.0,
+    "RandomForest": 0.0,
+    "XGBoost": 0.0
+   }
+  },
+  "segment": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 7.631618517105113e-08,
+    "ExtraTrees": 1.0999939583390916e-07,
+    "KNeighbors": 2.4602461158319595e-08,
+    "LightGBM": 8.056454280452988e-08,
+    "LinearModel": 2.2767136422807262e-07,
+    "NeuralNetTorch": 3.1576009111790876e-07,
+    "RandomForest": 4.1707948866681644e-07,
+    "XGBoost": 5.481832241835463e-08
+   }
+  },
+  "pollen": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.9415536273354808e-08,
+    "ExtraTrees": 2.3244956329639137e-08,
+    "KNeighbors": 2.4617533541384926e-08,
+    "LightGBM": 1.9739387699612504e-08,
+    "LinearModel": 3.697961472644347e-08,
+    "NeuralNetTorch": 1.9548361175414128e-08,
+    "RandomForest": 1.724992334251195e-08,
+    "XGBoost": 1.8109472571834846e-08
+   }
+  },
+  "Click_prediction_small": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.1605529961621868e-08,
+    "ExtraTrees": 2.6709519737754055e-08,
+    "KNeighbors": 1.7290789003790454e-08,
+    "LightGBM": 2.817184847166167e-08,
+    "LinearModel": 1.7930846932925437e-08,
+    "NeuralNetTorch": 2.0338708843895495e-08,
+    "RandomForest": 2.4399321318030232e-08,
+    "XGBoost": 2.311755940485402e-08
+   }
+  },
+  "elevators": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 1.7364100989972822e-08,
+    "ExtraTrees": 1.837871714446751e-08,
+    "KNeighbors": 2.3628784001523773e-08,
+    "LightGBM": 2.729763281149476e-08,
+    "LinearModel": 3.74949705719216e-08,
+    "NeuralNetTorch": 2.0077004990531416e-08,
+    "RandomForest": 1.4886593246135395e-08,
+    "XGBoost": 2.296184416367313e-08
+   }
+  },
+  "pc3": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.0044040434235265e-08,
+    "ExtraTrees": 2.2215934682801118e-08,
+    "KNeighbors": 1.6797434715429925e-08,
+    "LightGBM": 1.8709978359416074e-08,
+    "LinearModel": 2.3928871459669273e-08,
+    "NeuralNetTorch": 1.8053968067081036e-08,
+    "RandomForest": 2.470361269473599e-08,
+    "XGBoost": 1.9978552141322768e-08
+   }
+  },
+  "house_prices_nominal": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.439747882962816e-08,
+    "ExtraTrees": 2.100502306731995e-08,
+    "KNeighbors": 2.109635953891236e-08,
+    "LightGBM": 2.202378029825909e-08,
+    "LinearModel": 2.4167847380465272e-08,
+    "NeuralNetTorch": 2.2492591904692955e-08,
+    "RandomForest": 1.9711078213055556e-08,
+    "XGBoost": 2.4887534628144967e-08
+   }
+  },
+  "hill-valley": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 1.9839932764432242e-08,
+    "ExtraTrees": 2.082112735673719e-08,
+    "KNeighbors": 1.9267374875809217e-08,
+    "LightGBM": 2.5537907977066186e-08,
+    "LinearModel": 2.321731912850716e-08,
+    "NeuralNetTorch": 1.667754542577086e-08,
+    "RandomForest": 2.371124244795909e-08,
+    "XGBoost": 2.0287123404709504e-08
+   }
+  },
+  "house_sales": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.059342769497545e-08,
+    "ExtraTrees": 2.0476697065443315e-08,
+    "KNeighbors": 1.4826876650068182e-08,
+    "LightGBM": 2.0237401879577187e-08,
+    "LinearModel": 2.6658022174473593e-08,
+    "NeuralNetTorch": 2.0952620018629127e-08,
+    "RandomForest": 1.7032599348522836e-08,
+    "XGBoost": 2.0875827539557002e-08
+   }
+  },
+  "Titanic": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 3.665927395333555e-08,
+    "ExtraTrees": 3.665927395333555e-08,
+    "KNeighbors": 2.6085313236025495e-08,
+    "LightGBM": 1.0341046586178048e-08,
+    "LinearModel": 9.241858583259324e-09,
+    "NeuralNetTorch": 9.19300451836734e-09,
+    "RandomForest": 3.665927395333555e-08,
+    "XGBoost": 3.665927395333555e-08
+   }
+  },
+  "churn": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.082886910895027e-08,
+    "ExtraTrees": 2.236116958866437e-08,
+    "KNeighbors": 2.552716170124803e-08,
+    "LightGBM": 1.6715307836465903e-08,
+    "LinearModel": 2.3115590059114967e-08,
+    "NeuralNetTorch": 1.6702437196508404e-08,
+    "RandomForest": 2.2679239305729618e-08,
+    "XGBoost": 1.930615966379668e-08
+   }
+  },
+  "first-order-theorem-proving": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 2.9652727463727014e-08,
+    "ExtraTrees": 3.4361452593884284e-08,
+    "KNeighbors": 1.9718826220248912e-08,
+    "LightGBM": 2.8103144235937202e-08,
+    "LinearModel": 1.657693188401637e-08,
+    "NeuralNetTorch": 2.2249305583521385e-08,
+    "RandomForest": 3.045624676006596e-08,
+    "XGBoost": 2.6471716184345768e-08
+   }
+  },
+  "ailerons": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.599646252262756e-08,
+    "ExtraTrees": 1.5246144170879622e-08,
+    "KNeighbors": 1.829411281526558e-08,
+    "LightGBM": 2.1602556265444656e-08,
+    "LinearModel": 2.0140922637539607e-08,
+    "NeuralNetTorch": 1.9339851320688674e-08,
+    "RandomForest": 1.788435065291949e-08,
+    "XGBoost": 2.0694490936106224e-08
+   }
+  },
+  "wall-robot-navigation": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 6.218714340298393e-07,
+    "ExtraTrees": 3.588329713921932e-08,
+    "KNeighbors": 1.1815247436650278e-07,
+    "LightGBM": 1.946694883638381e-07,
+    "LinearModel": 2.9098329141911343e-08,
+    "NeuralNetTorch": 5.197744848041758e-08,
+    "RandomForest": 4.821359049041004e-07,
+    "XGBoost": 4.969164450991536e-07
+   }
+  },
+  "twonorm": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 3.176581321194495e-08,
+    "ExtraTrees": 1.958282938885787e-08,
+    "KNeighbors": 1.8801197288078934e-08,
+    "LightGBM": 2.7747499248709672e-08,
+    "LinearModel": 4.709323935872372e-09,
+    "NeuralNetTorch": 2.5907694156696775e-08,
+    "RandomForest": 1.5952467209248263e-08,
+    "XGBoost": 2.3394655006930322e-08
+   }
+  },
+  "Bioresponse": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.0490044057385848e-08,
+    "ExtraTrees": 2.3403745631442912e-08,
+    "KNeighbors": 1.7696240081593022e-08,
+    "LightGBM": 2.219890848408378e-08,
+    "LinearModel": 1.4345146441890607e-08,
+    "NeuralNetTorch": 2.5252115562530654e-08,
+    "RandomForest": 2.20057291649886e-08,
+    "XGBoost": 1.818970141707433e-08
+   }
+  },
+  "kdd_internet_usage": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.0427689833288904e-08,
+    "ExtraTrees": 2.2659126290214808e-08,
+    "LightGBM": 1.8501075670834817e-08,
+    "LinearModel": 3.21902394180287e-08,
+    "NeuralNetTorch": 1.7882012500262918e-08,
+    "RandomForest": 1.9636247652697173e-08,
+    "XGBoost": 1.9055878244415353e-08
+   }
+  },
+  "abalone": {
+   "tipo": "regresion",
+   "familias": {
+    "CatBoost": 2.4749235892793053e-08,
+    "ExtraTrees": 2.4196979929335375e-08,
+    "KNeighbors": 3.317169115795606e-08,
+    "LightGBM": 2.895943137618544e-08,
+    "LinearModel": 2.830582655333252e-08,
+    "NeuralNetTorch": 2.6463923727318224e-08,
+    "RandomForest": 2.8518337654267276e-08,
+    "XGBoost": 2.844689463951236e-08
+   }
+  },
+  "ada": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.413521124054286e-08,
+    "ExtraTrees": 2.404081706525328e-08,
+    "KNeighbors": 1.9661487365715395e-08,
+    "LightGBM": 2.6142387017569645e-08,
+    "LinearModel": 1.6758569427018643e-08,
+    "NeuralNetTorch": 2.2584270388070083e-08,
+    "RandomForest": 2.6276517838045186e-08,
+    "XGBoost": 2.626935203692088e-08
+   }
+  },
+  "spambase": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.0218359342164737e-08,
+    "ExtraTrees": 1.9303775234054043e-08,
+    "KNeighbors": 1.9618079319688054e-08,
+    "LightGBM": 1.75296806190897e-08,
+    "LinearModel": 4.232363896515244e-09,
+    "NeuralNetTorch": 2.2469381543667442e-08,
+    "RandomForest": 1.8459646686617243e-08,
+    "XGBoost": 1.6158757603539812e-08
+   }
+  },
+  "mc1": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.193781619344126e-08,
+    "ExtraTrees": 2.0335702780021546e-08,
+    "KNeighbors": 2.2608659057991705e-08,
+    "LightGBM": 2.166500659685375e-08,
+    "LinearModel": 1.8832738448969367e-08,
+    "NeuralNetTorch": 1.8616356018282012e-08,
+    "RandomForest": 1.923289451059101e-08,
+    "XGBoost": 2.1392191465972794e-08
+   }
+  },
+  "puma8NH": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.143943058249374e-08,
+    "ExtraTrees": 1.149498295179707e-08,
+    "KNeighbors": 2.118141856774785e-08,
+    "LightGBM": 2.0570974714180658e-08,
+    "LinearModel": 3.495023103881926e-08,
+    "NeuralNetTorch": 2.1211189494646454e-08,
+    "RandomForest": 2.3592710100175214e-08,
+    "XGBoost": 2.0166764116626827e-08
+   }
+  },
+  "mfeat-factors": {
+   "tipo": "multiclase",
+   "familias": {
+    "CatBoost": 4.245290923814808e-08,
+    "ExtraTrees": 4.9871844770439035e-08,
+    "KNeighbors": 1.6327794547693614e-07,
+    "LightGBM": 4.50531214596537e-08,
+    "LinearModel": 3.9249677078966953e-07,
+    "NeuralNetTorch": 2.4977133681611065e-07,
+    "RandomForest": 8.697479820105589e-08,
+    "XGBoost": 4.368104763875929e-08
+   }
+  },
+  "jm1": {
+   "tipo": "binario",
+   "familias": {
+    "CatBoost": 2.0285762516055545e-08,
+    "ExtraTrees": 2.0324195546899442e-08,
+    "KNeighbors": 2.6319441499285103e-08,
+    "LightGBM": 1.985294137629298e-08,
+    "LinearModel": 2.5572558796224342e-08,
+    "NeuralNetTorch": 2.6588263286160103e-08,
+    "RandomForest": 2.0569996556827274e-08,
+    "XGBoost": 1.4851601096468048e-08
+   }
+  }
+ }
+}
