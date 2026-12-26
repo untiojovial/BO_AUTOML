@@ -1,32 +1,29 @@
-\documentclass[twoside,11pt]{article}
-\usepackage[preprint]{jmlr2e}
+% Machine Learning (Springer). Plantilla sn-jnl con referencias APA. Compila con: latexmk -pdf main.tex
+\documentclass[pdflatex,sn-apa]{sn-jnl}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath,booktabs,longtable,enumitem,lastpage}
-\newenvironment{prf}[1]{\par\noindent\textbf{Proof of #1.}\ }{\hfill\BlackBox\\[2mm]}
+\usepackage{graphicx,amsmath,amssymb,amsfonts,amsthm,booktabs,longtable,enumitem}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newenvironment{prf}[1]{\par\medskip\noindent\textbf{Proof of #1.}\ }{\hfill$\square$\par\medskip}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\lean}[1]{\textsf{[Lean: \texttt{\detokenize{#1}}]}}
+\newcommand{\pendiente}[1]{\textbf{[To be completed by the author: #1]}}
 \input{numbers}
-\ShortHeadings{Average, Don't Stop?}{[Authors]}
-\firstpageno{1}
-\setlength{\belowcaptionskip}{5pt}
+\raggedbottom
 \emergencystretch=3em
 \begin{document}
-\title{Average, Don't Stop? A Preregistered Study of Selection Overfitting in AutoML with Small Validation Sets}
-\author{\name [Author name to be completed] \email [e-mail to be completed]\\
-\addr [Affiliation and ORCID to be completed]}
-\editor{---}
+\title[Average, Don't Stop?]{Average, Don't Stop? Preregistered Studies of Selection Overfitting in AutoML with Small Validation Sets}
+\author*[1]{\fnm{[Given name]} \sur{[Surname]}}\email{[e-mail]}
+\affil[1]{\orgname{[Affiliation]}, \orgaddress{\city{[City]}, \country{[Country]}}. ORCID: [to be completed]}
+\abstract{\unboldmath When many configurations are compared on a small validation set, the winner is partly a lucky one, and searching longer can make the final model worse. The usual remedies are to stop earlier or to correct the winner's score. We ask whether it is better to keep searching and average the best configurations. In two studies with protocols published in advance, we compare the plain average of the 20 best configurations with a single configuration whose search stops at the best fixed length for each dataset, which nobody knows in practice. In Study~1, with published predictions and 100 validation rows, the average has lower test risk in \MainWins{} of \NConf{} datasets (median loss reduction \PctIdeal\%). In Study~2, with models trained on only 400 rows, it does so in \StwoWins{} of \StwoN{} (\StwoPct\%). The advantage has clear limits. It nearly vanishes when all validation rows or cross-validation are used, where greedy ensembles do at least as well; an improved greedy ensemble already ties with 100 rows; and an oracle that picks the best moment of each run on test data beats the average. Five of our nine hypotheses missed the preset effect size, and an earlier one, that noise differences between model families explain the problem, was not supported. An exact rule for how many candidates to average and a lower bound on the gain under log loss help to interpret the results.}
+\keywords{automated machine learning, model selection, validation overfitting, ensembles, preregistration}
 \maketitle
 
-\begin{abstract}%
-When many configurations are compared on a small validation set, the winner is partly a lucky one, and searching longer can make the final model worse. The usual remedies are to stop earlier or to correct the winner's score. We ask whether it is better to keep searching and average the best configurations. In two studies with protocols published in advance, we compare the plain average of the 20 best configurations with a single configuration whose search stops at the best fixed length for each dataset, which nobody knows in practice. In Study~1, with published predictions and 100 validation rows, the average has lower test risk in \MainWins{} of \NConf{} datasets (median loss reduction \PctIdeal\%). In Study~2, with models trained on only 400 rows, it does so in \StwoWins{} of \StwoN{} (\StwoPct\%). The advantage has clear limits. It nearly vanishes when all validation rows or cross-validation are used, where greedy ensembles do at least as well; an improved greedy ensemble already ties with 100 rows; and an oracle that picks the best moment of each run on test data beats the average. Five of our nine hypotheses missed the preset effect size, and an earlier one, that noise differences between model families explain the problem, was not supported. An exact rule for how many candidates to average and a lower bound on the gain under log loss help to interpret the results.
-\end{abstract}
-
-\begin{keywords}
-automated machine learning, model selection, validation overfitting, ensembles, preregistration
-\end{keywords}
 
 \section{Introduction}
 
@@ -34,7 +31,7 @@ Automated machine learning tries many configurations and keeps the one with the 
 
 The natural reaction is to distrust the winner: stop the search earlier \citep{makarova2022}, or pick a configuration that is not the top-scoring one \citep{ng1997}. A second reaction is to keep the search and stop relying on one winner. Ensembles of configurations are standard in AutoML systems \citep{feurer2015,erickson2020}, and it has long been known that they tend to beat the single best configuration \citep{caruana2004,lacoste2014,levesque2016}. What we have not found, in a search that was not systematic, is a direct comparison between the two reactions when the validation set is small, with stopping given a strong advantage: the best fixed search length for each dataset, chosen in hindsight.
 
-This paper makes that comparison. Its main question, which we test in two studies, is:
+This matters in practice. Small tabular problems are common, the extra search is cheap, and AutoML users must decide what to deploy: the winner, an earlier winner or a combination. This paper makes the comparison in two studies. The main question is:
 
 \begin{quote}
 \emph{After a long search on a small validation set, is the plain average of the best few configurations better than a single configuration, even if the search had been stopped at the best length for that dataset?}
@@ -184,13 +181,19 @@ The value $k=20$ was chosen on development data. Results are averages over 40 ra
 
 \paragraph{Timeline.} The protocols of the family test and of this study were pushed to a public repository, with hashes of the text, the code and the dataset list, before the corresponding predictions were downloaded. This is weaker than a third-party registry, since the timestamps come from our own commits. The author had used aggregated TabRepo error tables in earlier work, so the datasets themselves were not new to them; row-level predictions were.
 
+\subsection{Use of AI tools and safeguards}\label{sec:ai}
+
+This research was carried out with an AI assistant, Claude Code (Anthropic), in December 2026. \pendiente{model version} The author wrote the initial specification, with the original hypotheses and the working rules, and decided to continue with an empirical study when the first phase showed that the original thesis was false. The assistant searched the literature, proposed the question studied here, designed the protocols, wrote and ran the code, derived the proofs and drafted the text.
+
+Because fluent text can hide errors, we set several safeguards. Protocols and code were hashed and published before the data were downloaded. Every number in the text and tables is generated from the result files, and a script checks that they agree. The core of the theory is checked by Lean. The main result was recomputed with independent code, and the losses were compared with tables published by others (Section~\ref{sec:robust}). Most of these safeguards were also run by the assistant, so they do not replace verification by people. \pendiente{which parts you have verified yourself}
+
 \section{Study 1: Results}\label{sec:results}
 
 \subsection{Preregistered test of the family explanation}\label{sec:e1}
 
 Our first hypothesis was that overtuning appears where some families are noisier or less correlated than others. For each development dataset we split the validation rows into two halves. One half fed a Gaussian model in which noise depends only on the family; the other gave the observed overtuning at 100 validation rows. The hypothesis needed three criteria. Appendix~\ref{app:family} gives the details.
 
-\begin{table}[t]\centering\caption{Preregistered test of the family explanation and its replication. Spearman correlations across datasets with 95\% bootstrap intervals. The third row was the deciding criterion: its interval had to exclude zero.}\label{tab:e1}\small\setlength{\tabcolsep}{5pt}\input{tables/e1}\end{table}
+\begin{table}[t]\centering\caption{Preregistered test of the family explanation and its replication. Spearman correlations across datasets with 95\% bootstrap intervals. The third row was the deciding criterion: its interval had to exclude zero.}\label{tab:e1}\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/e1}\end{table}
 
 The first two criteria were met and the third was not (Table~\ref{tab:e1}). The family model predicts overtuning, but once a simple noise-to-signal ratio that ignores families is accounted for, nothing is left: the partial correlation is \PartialDev{} $[\PartialDevLo,\PartialDevHi]$. \textbf{The hypothesis was not supported.} In the reserved datasets the same analysis gives \PartialRep{} $[\PartialRepLo,\PartialRepHi]$. This again fails the criterion, although narrowly and with a larger estimate. The two intervals overlap widely. The fair reading is that these samples do not settle the matter, not that families are irrelevant.
 
@@ -224,9 +227,9 @@ Six of the 50 reserved datasets were removed by the preset rule for files that a
 
 \subsection{Robustness checks}\label{sec:robust}
 
-After the confirmatory run we reviewed our own manuscript as a hostile referee would (the report is in the repository). The checks below answer the main objections. They were designed after seeing the results and are exploratory.
+The checks in this section answer objections that we raised against our own first draft. They were designed after seeing the results and are exploratory.
 
-\begin{table}[t]\centering\caption{Exploratory checks on the reserved datasets with new random validation samples. Median difference between the top-20 average and each rival, in margins, and datasets where the average wins. ``Per-run oracle'' picks the best moment of each run by looking at test risk. ``Improved greedy'' prunes the library to the 100 best, starts from the best few and averages ten bags.}\label{tab:robust}\small\input{tables/robust}\end{table}
+\begin{table}[t]\centering\caption{Exploratory checks on the reserved datasets with new random validation samples. Median difference between the top-20 average and each rival, in margins, and datasets where the average wins. ``Per-run oracle'' picks the best moment of each run by looking at test risk. ``Improved greedy'' prunes the library to the 100 best, starts from the best few and averages ten bags.}\label{tab:robust}\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/robust}\end{table}
 
 \paragraph{Simulation noise inflates overtuning.} $R(T_{\max})-\min_T R(T)$ is never negative, so noise in $R$ pushes it up. We recomputed the curve of the single best averaging exactly over search orders and over 400 validation samples. With 100 rows, \OTexact{} of \NConf{} datasets show overtuning of at least a tenth of a margin, against \OTcount{} in the confirmatory run, and choosing the stopping point on one half of the samples and measuring on the other gives the same count. H1 therefore stands, but the median overtuning is \OTexactMed, not \OTmed. With 400 rows the count is \OTexactFour, no longer clearly above 10\%. The best fixed length varies widely: its quartiles across datasets are about \TqLo, \TqMed{} and \TqHi{} trials, so for at least a quarter of the datasets the search should not be stopped at all.
 
@@ -313,20 +316,33 @@ We list the ideas that failed because they shaped the final question.
 \item \textbf{The bar.} The minimum effect of 0.05 margins was our judgment. Another value would change the verdicts on H4 and H6, whose effects are \HfourEff{} and \HsixEff. % fijo
 \item \textbf{Theory.} Assumptions (A1) and (A2) are strong, and the data contradict normal noise. The rule for $k^*$ explains the trade-off; it is not a recipe.
 \item \textbf{Rivals.} The confirmatory rival was basic greedy selection. The improved version was added afterwards, with settings we chose once and did not tune, and it closes the gap with 100 rows. The Thresholdout, Makarova et al.\ and GUARD rules are our own implementations.
-\item \textbf{Self-review.} The adversarial review was carried out by the same system that wrote the paper. It found real errors, but it does not replace independent referees.
 \end{itemize}
 
 \section{Conclusion}
 
 With a very small validation set, continuing the search and averaging the best 20 configurations beat a single configuration even when the search was stopped at the best fixed length for each dataset. This held in two studies, one with published predictions and one with models trained on 400 rows. The advantage shrinks as validation data grow or when cross-validation is used, and with all rows available a greedy weighted ensemble is preferable. An improved greedy method does as well as the plain average with 100 rows, so what matters is not depending on one winner, rather than the exact weights. For practice this suggests spending less effort on deciding when to stop. Our attempts to explain where overtuning appears, and to detect it from validation data alone, did not succeed, and both questions remain open.
 
-\section*{Reproducibility and use of AI tools}
+\backmatter
 
-Code, protocols, hashes, results and formal proofs are in the project repository. Every number in the text is a macro generated from the result files, and a script checks that text, tables and results agree. The research was carried out with an AI assistant that wrote the code, the proofs and the draft. \textbf{The proofs and the text have not yet been checked by a human reader}, apart from what Lean verifies.
+\section*{Statements and Declarations}
+
+\paragraph{Funding.} \pendiente{funding sources, or a statement that there were none}
+
+\paragraph{Competing interests.} \pendiente{financial and non-financial interests, or a statement that there are none}
+
+\paragraph{Ethics approval, consent to participate and consent for publication.} Not applicable. The study uses only public tabular datasets and published model predictions.
+
+\paragraph{Data availability.} The predictions of Study~1 are part of TabRepo \citep{salinas2023} and the datasets of Study~2 belong to the benchmark of \citet{grinsztajn2022}. Both are public. The protocols fix the exact revisions. All result files behind the numbers in this paper are in the project repository.
+
+\paragraph{Code availability.} Code, protocols, hashes, result files and formal proofs are at \url{https://github.com/untiojovial/BO_AUTOML}. \pendiente{DOI of an archived version}
+
+\paragraph{Author contributions.} \pendiente{contributions; the use of AI is described separately}
+
+\paragraph{AI use declaration.} Generative AI was used throughout this research, as described in Section~\ref{sec:ai}. \pendiente{before submission, read and check the proofs, the analyses and the text, and state here that you have done so and take full responsibility for the content}
 
 \bibliography{references}
 
-\appendix
+\begin{appendices}
 
 \section{Proofs}\label{app:proofs}
 
@@ -427,7 +443,7 @@ This appendix describes the preregistered test of Section~\ref{sec:e1}. The rows
 \paragraph{Decision.} Three criteria were required at $m=100$: overtuning in at least 10\% of datasets (C1); rank correlation between predicted and observed overtuning of at least 0.4, with an interval excluding zero (C2); and an interval excluding zero for the same correlation after partialling out the noise-to-signal ratio (C3). % fijo
 Table~\ref{tab:family} shows that C3 also fails in every secondary setting.
 
-\begin{table}[!htbp]\centering\caption{The preregistered test in its primary and secondary settings, development data. The zero-one loss applies to classification only.}\label{tab:family}\small\input{tables/family}\end{table}
+\begin{table}[!htbp]\centering\caption{The preregistered test in its primary and secondary settings, development data. The zero-one loss applies to classification only.}\label{tab:family}\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/family}\end{table}
 
 \section{Excluded Datasets}\label{app:excluded}
 
@@ -461,6 +477,7 @@ These pilots used development data or simulations and fixed the direction of the
 
 \section{Results by Dataset}
 
-{\scriptsize\setlength{\tabcolsep}{4pt}\input{tables/datasets}}
+{\fontsize{6.5}{8}\selectfont\setlength{\tabcolsep}{2.2pt}\input{tables/datasets}}
 
+\end{appendices}
 \end{document}

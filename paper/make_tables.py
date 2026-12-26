@@ -125,7 +125,7 @@ def conjuntos():
         a = "azar_100_test"
         i = min(r[a]["una"])
         t = "azar_toda_test"
-        n = d if len(d) < 32 else d[:29] + "..."
+        n = d if len(d) < 27 else d[:24] + "..."
         f.append([esc(n), {"binario": "bin", "multiclase": "multi", "regresion": "reg"}[r["tipo"]], str(r["filas"]), str(r["filas_test"]), num(g(a, "una"), 4), num(i, 4), num(g(a, "k20"), 4), num(g(a, "caruana_50"), 4),
                   num((g(a, "k20") - i) / m, 2), num((g(t, "k20") - g(t, "una")) / m, 2)])
     cab = ["Dataset", "Task", "Val.", "Test", "Single", "Fixed", "Top-20", "Greedy", r"$\Delta_{100}$", r"$\Delta_{\mathrm{all}}$"]

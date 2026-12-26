@@ -1,0 +1,30 @@
+% Carta al editor. Compila con: latexmk -pdf cover_letter.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.6cm]{geometry}
+\input{numbers}
+\setlength{\parindent}{0pt}\setlength{\parskip}{8pt}
+\newcommand{\pendiente}[1]{\textbf{[#1]}}
+\begin{document}
+\pendiente{Date}
+
+To the Editors of \emph{Machine Learning}
+
+Dear Editors,
+
+Please consider the manuscript ``Average, Don't Stop? Preregistered Studies of Selection Overfitting in AutoML with Small Validation Sets'' as a regular paper.
+
+It asks what to do after a long hyperparameter search on a small validation set: stop at the right time or average the best configurations. In two studies with protocols published before the data were downloaded, the plain average of the 20 best beats a single configuration in \MainWins{} of \NConf{} and in \StwoWins{} of \StwoN{} datasets, even when the single one is stopped at the best fixed length for each dataset. The paper also reports where this advantage ends and which of our hypotheses failed. We think it suits the journal because it concerns the reliability of model selection, a general question in machine learning, and because it tests a common practice against the strongest fixed stopping rule possible.
+
+We want to be open about one point. An AI assistant did a large part of this research: it proposed the final question, wrote the code and the proofs, and drafted the text. The manuscript describes this and the safeguards used in its methods, and carries an AI use declaration. \pendiente{State here what you have checked yourself. Do not send this letter before doing so}
+
+The manuscript is not under consideration elsewhere. \pendiente{Confirm} The information sheet is attached.
+
+Suggested reviewers: \pendiente{three to five independent researchers, with affiliation and e-mail}
+
+Yours sincerely,
+
+\pendiente{Name, affiliation, e-mail, ORCID}
+\end{document}

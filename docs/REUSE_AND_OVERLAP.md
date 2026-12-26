@@ -1,6 +1,6 @@
 # Qué viene de los repositorios previos y qué es propio (Fase 0)
 
-Los cinco repositorios que cita la especificación, clonados aparte y **solo leídos**. No se ha copiado código (salvo el estilo de *JMLR*, §4) ni se ha modificado ninguno.
+Los cinco repositorios que cita la especificación, clonados aparte y **solo leídos**. No se ha copiado código ni se ha modificado ninguno.
 
 ## 1. Versiones consultadas
 
@@ -51,7 +51,7 @@ El miembro derecho es, literalmente, el valor de una política de optimización 
 
 El protocolo de la Fase 4 debe declarar estos solapamientos y separar los conjuntos de desarrollo de los confirmatorios. Las preguntas son otras, pero los conjuntos no son nuevos para el autor.
 
-**Añadido el 25-12-2026.** `paper/jmlr2e.sty`, el estilo público de *JMLR*, se copió del clon de `HETERO-BO`. Es de *JMLR*, no de ese repositorio, y es el único archivo copiado. Las conclusiones de la Fase 4 no usan ningún lema de los cinco repositorios.
+**Añadido el 26-12-2026.** El estilo de *JMLR*, que se había copiado del clon de `HETERO-BO`, ya no se usa y se ha quitado. `paper/sn-jnl.cls` y `paper/sn-apacite.bst` son la plantilla pública de Springer Nature. Se tomaron de las fuentes de un artículo de arXiv (2512.23981); la clase coincide byte a byte en cuatro artículos distintos y el estilo de citas, en tres. Las conclusiones de la Fase 4 no usan ningún lema de los cinco repositorios.
 
 ## 5. Qué sería propio de este repositorio
 

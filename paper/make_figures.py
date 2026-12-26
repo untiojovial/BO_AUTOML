@@ -61,7 +61,7 @@ def bosque():
         a.set_xlim(-0.66, 0.25)
         a.set_title(t)
         a.text(0.13, len(N) - 0.35, "wins", fontsize=7.5, color=GRIS, style="italic")
-        a.set_xlabel("Risk of top-20 average minus rival (margins)")
+        a.set_xlabel("Top-20 average minus rival (margins)")
         a.grid(axis="y", visible=False)
     ax[0].set_yticks(y, N.values())
     ax[0].tick_params(axis="y", length=0, labelcolor=TINTA)

@@ -1,268 +1,1174 @@
-\begin{thebibliography}{38}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{}
+\renewcommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
 
-\bibitem[Abdaljalil et~al.(2026)Abdaljalil, Serpedin, and
-  Kurban]{abdaljalil2026}
-Samir Abdaljalil, Erchin Serpedin, and Hasan Kurban.
-\newblock Best-of-{N} selection with discrete judges: Exact analysis and rubric
-  design.
-\newblock \emph{arXiv preprint arXiv:2612.10757}, 2026.
+\bibitem [\protect \citeauthoryear {%
+Abdaljalil%
+, Serpedin%
+\BCBL {}\ \BBA {} Kurban%
+}{%
+Abdaljalil%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+abdaljalil2026}
+\APACinsertmetastar {%
+abdaljalil2026}%
+\begin{APACrefauthors}%
+Abdaljalil, S.%
+, Serpedin, E.%
+\BCBL {} Kurban, H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Best-of-{N} Selection with Discrete Judges: Exact Analysis and
+  Rubric Design.} {Best-of-{N} selection with discrete judges: Exact analysis
+  and rubric design.}
+\newblock
+\APACrefnote{arXiv:2612.10757}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Beyer(1995)]{beyer1995}
-Hans-Georg Beyer.
-\newblock Toward a theory of evolution strategies: On the benefits of sex---the
-  $(\mu/\mu,\lambda)$ theory.
-\newblock \emph{Evolutionary Computation}, 3\penalty0 (1):\penalty0 81--111,
-  1995.
+\bibitem [\protect \citeauthoryear {%
+Beyer%
+}{%
+Beyer%
+}{%
+{\protect \APACyear {1995}}%
+}]{%
+beyer1995}
+\APACinsertmetastar {%
+beyer1995}%
+\begin{APACrefauthors}%
+Beyer, H\BHBI G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1995}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Toward a Theory of Evolution Strategies: On the Benefits
+  of Sex---the $(\mu/\mu,\lambda)$ Theory} {Toward a theory of evolution
+  strategies: On the benefits of sex---the $(\mu/\mu,\lambda)$ theory}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Evolutionary Computation}{3}{1}{81--111,}
+\newblock
+\begin{APACrefDOI} \doi{10.1162/evco.1995.3.1.81} \end{APACrefDOI}
+\newblock
 
-\bibitem[Bischl et~al.(2023)Bischl, Binder, Lang, Pielok, Richter, Coors,
-  Thomas, Ullmann, Becker, Boulesteix, Deng, and Lindauer]{bischl2023}
-Bernd Bischl, Martin Binder, Michel Lang, Tobias Pielok, Jakob Richter, Stefan
-  Coors, Janek Thomas, Theresa Ullmann, Marc Becker, Anne-Laure Boulesteix,
-  Difan Deng, and Marius Lindauer.
-\newblock Hyperparameter optimization: Foundations, algorithms, best practices,
-  and open challenges.
-\newblock \emph{WIREs Data Mining and Knowledge Discovery}, 13\penalty0
-  (2):\penalty0 e1484, 2023.
+\newblock
 
-\bibitem[Blum and Hardt(2015)]{blum2015}
-Avrim Blum and Moritz Hardt.
-\newblock The ladder: A reliable leaderboard for machine learning competitions.
-\newblock \emph{arXiv preprint arXiv:1502.04585}, 2015.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Breiman(1996)]{breiman1996}
-Leo Breiman.
-\newblock Stacked regressions.
-\newblock \emph{Machine Learning}, 24\penalty0 (1):\penalty0 49--64, 1996.
+\bibitem [\protect \citeauthoryear {%
+Bischl%
+\ \protect \BOthers {.}}{%
+Bischl%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+bischl2023}
+\APACinsertmetastar {%
+bischl2023}%
+\begin{APACrefauthors}%
+Bischl, B.%
+, Binder, M.%
+, Lang, M.%
+, Pielok, T.%
+, Richter, J.%
+, Coors, S.%
+\BDBL {}Lindauer, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Hyperparameter Optimization: Foundations, Algorithms,
+  Best Practices, and Open Challenges} {Hyperparameter optimization:
+  Foundations, algorithms, best practices, and open challenges}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{WIREs Data Mining and Knowledge
+  Discovery}{13}{2}{e1484,}
+\newblock
+\begin{APACrefDOI} \doi{10.1002/widm.1484} \end{APACrefDOI}
+\newblock
 
-\bibitem[Caruana et~al.(2004)Caruana, Niculescu-Mizil, Crew, and
-  Ksikes]{caruana2004}
-Rich Caruana, Alexandru Niculescu-Mizil, Geoff Crew, and Alex Ksikes.
-\newblock Ensemble selection from libraries of models.
-\newblock In \emph{International Conference on Machine Learning}, 2004.
+\newblock
 
-\bibitem[Caruana et~al.(2006)Caruana, Munson, and Niculescu-Mizil]{caruana2006}
-Rich Caruana, Miles~Arthur Munson, and Alexandru Niculescu-Mizil.
-\newblock Getting the most out of ensemble selection.
-\newblock In \emph{IEEE International Conference on Data Mining}, pages
-  828--833, 2006.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Cawley and Talbot(2010)]{cawley2010}
-Gavin~C. Cawley and Nicola L.~C. Talbot.
-\newblock On over-fitting in model selection and subsequent selection bias in
-  performance evaluation.
-\newblock \emph{Journal of Machine Learning Research}, 11:\penalty0 2079--2107,
-  2010.
+\bibitem [\protect \citeauthoryear {%
+Blum%
+\ \BBA {} Hardt%
+}{%
+Blum%
+\ \BBA {} Hardt%
+}{%
+{\protect \APACyear {2015}}%
+}]{%
+blum2015}
+\APACinsertmetastar {%
+blum2015}%
+\begin{APACrefauthors}%
+Blum, A.%
+\BCBT {}\ \BBA {} Hardt, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+\APACrefbtitle {The Ladder: A Reliable Leaderboard for Machine Learning
+  Competitions.} {The ladder: A reliable leaderboard for machine learning
+  competitions.}
+\newblock
+\APACrefnote{arXiv:1502.04585}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Cui and Yang(2026)]{cui2026}
-Bosen Cui and Yuhong Yang.
-\newblock Non-nested least-squares model averaging: Oracle improvement and
-  adaptive candidate model construction.
-\newblock \emph{arXiv preprint arXiv:2611.40981}, 2026.
+\bibitem [\protect \citeauthoryear {%
+Breiman%
+}{%
+Breiman%
+}{%
+{\protect \APACyear {1996}}%
+}]{%
+breiman1996}
+\APACinsertmetastar {%
+breiman1996}%
+\begin{APACrefauthors}%
+Breiman, L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1996}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Stacked Regressions} {Stacked regressions}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Machine Learning}{24}{1}{49--64,}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/BF00117832} \end{APACrefDOI}
+\newblock
 
-\bibitem[Dai et~al.(2012)Dai, Rigollet, and Zhang]{dai2012}
-Dong Dai, Philippe Rigollet, and Tong Zhang.
-\newblock Deviation optimal learning using greedy {Q}-aggregation.
-\newblock \emph{The Annals of Statistics}, 40\penalty0 (3):\penalty0
-  1878--1905, 2012.
+\newblock
 
-\bibitem[Dwork et~al.(2015)Dwork, Feldman, Hardt, Pitassi, Reingold, and
-  Roth]{dwork2015}
-Cynthia Dwork, Vitaly Feldman, Moritz Hardt, Toniann Pitassi, Omer Reingold,
-  and Aaron Roth.
-\newblock The reusable holdout: Preserving validity in adaptive data analysis.
-\newblock \emph{Science}, 349\penalty0 (6248):\penalty0 636--638, 2015.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Emelianov et~al.(2020)Emelianov, Gast, Gummadi, and
-  Loiseau]{emelianov2020}
-Vitalii Emelianov, Nicolas Gast, Krishna~P. Gummadi, and Patrick Loiseau.
-\newblock On fair selection in the presence of implicit variance.
-\newblock In \emph{ACM Conference on Economics and Computation}, 2020.
-\newblock arXiv:2006.13699.
+\bibitem [\protect \citeauthoryear {%
+Caruana%
+, Munson%
+\BCBL {}\ \BBA {} Niculescu-Mizil%
+}{%
+Caruana%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2006}}%
+}]{%
+caruana2006}
+\APACinsertmetastar {%
+caruana2006}%
+\begin{APACrefauthors}%
+Caruana, R.%
+, Munson, M.A.%
+\BCBL {} Niculescu-Mizil, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Getting the Most Out of Ensemble Selection} {Getting the
+  most out of ensemble selection}.{\BBCQ}
+\newblock
+ \APACrefbtitle {{IEEE} International Conference on Data Mining} {{IEEE}
+  international conference on data mining}\ (\BPGS\ 828--833).
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Erickson et~al.(2020)Erickson, Mueller, Shirkov, Zhang, Larroy, Li,
-  and Smola]{erickson2020}
-Nick Erickson, Jonas Mueller, Alexander Shirkov, Hang Zhang, Pedro Larroy,
-  Mu~Li, and Alexander Smola.
-\newblock {AutoGluon-Tabular}: Robust and accurate {AutoML} for structured
-  data.
-\newblock \emph{arXiv preprint arXiv:2003.06505}, 2020.
+\bibitem [\protect \citeauthoryear {%
+Caruana%
+, Niculescu-Mizil%
+, Crew%
+\BCBL {}\ \BBA {} Ksikes%
+}{%
+Caruana%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2004}}%
+}]{%
+caruana2004}
+\APACinsertmetastar {%
+caruana2004}%
+\begin{APACrefauthors}%
+Caruana, R.%
+, Niculescu-Mizil, A.%
+, Crew, G.%
+\BCBL {} Ksikes, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2004}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Ensemble Selection from Libraries of Models} {Ensemble
+  selection from libraries of models}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Machine Learning.} {International
+  conference on machine learning.}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Erickson et~al.(2025)Erickson, Purucker, Tschalzev, Holzm{\"u}ller,
-  Desai, Salinas, and Hutter]{erickson2025}
-Nick Erickson, Lennart Purucker, Andrej Tschalzev, David Holzm{\"u}ller,
-  Prateek~Mutalik Desai, David Salinas, and Frank Hutter.
-\newblock {TabArena}: A living benchmark for machine learning on tabular data.
-\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
-  and Benchmarks Track}, 2025.
-\newblock arXiv:2506.16791.
+\bibitem [\protect \citeauthoryear {%
+Cawley%
+\ \BBA {} Talbot%
+}{%
+Cawley%
+\ \BBA {} Talbot%
+}{%
+{\protect \APACyear {2010}}%
+}]{%
+cawley2010}
+\APACinsertmetastar {%
+cawley2010}%
+\begin{APACrefauthors}%
+Cawley, G.C.%
+\BCBT {}\ \BBA {} Talbot, N.L.C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {On Over-fitting in Model Selection and Subsequent
+  Selection Bias in Performance Evaluation} {On over-fitting in model selection
+  and subsequent selection bias in performance evaluation}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Machine Learning
+  Research}{11}{}{2079--2107,}
+\newblock
+\begin{APACrefURL} {https://jmlr.org/papers/v11/cawley10a.html}
+  \end{APACrefURL}
+\newblock
 
-\bibitem[Feurer et~al.(2015)Feurer, Klein, Eggensperger, Springenberg, Blum,
-  and Hutter]{feurer2015}
-Matthias Feurer, Aaron Klein, Katharina Eggensperger, Jost~Tobias Springenberg,
-  Manuel Blum, and Frank Hutter.
-\newblock Efficient and robust automated machine learning.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~28, pages 2755--2763, 2015.
+\newblock
 
-\bibitem[Grinsztajn et~al.(2022)Grinsztajn, Oyallon, and
-  Varoquaux]{grinsztajn2022}
-L{\'e}o Grinsztajn, Edouard Oyallon, and Ga{\"e}l Varoquaux.
-\newblock Why do tree-based models still outperform deep learning on typical
-  tabular data?
-\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
-  and Benchmarks Track}, volume~35, 2022.
-\newblock arXiv:2207.08815.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Gui et~al.(2026)Gui, Shao, Li, Guo, and Wang]{gui2026}
-Cheng Gui, Yihua Shao, Lei Li, Jingcai Guo, and Maolin Wang.
-\newblock Whether or where? {T}ail calibration signals finite-budget reward
-  hacking in best-of-{N} selection.
-\newblock \emph{arXiv preprint arXiv:2610.34375}, 2026.
+\bibitem [\protect \citeauthoryear {%
+Cui%
+\ \BBA {} Yang%
+}{%
+Cui%
+\ \BBA {} Yang%
+}{%
+{\protect \APACyear {2026}}%
+}]{%
+cui2026}
+\APACinsertmetastar {%
+cui2026}%
+\begin{APACrefauthors}%
+Cui, B.%
+\BCBT {}\ \BBA {} Yang, Y.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Non-nested Least-Squares Model Averaging: Oracle Improvement
+  and Adaptive Candidate Model Construction.} {Non-nested least-squares model
+  averaging: Oracle improvement and adaptive candidate model construction.}
+\newblock
+\APACrefnote{arXiv:2611.40981}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Khalaf et~al.(2025)Khalaf, Mayrink~Verdun, Oesterling, Lakkaraju, and
-  Calmon]{khalaf2025}
-Hadi Khalaf, Claudio Mayrink~Verdun, Alex Oesterling, Himabindu Lakkaraju, and
-  Flavio du~Pin Calmon.
-\newblock Inference-time reward hacking in large language models.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
-\newblock arXiv:2506.19248.
+\bibitem [\protect \citeauthoryear {%
+Dai%
+, Rigollet%
+\BCBL {}\ \BBA {} Zhang%
+}{%
+Dai%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2012}}%
+}]{%
+dai2012}
+\APACinsertmetastar {%
+dai2012}%
+\begin{APACrefauthors}%
+Dai, D.%
+, Rigollet, P.%
+\BCBL {} Zhang, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2012}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Deviation Optimal Learning Using Greedy {Q}-Aggregation}
+  {Deviation optimal learning using greedy {Q}-aggregation}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Annals of Statistics}{40}{3}{1878--1905,}
+\newblock
+\begin{APACrefDOI} \doi{10.1214/12-AOS1025} \end{APACrefDOI}
+\newblock
 
-\bibitem[Krogh and Vedelsby(1994)]{krogh1994}
-Anders Krogh and Jesper Vedelsby.
-\newblock Neural network ensembles, cross validation, and active learning.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~7, pages 231--238, 1994.
+\newblock
 
-\bibitem[Kwa et~al.(2024)Kwa, Thomas, and Garriga-Alonso]{kwa2024}
-Thomas Kwa, Drake Thomas, and Adri{\`a} Garriga-Alonso.
-\newblock Catastrophic {G}oodhart: Regularizing {RLHF} with {KL} divergence
-  does not mitigate heavy-tailed reward misspecification.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
-\newblock arXiv:2407.14503.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Lacoste et~al.(2014)Lacoste, Larochelle, Laviolette, and
-  Marchand]{lacoste2014}
-Alexandre Lacoste, Hugo Larochelle, Fran{\c c}ois Laviolette, and Mario
-  Marchand.
-\newblock Sequential model-based ensemble optimization.
-\newblock \emph{arXiv preprint arXiv:1402.0796}, 2014.
+\bibitem [\protect \citeauthoryear {%
+Dwork%
+\ \protect \BOthers {.}}{%
+Dwork%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+dwork2015}
+\APACinsertmetastar {%
+dwork2015}%
+\begin{APACrefauthors}%
+Dwork, C.%
+, Feldman, V.%
+, Hardt, M.%
+, Pitassi, T.%
+, Reingold, O.%
+\BCBL {} Roth, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Reusable Holdout: Preserving Validity in Adaptive
+  Data Analysis} {The reusable holdout: Preserving validity in adaptive data
+  analysis}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Science}{349}{6248}{636--638,}
+\newblock
+\begin{APACrefDOI} \doi{10.1126/science.aaa9375} \end{APACrefDOI}
+\newblock
 
-\bibitem[L{\'e}vesque et~al.(2016)L{\'e}vesque, Gagn{\'e}, and
-  Sabourin]{levesque2016}
-Julien-Charles L{\'e}vesque, Christian Gagn{\'e}, and Robert Sabourin.
-\newblock {B}ayesian hyperparameter optimization for ensemble learning.
-\newblock In \emph{Conference on Uncertainty in Artificial Intelligence}, 2016.
-\newblock arXiv:1605.06394.
+\newblock
 
-\bibitem[Makarova et~al.(2022)Makarova, Shen, Perrone, Klein, Faddoul, Krause,
-  Seeger, and Archambeau]{makarova2022}
-Anastasia Makarova, Huibin Shen, Valerio Perrone, Aaron Klein, Jean~Baptiste
-  Faddoul, Andreas Krause, Matthias Seeger, and Cedric Archambeau.
-\newblock Automatic termination for hyperparameter optimization.
-\newblock In \emph{International Conference on Automated Machine Learning},
-  2022.
-\newblock arXiv:2104.08166.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Mania et~al.(2019)Mania, Miller, Schmidt, Hardt, and Recht]{mania2019}
-Horia Mania, John Miller, Ludwig Schmidt, Moritz Hardt, and Benjamin Recht.
-\newblock Model similarity mitigates test set overuse.
-\newblock \emph{arXiv preprint arXiv:1905.12580}, 2019.
+\bibitem [\protect \citeauthoryear {%
+Emelianov%
+, Gast%
+, Gummadi%
+\BCBL {}\ \BBA {} Loiseau%
+}{%
+Emelianov%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+emelianov2020}
+\APACinsertmetastar {%
+emelianov2020}%
+\begin{APACrefauthors}%
+Emelianov, V.%
+, Gast, N.%
+, Gummadi, K.P.%
+\BCBL {} Loiseau, P.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {On Fair Selection in the Presence of Implicit Variance}
+  {On fair selection in the presence of implicit variance}.{\BBCQ}
+\newblock
+ \APACrefbtitle {{ACM} Conference on Economics and Computation.} {{ACM}
+  conference on economics and computation.}
+\newblock
+\APACrefnote{arXiv:2006.13699}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[McLatchie and Vehtari(2024)]{mclatchie2024}
-Yann McLatchie and Aki Vehtari.
-\newblock Efficient estimation and correction of selection-induced bias with
-  order statistics.
-\newblock \emph{Statistics and Computing}, 34:\penalty0 132, 2024.
+\bibitem [\protect \citeauthoryear {%
+Erickson%
+\ \protect \BOthers {.}}{%
+Erickson%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+erickson2020}
+\APACinsertmetastar {%
+erickson2020}%
+\begin{APACrefauthors}%
+Erickson, N.%
+, Mueller, J.%
+, Shirkov, A.%
+, Zhang, H.%
+, Larroy, P.%
+, Li, M.%
+\BCBL {} Smola, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+\APACrefbtitle {{AutoGluon-Tabular}: Robust and Accurate {AutoML} for
+  Structured Data.} {{AutoGluon-Tabular}: Robust and accurate {AutoML} for
+  structured data.}
+\newblock
+\APACrefnote{arXiv:2003.06505}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Misra et~al.(2026)Misra, Ananthakrishnan, and Jagadeesan]{misra2026}
-Ujval Misra, Nivasini Ananthakrishnan, and Meena Jagadeesan.
-\newblock Nonmonotone scaling of best-of-{N} under reward misalignment.
-\newblock \emph{arXiv preprint arXiv:2612.37479}, 2026.
+\bibitem [\protect \citeauthoryear {%
+Erickson%
+\ \protect \BOthers {.}}{%
+Erickson%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+erickson2025}
+\APACinsertmetastar {%
+erickson2025}%
+\begin{APACrefauthors}%
+Erickson, N.%
+, Purucker, L.%
+, Tschalzev, A.%
+, Holzm{\"u}ller, D.%
+, Desai, P.M.%
+, Salinas, D.%
+\BCBL {} Hutter, F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{TabArena}: A Living Benchmark for Machine Learning on
+  Tabular Data} {{TabArena}: A living benchmark for machine learning on tabular
+  data}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track.} {Advances in neural information processing systems,
+  datasets and benchmarks track.}
+\newblock
+\APACrefnote{arXiv:2506.16791}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Nagler et~al.(2024)Nagler, Schneider, Bischl, and Feurer]{nagler2024}
-Thomas Nagler, Lennart Schneider, Bernd Bischl, and Matthias Feurer.
-\newblock Reshuffling resampling splits can improve generalization of
-  hyperparameter optimization.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
-\newblock arXiv:2405.15393.
+\bibitem [\protect \citeauthoryear {%
+Feurer%
+\ \protect \BOthers {.}}{%
+Feurer%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+feurer2015}
+\APACinsertmetastar {%
+feurer2015}%
+\begin{APACrefauthors}%
+Feurer, M.%
+, Klein, A.%
+, Eggensperger, K.%
+, Springenberg, J.T.%
+, Blum, M.%
+\BCBL {} Hutter, F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Efficient and Robust Automated Machine Learning}
+  {Efficient and robust automated machine learning}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems} {Advances
+  in neural information processing systems}\ (\BVOL~28, \BPGS\ 2755--2763).
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Ng(1997)]{ng1997}
-Andrew~Y. Ng.
-\newblock Preventing ``overfitting'' of cross-validation data.
-\newblock In \emph{International Conference on Machine Learning}, pages
-  245--253, 1997.
+\bibitem [\protect \citeauthoryear {%
+Grinsztajn%
+, Oyallon%
+\BCBL {}\ \BBA {} Varoquaux%
+}{%
+Grinsztajn%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+grinsztajn2022}
+\APACinsertmetastar {%
+grinsztajn2022}%
+\begin{APACrefauthors}%
+Grinsztajn, L.%
+, Oyallon, E.%
+\BCBL {} Varoquaux, G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Why Do Tree-Based Models Still Outperform Deep Learning
+  on Typical Tabular Data?} {Why do tree-based models still outperform deep
+  learning on typical tabular data?}{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track} {Advances in neural information processing systems,
+  datasets and benchmarks track}\ (\BVOL~35).
+\newblock
+\APACrefnote{arXiv:2207.08815}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Pickands(1968)]{pickands1968}
-James Pickands.
-\newblock Moment convergence of sample extremes.
-\newblock \emph{The Annals of Mathematical Statistics}, 39\penalty0
-  (3):\penalty0 881--889, 1968.
+\bibitem [\protect \citeauthoryear {%
+Gui%
+, Shao%
+, Li%
+, Guo%
+\BCBL {}\ \BBA {} Wang%
+}{%
+Gui%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+gui2026}
+\APACinsertmetastar {%
+gui2026}%
+\begin{APACrefauthors}%
+Gui, C.%
+, Shao, Y.%
+, Li, L.%
+, Guo, J.%
+\BCBL {} Wang, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Whether or Where? {T}ail Calibration Signals Finite-Budget
+  Reward Hacking in Best-of-{N} Selection.} {Whether or where? {T}ail
+  calibration signals finite-budget reward hacking in best-of-{N} selection.}
+\newblock
+\APACrefnote{arXiv:2610.34375}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Purucker and Beel(2022)]{purucker2023assembled}
-Lennart Purucker and Joeran Beel.
-\newblock {Assembled-OpenML}: Creating efficient benchmarks for ensembles in
-  {AutoML} with {OpenML}.
-\newblock In \emph{International Conference on Automated Machine Learning,
-  Workshop Track}, 2022.
-\newblock arXiv:2307.00285.
+\bibitem [\protect \citeauthoryear {%
+Khalaf%
+, Mayrink~Verdun%
+, Oesterling%
+, Lakkaraju%
+\BCBL {}\ \BBA {} Calmon%
+}{%
+Khalaf%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+khalaf2025}
+\APACinsertmetastar {%
+khalaf2025}%
+\begin{APACrefauthors}%
+Khalaf, H.%
+, Mayrink~Verdun, C.%
+, Oesterling, A.%
+, Lakkaraju, H.%
+\BCBL {} Calmon, F.d.P.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Inference-Time Reward Hacking in Large Language Models}
+  {Inference-time reward hacking in large language models}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems.} {Advances
+  in neural information processing systems.}
+\newblock
+\APACrefnote{arXiv:2506.19248}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Purucker and Beel(2023)]{purucker2023}
-Lennart Purucker and Joeran Beel.
-\newblock {CMA-ES} for post hoc ensembling in {AutoML}: A great success and
-  salvageable failure.
-\newblock In \emph{International Conference on Automated Machine Learning},
-  2023.
-\newblock arXiv:2307.00286.
+\bibitem [\protect \citeauthoryear {%
+Krogh%
+\ \BBA {} Vedelsby%
+}{%
+Krogh%
+\ \BBA {} Vedelsby%
+}{%
+{\protect \APACyear {1994}}%
+}]{%
+krogh1994}
+\APACinsertmetastar {%
+krogh1994}%
+\begin{APACrefauthors}%
+Krogh, A.%
+\BCBT {}\ \BBA {} Vedelsby, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1994}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Neural Network Ensembles, Cross Validation, and Active
+  Learning} {Neural network ensembles, cross validation, and active
+  learning}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems} {Advances
+  in neural information processing systems}\ (\BVOL~7, \BPGS\ 231--238).
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Purucker et~al.(2023)Purucker, Schneider, Anastacio, Beel, Bischl, and
-  Hoos]{purucker2023qdo}
-Lennart Purucker, Lennart Schneider, Marie Anastacio, Joeran Beel, Bernd
-  Bischl, and Holger Hoos.
-\newblock {Q(D)O-ES}: Population-based quality (diversity) optimisation for
-  post hoc ensemble selection in {AutoML}.
-\newblock In \emph{International Conference on Automated Machine Learning},
-  volume 224 of \emph{Proceedings of Machine Learning Research}, 2023.
-\newblock arXiv:2307.08364.
+\bibitem [\protect \citeauthoryear {%
+Kwa%
+, Thomas%
+\BCBL {}\ \BBA {} Garriga-Alonso%
+}{%
+Kwa%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+kwa2024}
+\APACinsertmetastar {%
+kwa2024}%
+\begin{APACrefauthors}%
+Kwa, T.%
+, Thomas, D.%
+\BCBL {} Garriga-Alonso, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Catastrophic {G}oodhart: Regularizing {RLHF} with {KL}
+  Divergence Does Not Mitigate Heavy-Tailed Reward Misspecification}
+  {Catastrophic {G}oodhart: Regularizing {RLHF} with {KL} divergence does not
+  mitigate heavy-tailed reward misspecification}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems.} {Advances
+  in neural information processing systems.}
+\newblock
+\APACrefnote{arXiv:2407.14503}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Ranjan and Gneiting(2010)]{ranjan2010}
-Roopesh Ranjan and Tilmann Gneiting.
-\newblock Combining probability forecasts.
-\newblock \emph{Journal of the Royal Statistical Society: Series B},
-  72\penalty0 (1):\penalty0 71--91, 2010.
+\bibitem [\protect \citeauthoryear {%
+Lacoste%
+, Larochelle%
+, Laviolette%
+\BCBL {}\ \BBA {} Marchand%
+}{%
+Lacoste%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2014}}%
+}]{%
+lacoste2014}
+\APACinsertmetastar {%
+lacoste2014}%
+\begin{APACrefauthors}%
+Lacoste, A.%
+, Larochelle, H.%
+, Laviolette, F.%
+\BCBL {} Marchand, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2014}{}{}.
+\newblock
+\APACrefbtitle {Sequential Model-Based Ensemble Optimization.} {Sequential
+  model-based ensemble optimization.}
+\newblock
+\APACrefnote{arXiv:1402.0796}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Salinas and Erickson(2023)]{salinas2023}
-David Salinas and Nick Erickson.
-\newblock {TabRepo}: A large scale repository of tabular model evaluations and
-  its {AutoML} applications.
-\newblock \emph{arXiv preprint arXiv:2311.02971}, 2023.
+\bibitem [\protect \citeauthoryear {%
+L{\'e}vesque%
+, Gagn{\'e}%
+\BCBL {}\ \BBA {} Sabourin%
+}{%
+L{\'e}vesque%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+levesque2016}
+\APACinsertmetastar {%
+levesque2016}%
+\begin{APACrefauthors}%
+L{\'e}vesque, J\BHBI C.%
+, Gagn{\'e}, C.%
+\BCBL {} Sabourin, R.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{B}ayesian Hyperparameter Optimization for Ensemble
+  Learning} {{B}ayesian hyperparameter optimization for ensemble
+  learning}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Conference on Uncertainty in Artificial Intelligence.}
+  {Conference on uncertainty in artificial intelligence.}
+\newblock
+\APACrefnote{arXiv:1605.06394}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Schneider et~al.(2025)Schneider, Bischl, and Feurer]{schneider2025}
-Lennart Schneider, Bernd Bischl, and Matthias Feurer.
-\newblock Overtuning in hyperparameter optimization.
-\newblock In \emph{International Conference on Automated Machine Learning},
-  2025.
-\newblock arXiv:2506.19540.
+\bibitem [\protect \citeauthoryear {%
+Makarova%
+\ \protect \BOthers {.}}{%
+Makarova%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+makarova2022}
+\APACinsertmetastar {%
+makarova2022}%
+\begin{APACrefauthors}%
+Makarova, A.%
+, Shen, H.%
+, Perrone, V.%
+, Klein, A.%
+, Faddoul, J.B.%
+, Krause, A.%
+\BDBL {}Archambeau, C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Automatic Termination for Hyperparameter Optimization}
+  {Automatic termination for hyperparameter optimization}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Automated Machine Learning.}
+  {International conference on automated machine learning.}
+\newblock
+\APACrefnote{arXiv:2104.08166}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Smith and Winkler(2006)]{smith2006}
-James~E. Smith and Robert~L. Winkler.
-\newblock The optimizer's curse: Skepticism and postdecision surprise in
-  decision analysis.
-\newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
+\bibitem [\protect \citeauthoryear {%
+Mania%
+, Miller%
+, Schmidt%
+, Hardt%
+\BCBL {}\ \BBA {} Recht%
+}{%
+Mania%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+mania2019}
+\APACinsertmetastar {%
+mania2019}%
+\begin{APACrefauthors}%
+Mania, H.%
+, Miller, J.%
+, Schmidt, L.%
+, Hardt, M.%
+\BCBL {} Recht, B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+\APACrefbtitle {Model Similarity Mitigates Test Set Overuse.} {Model similarity
+  mitigates test set overuse.}
+\newblock
+\APACrefnote{arXiv:1905.12580}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Wolpert(1992)]{wolpert1992}
-David~H. Wolpert.
-\newblock Stacked generalization.
-\newblock \emph{Neural Networks}, 5\penalty0 (2):\penalty0 241--259, 1992.
+\bibitem [\protect \citeauthoryear {%
+McLatchie%
+\ \BBA {} Vehtari%
+}{%
+McLatchie%
+\ \BBA {} Vehtari%
+}{%
+{\protect \APACyear {2024}}%
+}]{%
+mclatchie2024}
+\APACinsertmetastar {%
+mclatchie2024}%
+\begin{APACrefauthors}%
+McLatchie, Y.%
+\BCBT {}\ \BBA {} Vehtari, A.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Efficient Estimation and Correction of Selection-Induced
+  Bias with Order Statistics} {Efficient estimation and correction of
+  selection-induced bias with order statistics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Statistics and Computing}{34}{}{132,}
+\newblock
+\begin{APACrefDOI} \doi{10.1007/s11222-024-10442-4} \end{APACrefDOI}
+\newblock
 
-\bibitem[Yuan and Yang(2005)]{yuan2005}
-Zheng Yuan and Yuhong Yang.
-\newblock Combining linear regression models: When and how?
-\newblock \emph{Journal of the American Statistical Association}, 100\penalty0
-  (472):\penalty0 1202--1214, 2005.
+\newblock
+
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Misra%
+, Ananthakrishnan%
+\BCBL {}\ \BBA {} Jagadeesan%
+}{%
+Misra%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2026}}%
+}]{%
+misra2026}
+\APACinsertmetastar {%
+misra2026}%
+\begin{APACrefauthors}%
+Misra, U.%
+, Ananthakrishnan, N.%
+\BCBL {} Jagadeesan, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Nonmonotone Scaling of Best-of-{N} under Reward Misalignment.}
+  {Nonmonotone scaling of best-of-{N} under reward misalignment.}
+\newblock
+\APACrefnote{arXiv:2612.37479}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Nagler%
+, Schneider%
+, Bischl%
+\BCBL {}\ \BBA {} Feurer%
+}{%
+Nagler%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+nagler2024}
+\APACinsertmetastar {%
+nagler2024}%
+\begin{APACrefauthors}%
+Nagler, T.%
+, Schneider, L.%
+, Bischl, B.%
+\BCBL {} Feurer, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Reshuffling Resampling Splits Can Improve Generalization
+  of Hyperparameter Optimization} {Reshuffling resampling splits can improve
+  generalization of hyperparameter optimization}.{\BBCQ}
+\newblock
+ \APACrefbtitle {Advances in Neural Information Processing Systems.} {Advances
+  in neural information processing systems.}
+\newblock
+\APACrefnote{arXiv:2405.15393}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Ng%
+}{%
+Ng%
+}{%
+{\protect \APACyear {1997}}%
+}]{%
+ng1997}
+\APACinsertmetastar {%
+ng1997}%
+\begin{APACrefauthors}%
+Ng, A.Y.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1997}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Preventing ``Overfitting'' of Cross-Validation Data}
+  {Preventing ``overfitting'' of cross-validation data}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Machine Learning} {International
+  conference on machine learning}\ (\BPGS\ 245--253).
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Pickands%
+}{%
+Pickands%
+}{%
+{\protect \APACyear {1968}}%
+}]{%
+pickands1968}
+\APACinsertmetastar {%
+pickands1968}%
+\begin{APACrefauthors}%
+Pickands, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1968}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Moment Convergence of Sample Extremes} {Moment
+  convergence of sample extremes}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Annals of Mathematical
+  Statistics}{39}{3}{881--889,}
+\newblock
+\begin{APACrefDOI} \doi{10.1214/aoms/1177698320} \end{APACrefDOI}
+\newblock
+
+\newblock
+
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Purucker%
+\ \BBA {} Beel%
+}{%
+Purucker%
+\ \BBA {} Beel%
+}{%
+{\protect \APACyear {2022}}%
+}]{%
+purucker2023assembled}
+\APACinsertmetastar {%
+purucker2023assembled}%
+\begin{APACrefauthors}%
+Purucker, L.%
+\BCBT {}\ \BBA {} Beel, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{Assembled-OpenML}: Creating Efficient Benchmarks for
+  Ensembles in {AutoML} with {OpenML}} {{Assembled-OpenML}: Creating efficient
+  benchmarks for ensembles in {AutoML} with {OpenML}}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Automated Machine Learning,
+  Workshop Track.} {International conference on automated machine learning,
+  workshop track.}
+\newblock
+\APACrefnote{arXiv:2307.00285}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Purucker%
+\ \BBA {} Beel%
+}{%
+Purucker%
+\ \BBA {} Beel%
+}{%
+{\protect \APACyear {2023}}%
+}]{%
+purucker2023}
+\APACinsertmetastar {%
+purucker2023}%
+\begin{APACrefauthors}%
+Purucker, L.%
+\BCBT {}\ \BBA {} Beel, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{CMA-ES} for Post Hoc Ensembling in {AutoML}: A Great
+  Success and Salvageable Failure} {{CMA-ES} for post hoc ensembling in
+  {AutoML}: A great success and salvageable failure}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Automated Machine Learning.}
+  {International conference on automated machine learning.}
+\newblock
+\APACrefnote{arXiv:2307.00286}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Purucker%
+\ \protect \BOthers {.}}{%
+Purucker%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+purucker2023qdo}
+\APACinsertmetastar {%
+purucker2023qdo}%
+\begin{APACrefauthors}%
+Purucker, L.%
+, Schneider, L.%
+, Anastacio, M.%
+, Beel, J.%
+, Bischl, B.%
+\BCBL {} Hoos, H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {{Q(D)O-ES}: Population-based Quality (Diversity)
+  Optimisation for Post Hoc Ensemble Selection in {AutoML}} {{Q(D)O-ES}:
+  Population-based quality (diversity) optimisation for post hoc ensemble
+  selection in {AutoML}}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Automated Machine Learning}
+  {International conference on automated machine learning}\ (\BVOL~224).
+\newblock
+\APACrefnote{arXiv:2307.08364}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Ranjan%
+\ \BBA {} Gneiting%
+}{%
+Ranjan%
+\ \BBA {} Gneiting%
+}{%
+{\protect \APACyear {2010}}%
+}]{%
+ranjan2010}
+\APACinsertmetastar {%
+ranjan2010}%
+\begin{APACrefauthors}%
+Ranjan, R.%
+\BCBT {}\ \BBA {} Gneiting, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2010}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Combining Probability Forecasts} {Combining probability
+  forecasts}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Royal Statistical Society: Series
+  B}{72}{1}{71--91,}
+\newblock
+\begin{APACrefDOI} \doi{10.1111/j.1467-9868.2009.00726.x} \end{APACrefDOI}
+\newblock
+
+\newblock
+
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Salinas%
+\ \BBA {} Erickson%
+}{%
+Salinas%
+\ \BBA {} Erickson%
+}{%
+{\protect \APACyear {2023}}%
+}]{%
+salinas2023}
+\APACinsertmetastar {%
+salinas2023}%
+\begin{APACrefauthors}%
+Salinas, D.%
+\BCBT {}\ \BBA {} Erickson, N.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+\APACrefbtitle {{TabRepo}: A Large Scale Repository of Tabular Model
+  Evaluations and its {AutoML} Applications.} {{TabRepo}: A large scale
+  repository of tabular model evaluations and its {AutoML} applications.}
+\newblock
+\APACrefnote{arXiv:2311.02971}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Schneider%
+, Bischl%
+\BCBL {}\ \BBA {} Feurer%
+}{%
+Schneider%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+schneider2025}
+\APACinsertmetastar {%
+schneider2025}%
+\begin{APACrefauthors}%
+Schneider, L.%
+, Bischl, B.%
+\BCBL {} Feurer, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Overtuning in Hyperparameter Optimization} {Overtuning
+  in hyperparameter optimization}.{\BBCQ}
+\newblock
+ \APACrefbtitle {International Conference on Automated Machine Learning.}
+  {International conference on automated machine learning.}
+\newblock
+\APACrefnote{arXiv:2506.19540}
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Smith%
+\ \BBA {} Winkler%
+}{%
+Smith%
+\ \BBA {} Winkler%
+}{%
+{\protect \APACyear {2006}}%
+}]{%
+smith2006}
+\APACinsertmetastar {%
+smith2006}%
+\begin{APACrefauthors}%
+Smith, J.E.%
+\BCBT {}\ \BBA {} Winkler, R.L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Optimizer's Curse: Skepticism and Postdecision
+  Surprise in Decision Analysis} {The optimizer's curse: Skepticism and
+  postdecision surprise in decision analysis}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Management Science}{52}{3}{311--322,}
+\newblock
+\begin{APACrefDOI} \doi{10.1287/mnsc.1050.0451} \end{APACrefDOI}
+\newblock
+
+\newblock
+
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Wolpert%
+}{%
+Wolpert%
+}{%
+{\protect \APACyear {1992}}%
+}]{%
+wolpert1992}
+\APACinsertmetastar {%
+wolpert1992}%
+\begin{APACrefauthors}%
+Wolpert, D.H.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1992}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Stacked Generalization} {Stacked generalization}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Neural Networks}{5}{2}{241--259,}
+\newblock
+\begin{APACrefDOI} \doi{10.1016/S0893-6080(05)80023-1} \end{APACrefDOI}
+\newblock
+
+\newblock
+
+\PrintBackRefs{\CurrentBib}
+
+\bibitem [\protect \citeauthoryear {%
+Yuan%
+\ \BBA {} Yang%
+}{%
+Yuan%
+\ \BBA {} Yang%
+}{%
+{\protect \APACyear {2005}}%
+}]{%
+yuan2005}
+\APACinsertmetastar {%
+yuan2005}%
+\begin{APACrefauthors}%
+Yuan, Z.%
+\BCBT {}\ \BBA {} Yang, Y.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2005}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Combining Linear Regression Models: When and How?}
+  {Combining linear regression models: When and how?}{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the American Statistical
+  Association}{100}{472}{1202--1214,}
+\newblock
+\begin{APACrefDOI} \doi{10.1198/016214505000000088} \end{APACrefDOI}
+\newblock
+
+\newblock
+
+\PrintBackRefs{\CurrentBib}
 
 \end{thebibliography}

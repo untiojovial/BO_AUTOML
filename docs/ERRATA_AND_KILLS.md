@@ -207,6 +207,14 @@ $R(T_{\max})-\min_TR(T)$ no puede ser negativo. Con 40 repeticiones, la mediana 
 
 H5 se confirmó frente a la versión básica. Frente a una con biblioteca recortada, inicio ordenado y bolsas hay empate: −0,008<!--@f4_robustez:resumen/100/k20_menos_caruana_mejorado/mediana--> márgenes, 23<!--@f4_robustez:resumen/100/k20_menos_caruana_mejorado/gana--> de 44. No son los pesos iguales lo que protege, sino no perseguir el ruido.
 
+## K21. Promediar no ayuda solo porque evite el *overtuning*
+
+El primer manuscrito lo daba a entender. En el estudio 2 solo 5<!--@f5_confirmacion:resumen/A/ot/prevalencia--> de 23 conjuntos sufren *overtuning*, y aun así la media gana en 21<!--@f5_confirmacion:hipotesis/S1/gana-->. La explicación por exceso de búsqueda es, como mucho, parcial.
+
+## K22. Con validación cruzada la ventaja casi desaparece
+
+S2 no se confirma: gana en 20<!--@f5_confirmacion:hipotesis/S2/gana--> de 23, pero con un efecto de −0,035<!--@f5_confirmacion:hipotesis/S2/efecto_mediano--> márgenes, por debajo del mínimo fijado.
+
 ## Referencias mal citadas en la especificación
 
 | Dice | Es |

@@ -1,0 +1,42 @@
+% Hoja informativa que exige Machine Learning (1-2 páginas). Compila con: latexmk -pdf information_sheet.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,enumitem}
+\usepackage[margin=2.3cm]{geometry}
+\input{numbers}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}\textbf{\large Contribution Information Sheet}\\[3pt] Average, Don't Stop? Preregistered Studies of Selection Overfitting in AutoML with Small Validation Sets\end{center}
+
+\textbf{1. What is the main claim of the paper? Why is this an important contribution to the machine learning literature?}
+
+After a long hyperparameter search on about 100 validation rows, the plain average of the 20 best configurations has lower test risk than a single configuration, even when the search for the single one is stopped at the fixed length that turns out best for each dataset.
+
+It matters because selection on small validation sets is unreliable, and recent work has shown that searching longer can make the chosen model worse (``overtuning''). Much effort goes into deciding when to stop. Our result says that, among the options we tested, not depending on one winner helps more than stopping at the right time. The paper also shows where this ends: with thousands of validation rows or with cross-validation the plain average adds little, and a greedy ensemble does at least as well.
+
+\textbf{2. What is the evidence you provide to support your claim?}
+
+Two studies whose protocols, code hashes and dataset lists were published before the data were downloaded.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \emph{Study 1} uses published row-level predictions of about 1{,}500 configurations. With 100 validation rows the average wins in \MainWins{} of \NConf{} datasets (Holm-adjusted $p=\MainP$; median loss reduction \PctIdeal\%).
+\item \emph{Study 2} trains 240 configurations on 400 rows and validates on 100. The average wins in \StwoWins{} of \StwoN{} datasets ($p=\StwoP$; \StwoPct\%). With five-fold cross-validation it wins in \SbWins{} of \StwoN{}, but by less than our preset minimum effect.
+\item \emph{Negative results are reported as such.} Five of nine confirmatory hypotheses missed the preset effect size. An improved greedy ensemble ties with the plain average. An oracle that picks the best moment of each run on test data beats it. A separate preregistered hypothesis, that noise differences between model families explain overtuning, was not supported.
+\item \emph{Checks.} An independent reimplementation of the main test gives \IndWins{} wins of \NConf. Our losses match separately published tables in \ExtOk{} of \ExtN{} comparisons.
+\item \emph{Theory.} An exact rule for how many candidates to average in a simple model and a lower bound on the gain under log loss, both checked in Lean~4. They help to interpret the results and do not prove the main claim.
+\end{itemize}
+
+\textbf{3. What papers by other authors make the most closely related contributions, and how is your paper related to them?}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Schneider, Bischl and Feurer (2025), \emph{Overtuning in Hyperparameter Optimization}, define and measure the problem. We add the comparison between stopping and averaging.
+\item Makarova et al.\ (2022) propose an early stopping rule for hyperparameter optimization. We use it as a rival.
+\item Caruana et al.\ (2004, 2006) introduce greedy ensemble selection and ways to reduce its overfitting. We compare against a basic and an improved version.
+\item Lacoste et al.\ (2014) and L\'evesque et al.\ (2016) build ensembles during the search and show that they can beat a single configuration. We found no comparison with the best stopping point in them.
+\item Purucker and Beel (2022) report that ensembles did worse than the single best model when small datasets were included. We discuss why the settings differ.
+\item Gui et al.\ (2026) and Misra et al.\ (2026) derive the shape of the best-of-$N$ curve for language models. Our Theorem~1 is the finite version of their result.
+\end{itemize}
+
+\textbf{4. Have you published parts of your paper before, for instance in a conference?}
+
+No part has been published in a journal or a conference. Code, protocols, results and a draft of the manuscript are in a public repository. \textbf{[To be confirmed by the author, together with any earlier or parallel work that overlaps]}
+\end{document}
